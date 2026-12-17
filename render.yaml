@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: arcadia-rpg-server
+    runtime: node
+    rootDir: server
+    buildCommand: echo "no build"
+    startCommand: node server.js
+    envVars:
+      - key: GM_ID
+        value: yahana-gm
+      - key: GM_PASSWORD
+        sync: false
