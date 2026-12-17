@@ -1,0 +1,1 @@
+{"description":"Server online Arcadia RPG: akun pemain, save online, akun Game Master. Node.js murni tanpa dependensi.","engines":{"node":">=16"},"license":"MIT","main":"server.js","name":"arcadia-rpg-server","scripts":{"start":"node server.js"},"version":"1.0.0"}
