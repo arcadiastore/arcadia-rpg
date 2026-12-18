@@ -1,7 +1,7 @@
 # Arcadia RPG — Open World 3D
 
 Game RPG open world 3D untuk Android (APK), dibangun Adi untuk Yahana dengan
-bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v33.0** — redesign visual ala Seal Online: karakter chibi kepala besar, map pastel ceria (sakura, jamur raksasa, pelangi), monster imut, equipment fashion oversized, UI pastel, mode Toon default; lihat `docs/CHANGELOG-v33-seal-visual.md`.
+bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v34.0** — karakter KayKit chibi asli (cowok/cewek Petualang/Penyihir, tanpa skala paksa v33 yang terlihat aneh), map pastel ceria, monster imut, equipment fashion oversized, UI pastel, mode Toon default; lihat `docs/CHANGELOG-v34-karakter-chibi.md`.
 
 Cerita: **“Retakan Segel Arcadia”** — 5 Pilar Cahaya, serpihan Aether,
 Miasma, dan Raja Iblis penjaga pintu.
@@ -92,10 +92,10 @@ render.yaml              blueprint deploy server ke Render
 ```
 
 ## Aset 3D
-Karakter pemain cowok/cewek 2 gaya (`hero_m1/f1/m2/f2.glb`, pakaian dasar
-polos tanpa equipment bawaan) dan monster khas tiap map
-(`www/models/mon_*.glb`) memakai **Quaternius** — Ultimate Animated
-Character Pack, Animated Man/Woman, Ultimate Monsters, Cute Animated
+Karakter pemain cowok/cewek 2 gaya memakai **KayKit Adventurers**
+(Knight/Rogue/Mage/Rogue_Hooded, chibi asli CC0, prop bawaan
+disembunyikan) dan monster khas tiap map (`www/models/mon_*.glb`)
+memakai **Quaternius** — Ultimate Monsters, Cute Animated
 Monsters, Ultimate Animated Animals — berlisensi **CC0 1.0**
 (quaternius.com, badge CC0 terverifikasi di halaman pack resmi;
 berkas diunduh melalui Poly Pizza). NPC, weapon, bangunan, dan skeleton

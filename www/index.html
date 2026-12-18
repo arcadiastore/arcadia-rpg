@@ -328,7 +328,7 @@ html,body{background:#ffe9f3;font-family:"Comic Sans MS","Chalkboard SE","Segoe 
   <button class="selbtn active" data-gender="male">♂️ Cowok</button>
   <button class="selbtn" data-gender="female">♀️ Cewek</button>
   <button class="selbtn active" data-style="1">🧭 Gaya Petualang</button>
-  <button class="selbtn" data-style="2">🏡 Gaya Penduduk</button>
+  <button class="selbtn" data-style="2">🔮 Gaya Penyihir</button>
  </div>
  <p><small>Karakter baru mulai dengan pakaian dasar polos, tanpa equipment.
  Equipment yang kamu pasang akan terlihat mengikuti gerakan tubuh.</small></p>
@@ -4678,23 +4678,23 @@ const MAPS=[
    {mob:'bandit',x:44,z:-88,n:2,r:10},{mob:'bandit',x:-30,z:-80,n:2,r:10},
    {mob:'kapten-bandit-rurik',x:-58,z:-98,n:1,r:2}],
   npcs:[
-   {id:'pemandu-lyra',name:'Pemandu Lyra',role:'Pemandu Tutorial',model:'hero_f1',x:4,z:56,rot:3.1,
+   {id:'pemandu-lyra',name:'Pemandu Lyra',role:'Pemandu Tutorial',model:'rogue',x:4,z:56,rot:3.1,
     text:'Selamat datang di Desa Awal Arcadia, Penjaga! Ikuti quest tutorial di kiri layar: bicara denganku, berlatih di padang, menyeberangi sungai, lalu warp pertamamu ke Hutan Rimbun. Jalan tanah selalu aman — tebing curam tidak bisa didaki.'},
-   {id:'mentor-warrior',name:'Mentor Warrior Bram',role:'Mentor Warrior',model:'hero_m1',x:-24,z:44,rot:1.2,
+   {id:'mentor-warrior',name:'Mentor Warrior Bram',role:'Mentor Warrior',model:'warrior',x:-24,z:44,rot:1.2,
     text:'Warrior bertarung jarak dekat dengan combo dan Putaran Pedang. Dekati Slime di padang barat, serang beruntun, dan jangan lupa Dodge saat monster menyiapkan serangan.'},
-   {id:'mentor-knight',name:'Mentor Knight Seren',role:'Mentor Knight',model:'hero_f1',x:-30,z:76,rot:0.7,
+   {id:'mentor-knight',name:'Mentor Knight Seren',role:'Mentor Knight',model:'knight',x:-30,z:76,rot:0.7,
     text:'Knight adalah tembok tim: HP dan DEF besar, Block mengurangi damage. Berdiri di depan, tahan serangan, lalu balas dengan Hantaman Perisai.'},
-   {id:'mentor-mage',name:'Mentor Mage Elion',role:'Mentor Mage',model:'hero_m1',x:30,z:76,rot:-0.7,
+   {id:'mentor-mage',name:'Mentor Mage Elion',role:'Mentor Mage',model:'mage',x:30,z:76,rot:-0.7,
     text:'Mage menyerang dari jauh. Jaga jarak, pakai Nova Es untuk kelompok monster dan Bola Api untuk target tunggal. MP pulih perlahan — jangan boros.'},
-   {id:'mentor-cleric',name:'Mentor Cleric Mira',role:'Mentor Cleric',model:'hero_f1',x:24,z:44,rot:-1.2,
+   {id:'mentor-cleric',name:'Mentor Cleric Mira',role:'Mentor Cleric',model:'cleric',x:24,z:44,rot:-1.2,
     text:'Cleric menyembuhkan diri dan menghukum musuh dengan Sinar Suci. Bila HP rendah, mundur sebentar, sembuhkan, lalu kembali bertarung.'},
-   {id:'pedagang-sella',name:'Pedagang Sella',role:'Pedagang',model:'hero_f2',x:18,z:64,rot:-1.6,
+   {id:'pedagang-sella',name:'Pedagang Sella',role:'Pedagang',model:'cleric',x:18,z:64,rot:-1.6,
     text:'Item drop masuk Inventory 50 slot. Equip yang lebih kuat, jual sisanya, dan beli Potion di Item Mall. Scroll Teleport juga ada — tapi Warp portal gratis, lho!'},
-   {id:'pandai-besi-durgan',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'hero_m2',x:-18,z:64,rot:1.6,
+   {id:'pandai-besi-durgan',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'mage',x:-18,z:64,rot:1.6,
     text:'Enchant menaikkan stat equipment sampai +5 memakai gold dan Aether Dust. Salvage item tak terpakai untuk mendapat dust. Coba enchant pertamamu di sini!'},
-   {id:'penyembuh-ana',name:'Penyembuh Ana',role:'Penyembuh',model:'hero_f2',x:12,z:84,rot:3.0,
+   {id:'penyembuh-ana',name:'Penyembuh Ana',role:'Penyembuh',model:'cleric',x:12,z:84,rot:3.0,
     text:'Duduklah sebentar, Penjaga. Kuil desa memulihkan HP dan MP-mu. Sebelum ke tepi hutan, pastikan potion cukup dan equipment terbaik sudah dipakai.'},
-   {id:'penjaga-warp-tomas',name:'Penjaga Warp Tomas',role:'Penjaga Warp',model:'hero_m1',x:7,z:-116,rot:3.1,
+   {id:'penjaga-warp-tomas',name:'Penjaga Warp Tomas',role:'Penjaga Warp',model:'knight',x:7,z:-116,rot:3.1,
     text:'Portal ini Warp ke Hutan Rimbun (level 4+). Tiap map terpisah — monster dan NPC-nya berbeda. Dekati portal lalu tekan tombol Warp, atau ketuk portalnya langsung.'}]},
  {id:1,key:'hutan-rimbun',name:'Hutan Rimbun',sub:'Hutan Serigala & Goblin',lv:[4,8],size:[220,260],
   spawn:[0,104],ground:0x3e7d3a,sky:0x7fb8d8,fog:0x9fc8b8,decor:'forest',
@@ -4705,9 +4705,9 @@ const MAPS=[
         {id:'goblin-hutan',modelKey:'mon_snake',mscale:0.75,name:'Ular Hutan',color:0x7fb069,type:'humanoid',lv:[4,8]}],
   groups:[{mob:'serigala',x:-48,z:30,n:5,r:16},{mob:'serigala',x:52,z:-34,n:5,r:16},
           {mob:'goblin-hutan',x:-44,z:-62,n:5,r:16},{mob:'goblin-hutan',x:46,z:52,n:5,r:16}],
-  npcs:[{id:'pemburu-raka',name:'Pemburu Hutan Raka',role:'Pemburu',model:'hero_m2',x:-16,z:88,rot:1.4,
+  npcs:[{id:'pemburu-raka',name:'Pemburu Hutan Raka',role:'Pemburu',model:'mage',x:-16,z:88,rot:1.4,
     text:'Serigala dan Goblin berkeliaran di Hutan Rimbun. Aktifkan Auto Hunt kalau mau berburu sambil santai, tapi awasi HP-mu. Warp utara menuju Gurun Pasir (level 8+).'},
-        {id:'penjaga-warp-hutan',name:'Penjaga Warp Nia',role:'Penjaga Warp',model:'hero_f2',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-hutan',name:'Penjaga Warp Nia',role:'Penjaga Warp',model:'cleric',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Gurun Pasir, warp selatan kembali ke Desa Awal. Tiap map berdiri sendiri — jangan cari jalan kaki menyeberang.'}]},
  {id:2,key:'gurun-pasir',name:'Gurun Pasir',sub:'Bukit Pasir & Reruntuhan',lv:[8,13],size:[220,260],
   spawn:[0,104],ground:0xe0c078,sky:0xf2d38a,fog:0xecd9a8,decor:'desert',
@@ -4718,9 +4718,9 @@ const MAPS=[
         {id:'mumi',modelKey:'mon_cactoro',mscale:0.55,name:'Cactoro Gurun',color:0xe8dcc0,type:'humanoid',lv:[8,13]}],
   groups:[{mob:'kalajengking',x:-50,z:26,n:5,r:17},{mob:'kalajengking',x:54,z:-40,n:5,r:17},
           {mob:'mumi',x:-46,z:-66,n:5,r:16},{mob:'mumi',x:48,z:56,n:5,r:16}],
-  npcs:[{id:'pandai-besi-gurun',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'hero_m2',x:16,z:88,rot:-1.2,
+  npcs:[{id:'pandai-besi-gurun',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'mage',x:16,z:88,rot:-1.2,
     text:'Equipment Epic dan Legendary memberi bonus Crit. Boss selalu menjatuhkan Epic ke atas — buru mereka bila sudah kuat!'},
-        {id:'penjaga-warp-gurun',name:'Penjaga Warp Sari',role:'Penjaga Warp',model:'hero_f2',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-gurun',name:'Penjaga Warp Sari',role:'Penjaga Warp',model:'cleric',x:7,z:-110,rot:3.1,
     text:'Warp utara menuju Gunung Es (level 13+). Bawa potion — Golem Es keras kepala.'}]},
  {id:3,key:'gunung-es',name:'Gunung Es',sub:'Puncak Beku',lv:[13,19],size:[220,260],
   spawn:[0,104],ground:0xdff2fb,sky:0xbfe0f5,fog:0xd8ecfa,decor:'ice',
@@ -4731,9 +4731,9 @@ const MAPS=[
         {id:'golem-es',modelKey:'mon_yeti',mscale:1.35,name:'Golem Es',color:0x9fd4ef,type:'golem',lv:[13,19]}],
   groups:[{mob:'serigala-es',x:-50,z:28,n:5,r:17},{mob:'serigala-es',x:54,z:-38,n:5,r:17},
           {mob:'golem-es',x:-46,z:-64,n:5,r:16},{mob:'golem-es',x:48,z:54,n:5,r:16}],
-  npcs:[{id:'pendeta-mira',name:'Pendeta Salju Mira',role:'Pendeta',model:'hero_f1',x:-16,z:88,rot:2.0,
+  npcs:[{id:'pendeta-mira',name:'Pendeta Salju Mira',role:'Pendeta',model:'rogue',x:-16,z:88,rot:2.0,
     text:'Gunung Es dingin dan Golem Es keras. Bawa potion cukup, dan jangan ragu mundur untuk menyembuhkan diri.'},
-        {id:'penjaga-warp-es',name:'Penjaga Warp Bimo',role:'Penjaga Warp',model:'hero_m1',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-es',name:'Penjaga Warp Bimo',role:'Penjaga Warp',model:'knight',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Kastil Gelap (level 19+). Raja Iblis menunggu di sana.'}]},
  {id:4,key:'kastil-gelap',name:'Kastil Gelap',sub:'Makam & Dungeon Wave',lv:[19,25],size:[220,260],
   spawn:[0,104],ground:0x4a4458,sky:0x3a3f5c,fog:0x55506e,decor:'castle',
@@ -4746,9 +4746,9 @@ const MAPS=[
   groups:[{mob:'skeleton',x:-52,z:30,n:5,r:17},{mob:'skeleton',x:54,z:44,n:5,r:17},
           {mob:'ksatria-gelap',x:-48,z:-30,n:5,r:16},{mob:'ksatria-gelap',x:52,z:-14,n:5,r:16},
           {mob:'raja-iblis',x:0,z:-72,n:1,r:2}],
-  npcs:[{id:'ksatria-vex',name:'Ksatria Bayangan Vex',role:'Penjaga Kastil',model:'hero_m1',x:18,z:88,rot:-2.6,
+  npcs:[{id:'ksatria-vex',name:'Ksatria Bayangan Vex',role:'Penjaga Kastil',model:'knight',x:18,z:88,rot:-2.6,
     text:'Di map ini Raja Iblis menunggu, dan portal ungu di timur adalah Dungeon Wave. Ia penjaga pintu, bukan dalang sebenarnya… bersiaplah.'},
-        {id:'penjaga-warp-kastil',name:'Penjaga Warp Vex',role:'Penjaga Warp',model:'hero_m1',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-kastil',name:'Penjaga Warp Vex',role:'Penjaga Warp',model:'knight',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Rawa Terkutuk terbuka untuk level 25+. Kalahkan Raja Iblis dulu bila berani.'}]},
  {id:5,key:'rawa-terkutuk',name:'Rawa Terkutuk',sub:'Genangan Racun Vespera',lv:[25,35],size:[220,260],
   spawn:[0,104],ground:0x4d6b3a,sky:0x6d8a6a,fog:0x7d9a7a,decor:'swamp',
@@ -4762,9 +4762,9 @@ const MAPS=[
   groups:[{mob:'bog-slime',x:-52,z:34,n:5,r:17},{mob:'swamp-witch',x:54,z:20,n:5,r:16},
           {mob:'plague-toad',x:-48,z:-36,n:5,r:16},{mob:'bog-slime',x:50,z:-58,n:4,r:15},
           {mob:'ratu-lintah-vespera',x:0,z:-84,n:1,r:2}],
-  npcs:[{id:'peramal-sinta',name:'Peramal Rawa Nyai Sinta',role:'Peramal',model:'hero_f1',x:-16,z:88,rot:1.0,
+  npcs:[{id:'peramal-sinta',name:'Peramal Rawa Nyai Sinta',role:'Peramal',model:'rogue',x:-16,z:88,rot:1.0,
     text:'Ratu Lintah Vespera menyemburkan genangan racun. Saat lingkaran merah muncul di kakimu, segera menghindar!'},
-        {id:'penjaga-warp-rawa',name:'Penjaga Warp Sinta',role:'Penjaga Warp',model:'hero_f1',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-rawa',name:'Penjaga Warp Sinta',role:'Penjaga Warp',model:'rogue',x:7,z:-110,rot:3.1,
     text:'Warp utara menuju Reruntuhan Langit (level 35+).'}]},
  {id:6,key:'reruntuhan-langit',name:'Reruntuhan Langit',sub:'Pilar & Kristal Aether',lv:[35,45],size:[220,260],
   spawn:[0,104],ground:0xe9e2cf,sky:0xaedcff,fog:0xcfe8ff,decor:'sky',
@@ -4777,9 +4777,9 @@ const MAPS=[
   groups:[{mob:'wind-wisp',x:-52,z:32,n:5,r:17},{mob:'stone-gargoyle',x:54,z:18,n:5,r:16},
           {mob:'wind-wisp',x:-48,z:-40,n:5,r:16},{mob:'stone-gargoyle',x:50,z:-60,n:4,r:15},
           {mob:'archon-vaelor',x:0,z:-84,n:1,r:2}],
-  npcs:[{id:'penjaga-langit-aurel',name:'Penjaga Langit Aurel',role:'Penjaga Langit',model:'hero_f1',x:16,z:88,rot:-0.8,
+  npcs:[{id:'penjaga-langit-aurel',name:'Penjaga Langit Aurel',role:'Penjaga Langit',model:'rogue',x:16,z:88,rot:-0.8,
     text:'Archon Vaelor menguasai Reruntuhan Langit. Equipment terbaik jatuh dari monster level tinggi di sini.'},
-        {id:'penjaga-warp-langit',name:'Penjaga Warp Aurel',role:'Penjaga Warp',model:'hero_f1',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-langit',name:'Penjaga Warp Aurel',role:'Penjaga Warp',model:'rogue',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Kawah Abadi (level 45+). Malakor menanti di ujung kawah.'}]},
  {id:7,key:'kawah-abadi',name:'Kawah Abadi',sub:'Sarang Malakor',lv:[45,60],size:[220,260],
   spawn:[0,104],ground:0x3d2b2b,sky:0x5c2e2e,fog:0x6e4038,decor:'lava',
@@ -4792,7 +4792,7 @@ const MAPS=[
   groups:[{mob:'magma-imp',x:-52,z:34,n:5,r:17},{mob:'obsidian-golem',x:54,z:16,n:5,r:16},
           {mob:'void-stalker',x:-48,z:-38,n:5,r:16},{mob:'magma-imp',x:50,z:-58,n:4,r:15},
           {mob:'malakor',x:0,z:-86,n:1,r:2}],
-  npcs:[{id:'jiwa-malphas',name:'Jiwa Terkutuk Malphas',role:'Jiwa Terkutuk',model:'hero_m2',x:-18,z:88,rot:2.4,
+  npcs:[{id:'jiwa-malphas',name:'Jiwa Terkutuk Malphas',role:'Jiwa Terkutuk',model:'mage',x:-18,z:88,rot:2.4,
     text:'Malakor sang Arsitek Miasma ada di ujung kawah. Di bawah separuh nyawanya ia mengamuk — simpan skill signature-mu untuk fase itu!'}]}
 ];
 const ZONES=MAPS; // alias kompatibilitas kode lama
@@ -5392,13 +5392,16 @@ function makeMonsterMesh(type,color,boss){
    (CC0 1.0, quaternius.com, diunduh via Poly Pizza).
    Dimuat dari models/*.glb; fallback primitif bila gagal. */
 const JOB_MODEL={warrior:'warrior',knight:'knight',mage:'mage',cleric:'cleric'};
-/* Karakter pemain cowok/cewek 2 gaya: Quaternius CC0 1.0
-   (Ultimate Animated Character Pack + Animated Man/Woman, quaternius.com,
-   diunduh via Poly Pizza; klip tak terpakai dipangkas).
-   Pakaian dasar polos, tanpa senjata/armor bawaan. */
+/* v34 Karakter pemain: KayKit Adventurers CC0 (Kay Lousberg) - chibi
+   ASLI sejak didesain (kepala besar, mata besar, badan mungil), BUKAN
+   model realistis yang diskala paksa seperti v33 (terlihat aneh).
+   Cowok Petualang=Knight, Cewek Petualang=Rogue (rambut panjang),
+   Cowok Penyihir=Mage, Cewek Penyihir=Rogue_Hooded.
+   Prop senjata/helm/cape bawaan disembunyikan: karakter baru tanpa
+   equipment, equipment slot yang terpasang yang terlihat. */
 const HERO_MODELS={
- male1:{model:'hero_m1',scale:1.12},female1:{model:'hero_f1',scale:1.12},
- male2:{model:'hero_m2',scale:0.44},female2:{model:'hero_f2',scale:0.45}};
+ male1:{model:'knight',scale:0.82},female1:{model:'rogue',scale:0.82},
+ male2:{model:'mage',scale:0.82},female2:{model:'cleric',scale:0.82}};
 function heroModelFor(p){
  const key=((p&&p.gender)==='female'?'female':'male')+((p&&p.style)===2?'2':'1');
  return HERO_MODELS[key]||HERO_MODELS.male1;}
@@ -5442,7 +5445,7 @@ function disposeZoneAssets(keepNames){
    mats.forEach(mt=>{if(mt.map&&mt.map.dispose)mt.map.dispose();
     if(mt.dispose)mt.dispose();});});}).catch(()=>{});});}
 function scheduleMapAssets(mapId){
- const keep=new Set(['warrior','knight','mage','cleric','rogue','hero_m1','hero_f1','hero_m2','hero_f2','skel_minion',
+ const keep=new Set(['warrior','knight','mage','cleric','rogue','skel_minion',
   'skel_warrior','skel_mage','skel_rogue','mon_wolf','mon_bull','mon_dragon']); // v32 mount
  mapModelNames(mapId).forEach(n=>keep.add(n));
  const targets=(MAPS[mapId].warps||[]).map(w=>w.to);
@@ -5463,7 +5466,11 @@ function attachModel(wrapper,name,scale,tint,onReady){
   const root=(THREE.SkeletonUtils?THREE.SkeletonUtils.clone(gltf.scene):gltf.scene.clone(true));
   root.scale.setScalar(scale||1);
   tintModel(root,tint);
-  if(typeof sealChibiModel==='function')sealChibiModel(root,name); // v33 chibi+pastel sebelum bind pose direkam
+  if(/^(warrior|knight|mage|cleric|rogue)$/.test(name)){
+   /* v34: prop bawaan KayKit (senjata/perisai/helm/cape) disembunyikan -
+      karakter baru tanpa equipment; slot terpasang yang tampil. */
+   root.traverse(o=>{if(/axe|sword|shield|wand|staff|knife|crossbow|spellbook|mug|throwable|_hat|_helmet|_cape/i.test(o.name||''))o.visible=false;});}
+  if(typeof sealChibiModel==='function')sealChibiModel(root,name); // monster imut; hero KayKit chibi asli tanpa skala paksa
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;
    o.userData.modelGeo=true;o.userData.modelMat=true;}});
   [...wrapper.children].forEach(c=>{if(!c.userData.keep)wrapper.remove(c);});
@@ -6464,7 +6471,7 @@ function spawnNPCs(){
   const mark=q&&q.type==='talk'&&q.npc===d.id?'❗ ':'';
   g.add(nameSprite(mark+d.name));
   mapGroup.add(g);
-  attachModel(g,d.model,(d.model==='hero_m2'||d.model==='hero_f2')?0.45:1.12,null); // v30 NPC Quaternius selaras hero
+  attachModel(g,d.model,0.82,null); // v34 NPC KayKit chibi selaras hero
   npcs.push({def:d,mesh:g,x:d.x,z:d.z,y});
   mapColliders.push({x:d.x,z:d.z,r:0.55});
  }
@@ -8177,9 +8184,9 @@ function startWorldEvent(forceType){
   g.add(makeHumanoid(0xb8860b,1,0xffd75e));g.add(blobShadow(0.9));
   const sp=nameSprite('🧳 Pedagang Keliling');sp.position.y=3.6;g.add(sp);
   scene.add(g);worldEvent.mesh=g;
-  attachModel(g,'hero_f2',0.45,null);
+  attachModel(g,'cleric',0.82,null);
   npcs.push({def:{id:'pedagang-keliling',name:'Pedagang Keliling',
-   role:'Pedagang Event',model:'hero_f2',merchant:true,
+   role:'Pedagang Event',model:'cleric',merchant:true,
    text:'Psst, Penjaga! Aku hanya mampir sebentar. Daganganku lengkap: potion, elixir, scroll, pet — dan kabar soal Retakan Segel gratis.'},
    mesh:g,x,z,y:g.position.y,eventNpc:true});
   showMsg('★ EVENT: Pedagang Keliling tiba! Bicara dengannya — bintang di minimap');}
@@ -8307,9 +8314,10 @@ function sealScaleBone(b,x,y,z){
    Diterapkan SEBELUM bind pose direkam -> equipment mengikuti bone. */
 function sealChibiModel(root,name){
  try{
-  const hero=/^hero_/.test(name),job=/^(warrior|knight|mage|cleric|rogue)$/.test(name);
+  const hero=false,job=/^(warrior|knight|mage|cleric|rogue)$/.test(name);
   const mon=/^(mon_|skel_)/.test(name);
-  if(!hero&&!job&&!mon)return;
+  if(job)return; /* v34 KayKit sudah chibi asli - skala paksa v33 (kepala x1,55) dihapus, itu yang terlihat aneh */
+  if(!mon)return;
   const head=sealFindBone(root,['Head','head']);
   if(hero){
    root.scale.x*=1.07;root.scale.y*=0.93;root.scale.z*=1.07;
@@ -8365,6 +8373,7 @@ function sealRecolor(root,name){
 /* Rambut anime: ahoge + twin-tail/ribbon (cewek) atau spike (cowok),
    ditempel ke bone Head dengan kompensasi holder -> mengikuti animasi. */
 function sealAnimeHair(root,name){
+ return; /* v34 rambut tempelan v33 dihapus - rambut asli KayKit */
  try{
   if(!/^hero_/.test(name))return;
   const head=sealFindBone(root,['Head','head']);if(!head)return;
