@@ -4873,6 +4873,7 @@ function curQuest(){return questList(P.job)[P.questIdx]||null;}
 let scene,camera,renderer,clock,playerMesh,weaponMesh;
 let monsters=[],loots=[],projectiles=[],minions=[],decorGroup;
 let camYaw=Math.PI,camMode=0; // 0 dekat,1 jauh,2 top
+let _camGY=null,_camMapId=-1; // v26: tinggi tanah kamera dihaluskan
 const CAMS=[{d:17,h:11},{d:27,h:19},{d:7,h:34}];
 function mat(c){return new THREE.MeshLambertMaterial({color:c,flatShading:true});}
 function blobShadow(r){const m=new THREE.Mesh(new THREE.CircleGeometry(r,18),
@@ -4932,12 +4933,13 @@ function buildWorld(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x87c5eb);
  scene.fog=new THREE.Fog(0xa8d4f0,55,210);
  camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,700);
- renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  renderer.setSize(innerWidth,innerHeight);
  $('game').appendChild(renderer.domElement);
  const ambLight=new THREE.AmbientLight(0xffffff,0.72);scene.add(ambLight);window._ambLight=ambLight;
+ const hemi=new THREE.HemisphereLight(0xbfdcff,0x4a5a3a,0.3);scene.add(hemi);window._hemi=hemi; // v26: gradien langit/tanah
  const sun=new THREE.DirectionalLight(0xfff2d8,0.95);sun.position.set(30,46,22);
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
  sun.shadow.camera.left=-26;sun.shadow.camera.right=26;
@@ -6304,6 +6306,7 @@ function placeBuildings(mapId){
 }
 /* ---- efek 3D: partikel, cincin, pilar cahaya ---- */
 function burst(x,y,z,color,n,speed,up,life,size){
+ if(particles.length>48){const o=particles.shift();scene.remove(o.pts);o.pts.geometry.dispose();o.pts.material.dispose();}
  y=(y||0)+groundHeightAt(currentMap,x,z);
  const geo=new THREE.BufferGeometry();
  const pos=new Float32Array(n*3),vel=[];
@@ -6317,25 +6320,26 @@ function burst(x,y,z,color,n,speed,up,life,size){
  particles.push({pts,vel,t:0,life:life||0.75});
 }
 function updateFx(dt){
- for(const p of [...particles]){p.t+=dt;
-  const pos=p.pts.geometry.attributes.position;
-  for(let i=0;i<p.vel.length;i++){
-   pos.array[i*3]+=p.vel[i][0]*dt;pos.array[i*3+1]+=p.vel[i][1]*dt;
-   pos.array[i*3+2]+=p.vel[i][2]*dt;p.vel[i][1]-=13*dt;
-   const gy=groundHeightAt(currentMap,pos.array[i*3],pos.array[i*3+2])+0.08;
-   if(pos.array[i*3+1]<gy)pos.array[i*3+1]=gy;}
+ for(let pi=particles.length-1;pi>=0;pi--){const p=particles[pi];p.t+=dt;
+  const pos=p.pts.geometry.attributes.position,arr=pos.array,vel=p.vel;
+  for(let i=0;i<vel.length;i++){const v=vel[i],o=i*3;
+   arr[o]+=v[0]*dt;arr[o+1]+=v[1]*dt;arr[o+2]+=v[2]*dt;v[1]-=13*dt;
+   const gy=groundHeightAt(currentMap,arr[o],arr[o+2])+0.08;
+   if(arr[o+1]<gy)arr[o+1]=gy;}
   pos.needsUpdate=true;
   p.pts.material.opacity=Math.max(0,1-p.t/p.life);
-  if(p.t>=p.life){scene.remove(p.pts);p.pts.geometry.dispose();
-   particles=particles.filter(x=>x!==p);}}
- for(const f of [...fxList]){f.t+=dt;const k=f.t/f.life;
+  if(p.t>=p.life){scene.remove(p.pts);p.pts.geometry.dispose();p.pts.material.dispose();
+   particles[pi]=particles[particles.length-1];particles.pop();}}
+ for(let fi=fxList.length-1;fi>=0;fi--){const f=fxList[fi];f.t+=dt;const k=f.t/f.life;
   if(f.kind==='ring'){const r=f.r0+(f.r1-f.r0)*k;
    f.mesh.scale.set(r,r,1);f.mesh.material.opacity=0.85*(1-k);}
   else if(f.kind==='trail'){f.mesh.material.opacity=0.75*(1-k);
    f.mesh.scale.setScalar(1+k*0.3);f.mesh.rotation.z-=dt*7;}
   else if(f.kind==='pillar'){f.mesh.material.opacity=0.5*(1-k);
    f.mesh.rotation.y+=dt*3;}
-  if(k>=1){scene.remove(f.mesh);fxList=fxList.filter(x=>x!==f);}}
+  if(k>=1){scene.remove(f.mesh);
+   if(f.mesh.geometry)f.mesh.geometry.dispose();if(f.mesh.material)f.mesh.material.dispose();
+   fxList[fi]=fxList[fxList.length-1];fxList.pop();}}
 }
 function healFx(x,z,color){
  const m=new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.3,7,18,1,true),
@@ -6738,7 +6742,7 @@ function ringFx(x,z,r,color){
   new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.22,
    side:THREE.DoubleSide,depthWrite:false}));
  disc.rotation.x=-Math.PI/2;disc.position.set(x,groundHeightAt(currentMap,x,z)+0.1,z);scene.add(disc);
- setTimeout(()=>scene.remove(disc),500);
+ setTimeout(()=>{scene.remove(disc);disc.geometry.dispose();disc.material.dispose();},500);
  burst(x,0.5,z,color,26,7,7,0.7,0.4);
 }
 function useSkill(i){
@@ -6945,7 +6949,12 @@ function updateMonsters(dt,t){
   pr.mesh.position.set(pr.x,pr.y+Math.sin(t*14)*0.12,pr.z);
   pr.mesh.rotation.y+=dt*9;pr.trail-=dt;
   if(pr.trail<=0){pr.trail=0.035;burst(pr.x,1.7,pr.z,pr.color,3,0.7,0.6,0.4,0.34);}}
- for(const l of [...loots]){l.t+=dt;l.fullToastCd-=dt;
+ const _lootSnap=loots;
+ for(let li=_lootSnap.length-1;li>=0;li--){const l=_lootSnap[li];l.t+=dt;l.fullToastCd-=dt;
+  const dl=dist2(P,l);
+  if(dl<8&&l.t>0.45&&P.inventory.length<P.invCap){ // v26: loot tertarik ke pemain
+   const sp=(7+(8-dl)*2.2)*dt,k=Math.min(1,sp/Math.max(dl,0.01));
+   l.x+=(P.x-l.x)*k;l.z+=(P.z-l.z)*k;l.mesh.position.x=l.x;l.mesh.position.z=l.z;}
   l.mesh.rotation.y+=dt*2.4;l.mesh.position.y=groundHeightAt(currentMap,l.x,l.z)+Math.sin(t*3+l.t)*0.18;
   if(dist2(P,l)<2.6)tryPickup(l);
   if(l.t>90){scene.remove(l.mesh);loots=loots.filter(x=>x!==l);}}
@@ -7590,11 +7599,13 @@ function animate(){
   const cam=(typeof camEffective==='function')?camEffective():CAMS[camMode];
   const cx=P.x+Math.sin(camYaw)*cam.d,cz=P.z+Math.cos(camYaw)*cam.d;
   shakeAmp*=Math.exp(-dt*9);if(shakeAmp<0.003)shakeAmp=0;
+  if(_camMapId!==currentMap||_camGY===null||Math.abs(groundY-_camGY)>10){_camGY=groundY;_camMapId=currentMap;}
+  else _camGY+=(groundY-_camGY)*Math.min(1,dt*7); // kamera mulus di tanjakan/turunan
   const camGround=groundHeightAt(currentMap,cx,cz);
   camera.position.set(cx+rnd(-shakeAmp,shakeAmp),
-   Math.max(groundY+cam.h,camGround+2.2)+rnd(-shakeAmp,shakeAmp)*0.6,
+   Math.max(_camGY+cam.h,camGround+2.2)+rnd(-shakeAmp,shakeAmp)*0.6,
    cz+rnd(-shakeAmp,shakeAmp));
-  camera.lookAt(P.x,groundY+1.6,P.z);
+  camera.lookAt(P.x,_camGY+1.6,P.z);
   if(dungeon.active){const dd=Math.hypot(P.x-DUNGEON_CENTER.x,P.z-DUNGEON_CENTER.z);
    if(dd>24){P.x=DUNGEON_CENTER.x+(P.x-DUNGEON_CENTER.x)/dd*24;
     P.z=DUNGEON_CENTER.z+(P.z-DUNGEON_CENTER.z)/dd*24;}}
@@ -8833,22 +8844,25 @@ function updateEnvironment(dt,t){
  if(ENV.weather==='berawan'||ENV.weather==='hujan'){
   top=hexLerp(top,0x5a6a7d,0.55);hor=hexLerp(hor,0x8a99a8,0.5);}
  if(ENV.weather==='kabut'){top=hexLerp(top,0x9aa8a0,0.6);hor=hexLerp(hor,0xb8c4ba,0.65);}
- if(skyDome){skyDome.material.uniforms.top.value=new THREE.Color(top);
-  skyDome.material.uniforms.horizon.value=new THREE.Color(hor);}
- scene.background=new THREE.Color(hor);
- if(scene.fog){scene.fog.color=new THREE.Color(hor);
+ if(skyDome){skyDome.material.uniforms.top.value.setHex(top);
+  skyDome.material.uniforms.horizon.value.setHex(hor);}
+ if(scene.background&&scene.background.isColor)scene.background.setHex(hor);else scene.background=new THREE.Color(hor);
+ if(scene.fog){scene.fog.color.setHex(hor);
   const foggy=ENV.weather==='kabut'?0.32:ENV.weather==='badaiPasir'?0.45:
    ENV.weather==='hujan'?0.65:1;
   scene.fog.near=55*foggy*(0.45+0.55*day);
   scene.fog.far=190*foggy*(0.4+0.6*day);}
  if(window._sun){window._sun.intensity=0.12+0.9*day*
    (ENV.weather==='hujan'||ENV.weather==='berawan'?0.55:1);
-  window._sun.color=new THREE.Color(hexLerp(0xff9a5c,0xfff2d8,clamp(elev*2,0,1)));}
- if(window._ambLight)window._ambLight.intensity=0.34+0.42*day;
+  window._sun.color.setHex(hexLerp(0xff9a5c,0xfff2d8,clamp(elev*2,0,1)));}
+ if(window._ambLight)window._ambLight.intensity=0.24+0.30*day;
+ if(window._hemi){window._hemi.color.setHex(hexLerp(0x1c2850,hor,0.55*day+0.1));
+  window._hemi.groundColor.setHex(hexLerp(0x0c0f1c,z.ground,0.45*day));
+  window._hemi.intensity=0.14+0.34*day;}
  /* lentera menyala saat gelap */
  const lampI=clamp(1-day*1.6,0.15,1);
- for(const m of ENV.lanternMats)m.color=new THREE.Color(
-  hexLerp(0x8a6a3a,0xffd75e,lampI));
+ const lampHex=hexLerp(0x8a6a3a,0xffd75e,lampI);
+ for(const m of ENV.lanternMats)m.color.setHex(lampHex);
  if(ENV.stars){ENV.stars.material.opacity=clamp(0.9-day*1.5,0,0.95);
   if(P)ENV.stars.position.set(P.x,0,P.z);}
  /* matahari / bulan mengikuti pemain */
@@ -9036,6 +9050,84 @@ setTimeout(hideLoading,9000);
 const _loadWait=setInterval(()=>{if(loadTotal>0&&loadDone>=loadTotal){
  clearInterval(_loadWait);setTimeout(hideLoading,350);}},250);
 animate();
+
+</script>
+<script>
+/* ===== ARCADIA ENHANCE PACK v26 =====
+   Lapisan tambahan yang defensif: semua akses ke state game memakai typeof/try,
+   jadi bila nama berubah di versi lain, pack ini diam saja (tidak merusak game). */
+(function(){
+'use strict';
+const css=document.createElement('style');
+css.textContent=
+'#fxVignette{position:fixed;inset:0;z-index:5;pointer-events:none;'+
+'background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(5,8,20,.36) 100%)}'+
+'#fxLowHp{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;'+
+'background:radial-gradient(ellipse at center,rgba(200,0,0,0) 45%,rgba(220,20,20,.55) 100%);transition:opacity .35s}'+
+'#fxLowHp.on{animation:lowhpPulse 1.1s ease-in-out infinite}'+
+'@keyframes lowhpPulse{0%,100%{opacity:.35}50%{opacity:1}}';
+document.head.appendChild(css);
+['fxVignette','fxLowHp'].forEach(id=>{const d=document.createElement('div');d.id=id;document.body.appendChild(d);});
+
+/* ---- peringatan HP rendah ---- */
+setInterval(()=>{try{
+ const el=document.getElementById('fxLowHp');if(!el)return;
+ if(typeof started==='undefined'||!started||typeof P==='undefined'||!P){el.classList.remove('on');return;}
+ const mx=stats().maxhp;const r=P.hp/mx;
+ el.classList.toggle('on',r>0&&r<0.3);
+}catch(e){}},250);
+
+/* ---- cincin target di kaki musuh yang sedang dibidik ---- */
+let ring=null,ringGeo=null;
+function ensureRing(){
+ if(ring)return ring;
+ if(typeof THREE==='undefined'||typeof scene==='undefined'||!scene)return null;
+ ringGeo=new THREE.RingGeometry(0.82,1.0,40);ringGeo.rotateX(-Math.PI/2);
+ ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xffe27a,transparent:true,
+  opacity:0.9,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+ ring.renderOrder=5;ring.visible=false;scene.add(ring);return ring;}
+function ringTick(){
+ try{
+  const r=ensureRing();if(!r)return;
+  const ok=typeof started!=='undefined'&&started&&typeof curTarget!=='undefined'&&curTarget&&
+   !curTarget.dead&&curTarget.mesh&&curTarget.mesh.parent;
+  if(!ok){r.visible=false;return;}
+  const m=curTarget,t=performance.now()/1000;
+  const base=(m.boss?2.4:1.25)*(m.mesh.scale?m.mesh.scale.x:1);
+  const warn=m.windup>0||m.castT>0;
+  r.visible=true;
+  r.position.set(m.x,groundHeightAt(currentMap,m.x,m.z)+0.22,m.z);
+  r.scale.setScalar(base*(1+0.07*Math.sin(t*(warn?16:5))));
+  r.material.color.setHex(warn?0xff3b30:(m.boss?0xff8a3c:0xffe27a));
+ }catch(e){}}
+
+/* ---- kualitas adaptif: turunkan/naikkan resolusi render mengikuti FPS ---- */
+const AQ={last:performance.now(),acc:0,frames:0,pr:null,good:0,hold:3000,floor:0.7};
+function presetCap(){
+ try{const pr=GFX_PRESETS[SETTINGS.gfx]||GFX_PRESETS.medium;
+  return Math.min(window.devicePixelRatio||1,pr.pr);}catch(e){return 1;}}
+function aqTick(now){
+ const dt=now-AQ.last;AQ.last=now;
+ if(document.hidden||dt>400){AQ.acc=0;AQ.frames=0;return;} // lonjakan (loading/warp) diabaikan
+ if(typeof renderer==='undefined'||!renderer||typeof SETTINGS==='undefined'||SETTINGS.adaptive===false)return;
+ if(AQ.hold>0){AQ.hold-=dt;return;}
+ AQ.acc+=dt;AQ.frames++;
+ if(AQ.acc<1500)return;
+ const avg=AQ.acc/AQ.frames;AQ.acc=0;AQ.frames=0;
+ const cap=presetCap();
+ const cur=renderer.getPixelRatio();
+ if(AQ.pr!==null&&Math.abs(cur-AQ.pr)>0.01){AQ.pr=null;} // preset diganti pemain -> sinkron ulang
+ if(AQ.pr===null)AQ.pr=cur;
+ let next=AQ.pr;
+ if(avg>24&&AQ.pr>AQ.floor){next=Math.max(AQ.floor,AQ.pr-0.15);AQ.good=0;}
+ else if(avg<18.5){AQ.good++;if(AQ.good>=3&&AQ.pr<cap){next=Math.min(cap,AQ.pr+0.1);AQ.good=0;}}
+ else AQ.good=0;
+ if(next>cap)next=cap;
+ if(Math.abs(next-AQ.pr)>0.001){AQ.pr=next;renderer.setPixelRatio(next);AQ.hold=1500;}
+}
+(function loop(now){requestAnimationFrame(loop);ringTick();aqTick(now||performance.now());})(performance.now());
+window.__ENH={version:'v26',aq:AQ};
+})();
 
 </script>
 </body></html>
