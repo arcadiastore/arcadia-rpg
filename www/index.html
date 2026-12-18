@@ -23,11 +23,11 @@ canvas{display:block}
 #questbox{top:calc(128px + var(--sat));left:calc(12px + var(--sal));max-width:238px;background:rgba(10,14,30,.66);border:1px solid #ffffff2a;border-radius:12px;padding:8px 10px;font-size:13px}
 #questbox b{color:#ffd75e}
 #zoneToast{top:18%;left:50%;transform:translateX(-50%);font-size:30px;font-weight:800;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .5s;pointer-events:none;text-align:center}
-#msg{bottom:190px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);padding:8px 14px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#msg{bottom:190px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);padding:8px 14px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:88vw;text-align:center}
 #btns{top:calc(132px + var(--sat));right:calc(12px + var(--sar));display:flex;flex-direction:column;gap:8px;align-items:flex-end;z-index:20;pointer-events:auto}
 #iconRow{display:grid;grid-template-columns:repeat(2,48px);gap:7px;padding:7px;background:rgba(8,12,26,.55);border:1px solid #ffd75e33;border-radius:18px;backdrop-filter:blur(3px)}
 .ibtn{width:48px;height:56px;border-radius:50%/42%;background:radial-gradient(circle at 35% 28%,rgba(70,90,150,.95),rgba(14,20,42,.94));color:#fff;border:1.5px solid #ffd75e88;font-size:20px;touch-action:manipulation;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 0;box-shadow:0 3px 10px #000a,inset 0 1px 0 #ffffff55}
-.ibtn .lbl{font-size:8.5px;font-weight:700;letter-spacing:.2px;color:#ffe9a8;line-height:1;text-shadow:0 1px 2px #000}
+.ibtn .lbl{font-size:10px;font-weight:700;letter-spacing:.2px;color:#ffe9a8;line-height:1;text-shadow:0 1px 2px #000}
 .ibtn:active{transform:scale(.93)}
 #targetFrame{top:calc(10px + var(--sat));left:50%;transform:translateX(-50%);width:min(340px,38vw);background:rgba(30,8,14,.78);border:1px solid #ff8a8a66;border-radius:14px;padding:7px 12px;display:none;pointer-events:none;text-align:center}
 #targetName{font-weight:800;font-size:15px;text-shadow:0 1px 3px #000}
@@ -6747,10 +6747,11 @@ function hurtPlayer(raw,src){
    {once:true,tier:TIER.death,random:true,force:true});
   setTimeout(()=>{if(playerMesh.userData.anim){playerMesh.userData.anim.dead=false;
     playerMesh.userData.anim.tier=0;playerMesh.userData.anim.cur=null;}},1400);
+  const lostGold=Math.round(P.gold*0.05);
   P.hp=stats().maxhp;P.mp=stats().maxmp;
   P.x=MAPS[currentMap].spawn[0];P.z=MAPS[currentMap].spawn[1];
-  P.gold=Math.max(0,P.gold-Math.round(P.gold*0.05));
-  showMsg('💀 Kamu gugur… bangkit kembali di '+MAPS[currentMap].name);
+  P.gold=Math.max(0,P.gold-lostGold);window.__deadUntil=performance.now()+2400;
+  showMsg('💀 Kamu gugur… bangkit di '+MAPS[currentMap].name+(lostGold?' · -'+lostGold+' gold':''));
   if(dungeon.active)exitDungeon('💀 Gugur di Dungeon Wave — kembali ke portal.');
   saveGame(true);}
  updateHUD();
@@ -6934,7 +6935,7 @@ function autoTarget(){
   }
   return{type:'mob',m:nearestMonster(1e9)};
  }
- if(autoHunt)return{type:'mob',m:nearestMonster(1e9)};
+ if(autoHunt){const mm=nearestMonster(42);return mm?{type:'mob',m:mm}:{type:'point',x:MAPS[currentMap].spawn[0],z:MAPS[currentMap].spawn[1]};}
  return null;
 }
 function updateAuto(dt){
@@ -6984,12 +6985,19 @@ function updateMonsters(dt,t){
     if(!m.mesh.userData.anim)setTimeout(()=>{if(!m.dead&&dist2(P,m)<4.2)hurtPlayer(m.atk,m);},220);
     SFX.whoosh();}}
   else if(m.stun>0)m.stun-=dt;
-  else if(d<26&&d>2.7){const sp=m.speed*(d<14?1.55:0.7);mSpeed=sp;
+  else if(d<(m.boss?19:13.5)&&d>2.7){const sp=m.speed*(d<14?1.55:0.7);mSpeed=sp;m.aggro=true;
    tryMoveEntity(m,(P.x-m.x)/d*sp*dt,(P.z-m.z)/d*sp*dt);}
-  else if(d>=34&&!m.dungeon){ // leash: kembali ke kelompok spawn tetap
+  else if((d>=30||!m.aggro)&&!m.dungeon){ // leash + wander santai di sekitar rumah
+   if(d>=30&&m.aggro){m.aggro=false;m.hp=Math.min(m.maxhp,m.hp+m.maxhp*0.25);}
    const hd=Math.hypot(m.homeX-m.x,m.homeZ-m.z);
-   if(hd>3){mSpeed=m.speed*0.8;
-    tryMoveEntity(m,(m.homeX-m.x)/hd*mSpeed*dt,(m.homeZ-m.z)/hd*mSpeed*dt);}}
+   if(hd>9){mSpeed=m.speed*0.8;m.faceX=m.homeX;m.faceZ=m.homeZ;
+    tryMoveEntity(m,(m.homeX-m.x)/hd*mSpeed*dt,(m.homeZ-m.z)/hd*mSpeed*dt);}
+   else{m.wanderT=(m.wanderT||0)-dt;
+    if(m.wanderT<=0){m.wanderT=2.5+Math.random()*3.5;
+     m.wanderX=m.homeX+(Math.random()-0.5)*12;m.wanderZ=m.homeZ+(Math.random()-0.5)*12;}
+    const wd=Math.hypot(m.wanderX-m.x,m.wanderZ-m.z);
+    if(wd>1.2){mSpeed=m.speed*0.32;m.faceX=m.wanderX;m.faceZ=m.wanderZ;
+     tryMoveEntity(m,(m.wanderX-m.x)/wd*mSpeed*dt,(m.wanderZ-m.z)/wd*mSpeed*dt);}}}
   else if(d<=2.9&&m.atkCd<=0){m.atkCd=m.boss?1.5:1.7;
    m.windup=m.boss?0.95:0.38;m.windupMax=m.windup;curTarget=m;
    playAnim(m.mesh,m.boss?['Taunt','Idle_Combat','Spellcasting']:['Idle_Combat','Idle'],
@@ -7005,7 +7013,7 @@ function updateMonsters(dt,t){
    (m.hp<=0&&!m.dead)&&killMonster(m);
   const hasModel=!!m.mesh.userData.anim;
   m.mesh.position.set(m.x,groundHeightAt(currentMap,m.x,m.z)+(hasModel?0:Math.abs(Math.sin(t*4+m.hop))*0.22),m.z);
-  m.mesh.rotation.y=Math.atan2(P.x-m.x,P.z-m.z);
+  m.mesh.rotation.y=(m.aggro||d<16)?Math.atan2(P.x-m.x,P.z-m.z):Math.atan2((m.faceX??m.x)-m.x,(m.faceZ??m.z)-m.z);
   if(hasModel&&m.stun<=0&&!m.dead&&!(m.windup>0))setLocomotion(m.mesh,mSpeed,4.6);
  }
  for(const mn of [...minions]){mn.t-=dt;mn.atkCd-=dt;
@@ -7078,6 +7086,14 @@ function updateQuestBox(){
  if(!tq&&!q)html='📜 <b>Semua quest selesai!</b><br>Kamu Penjaga Arcadia sejati. 👑';
  html+='<br><span style="color:#9fd">🗺️ '+MAPS[currentMap].name+
   ' (Lv'+MAPS[currentMap].lv[0]+'–'+MAPS[currentMap].lv[1]+')</span>';
+ try{const _aq=autoQuest;autoQuest=true;const gt=(typeof autoTarget==='function')?autoTarget():null;autoQuest=_aq;
+  const gx=gt?(gt.m?gt.m.x:(gt.warp?gt.warp.x:gt.x)):null;
+  const gz=gt?(gt.m?gt.m.z:(gt.warp?gt.warp.z:gt.z)):null;
+  if(gx!=null){const gd=Math.hypot(gx-P.x,gz-P.z);
+   if(gd>6){const rel=Math.atan2(gx-P.x,gz-P.z)-camYaw;
+    const arrows=['⬆️','↗️','➡️','↘️','⬇️','↙️','⬅️','↖️'];
+    const ai=((Math.round(rel/(Math.PI/4))%8)+8)%8;
+    html+='<br><span style="color:#ffd75e;font-weight:700">'+arrows[ai]+' Tujuan quest '+Math.round(gd)+'m</span>';}}}catch(e){}
  $('questbox').innerHTML=html;
 }
 function drawMinimap(){
