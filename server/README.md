@@ -20,10 +20,10 @@ server/
     cheatlog.json  (runtime) log pelanggaran + log command GM
   data/            DATABASE RESMI server (sumber kebenaran, ikut repo)
     items.json     38 item bertema: id, nama, slot, jobReq, rarity, formula stat
-    monsters.json  monster/boss per zona: level, formula HP/ATK/EXP/gold, drop
+    monsters.json  monster/boss per map: level, area, kelompok spawn tetap, formula HP/ATK/EXP/gold, drop
     quests.json    9 quest × 4 job: target & zona
     gacha.json     rate transparan, pity, biaya
-    zones.json     8 zona: level range + batas koordinat valid
+    zones.json     8 map terpisah (koordinat lokal): level, spawn, warp, NPC, cuaca, musik, batas valid
   lib/
     auth.js        register/login/token, hash scrypt, akun GM dari env
     validate.js    validasi save terhadap database resmi
@@ -54,7 +54,7 @@ server/
 - **Lonjakan progres**: level/gold/permata/item melonjak tidak masuk akal
   dalam waktu singkat ditolak 422 + dicatat di `db/cheatlog.json`.
   GM bebas lonjakan (testing), item tetap harus sah.
-- **Posisi** divalidasi terhadap batas zona `data/zones.json`.
+- **Posisi** divalidasi terhadap batas map `data/zones.json` berdasarkan `mapId` (koordinat lokal per map; save lama berkoordinat global dimigrasikan).
 - **Rate limit** per IP (auth lebih ketat, anti brute-force password).
 - Password scrypt + salt, tidak pernah plaintext, GM dari env.
 
