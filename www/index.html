@@ -72,8 +72,10 @@ button{font-family:inherit;cursor:pointer}
 .slot.rar2{box-shadow:0 0 8px #b388ff88}.slot.rar3{box-shadow:0 0 12px #ffd75ecc}
 .slot.sel{border-color:#ffd75e;box-shadow:0 0 0 2px #ffd75e66}
 .slot .rar{position:absolute;bottom:1px;right:3px;font-size:8px;font-weight:800}
-.eqrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.eqslot{background:#0d1328;border:1px dashed #ffffff44;border-radius:10px;padding:9px;text-align:center;font-size:13px;min-height:64px}
+.eqrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eqslot{background:#0d1328;border:1px dashed #ffffff44;border-radius:10px;padding:9px;text-align:center;font-size:13px;min-height:82px}
+.eqslot.filled{border-style:solid;border-color:#ffd75e88;background:#16204a}
+.eqslot small{display:block;color:#9fc6e8;font-size:11px;line-height:1.3}
 .mallitem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d2749;border-radius:12px;padding:12px;margin:8px 0}
 .mallitem small{display:block;color:#bcd}
 .buybtn{background:linear-gradient(180deg,#37c978,#1d8a4c);border:0;color:#fff;font-weight:800;border-radius:10px;padding:10px 14px;white-space:nowrap}
@@ -269,9 +271,11 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
  <div id="invTools">
   <button data-invsort="rarity">↕ Rarity</button><button data-invsort="level">↕ Level</button>
   <button data-invsort="name">↕ Nama</button><button data-invsort="power">↕ Power</button>
-  <button data-invfilter="all">Semua</button><button data-invfilter="Weapon">⚔️</button>
-  <button data-invfilter="Armor">🛡️</button><button data-invfilter="Ring">💍</button>
-  <button data-invfilter="Relic">🔮</button>
+  <button data-invfilter="all">Semua</button><button data-invfilter="Hat">🎩 Hat</button>
+  <button data-invfilter="Tshirt">👕 Tshirt</button><button data-invfilter="Bottom">👖 Bottom</button>
+  <button data-invfilter="Shoes">🥾 Shoes</button><button data-invfilter="WeaponR">🗡️ Kanan</button>
+  <button data-invfilter="WeaponL">🛡️ Kiri</button><button data-invfilter="Acc">💍 Acc</button>
+  <button data-invfilter="Wings">🪽 Wings</button>
  </div>
  <div id="invGrid"></div>
  <div id="invDetail" style="margin-top:10px;min-height:44px"></div>
@@ -4666,9 +4670,20 @@ const JOB2={
  cleric:[['High Priest','👑','Sanctuary Beam','Blessed Ground: regen HP'],['Exorcist','✝️','Judgment Cross','Bane of Evil: damage ke boss +30%']]
 };
 const RARITY=[['Common',0xffffff,'#fff',1],['Rare',0x4da3ff,'#4da3ff',1.7],['Epic',0xc05cff,'#c05cff',2.6],['Legendary',0xffb300,'#ffb300',4]];
-const SLOTS=['Weapon','Armor','Ring','Relic'];
-const SLOT_ICON={Weapon:'🗡️',Armor:'🥋',Ring:'💍',Relic:'🔱'};
-const ITEM_NAMES={Weapon:['Pedang Besi','Pedang Naga','Pedang Api','Pedang Es','Pedang Petir','Pedang Bayangan','Pedang Suci','Kapak Perang','Kapak Naga','Kapak Es','Tongkat Kayu','Tongkat Kristal','Tongkat Tengkorak','Tongkat Bintang','Busur Kayu','Busur Naga','Busur Kristal','Tombak Besi','Trisula','Tombak Naga'],Armor:['Zirah Kulit','Plat Baja','Kulit Naga','Jubah Penyihir','Zirah Suci','Zirah Bayangan','Zirah Es'],Ring:['Cincin Polos','Cincin Naga','Cincin Kristal','Segel Api','Lingkar Bayangan'],Relic:['Relik Orb','Jimat Tengkorak','Kristal Aether','Pilar Kecil','Buku Mantra','Relik Naga']};
+const SLOTS=['Hat','Tshirt','Bottom','Shoes','WeaponR','WeaponL','Acc','Wings'];
+const SLOT_LABEL={Hat:'Hat',Tshirt:'Tshirt',Bottom:'Bottom',Shoes:'Shoes',
+ WeaponR:'Weapon 1 Kanan',WeaponL:'Weapon 2 Kiri',Acc:'Acc',Wings:'Wings / Cape',Pet:'Pet'};
+const SLOT_ICON={Hat:'🎩',Tshirt:'👕',Bottom:'👖',Shoes:'🥾',WeaponR:'🗡️',WeaponL:'🛡️',Acc:'💍',Wings:'🪽',Pet:'🐾'};
+const LEGACY_SLOT={Weapon:'WeaponR',Armor:'Tshirt',Ring:'Acc',Relic:'Acc'};
+const ITEM_NAMES={
+ Hat:['Helm Besi','Helm Naga','Helm Api','Helm Es','Mahkota Suci','Mahkota Naga','Tudung Bayangan','Topi Penyihir','Diadem Kristal','Helm Petir'],
+ Tshirt:['Zirah Kulit','Plat Baja','Kulit Naga','Jubah Penyihir','Zirah Suci','Zirah Bayangan','Zirah Es','Rompi Api','Kemeja Petir','Jubah Kristal'],
+ Bottom:['Celana Kulit','Celana Plat Baja','Celana Kulit Naga','Rok Penyihir','Fauld Suci','Celana Bayangan','Celana Es','Celana Api','Celana Petir','Rok Kristal'],
+ Shoes:['Sepatu Bot Kulit','Sepatu Plat Baja','Sepatu Kulit Naga','Sandal Penyihir','Sepatu Suci','Sepatu Bayangan','Sepatu Es','Sepatu Api','Sepatu Petir','Sepatu Kristal'],
+ WeaponR:['Pedang Besi','Pedang Naga','Pedang Api','Pedang Es','Pedang Petir','Pedang Bayangan','Pedang Suci','Kapak Perang','Kapak Naga','Kapak Es','Tongkat Kayu','Tongkat Kristal','Tongkat Tengkorak','Tongkat Bintang','Busur Kayu','Busur Naga','Busur Kristal','Tombak Besi','Trisula','Tombak Naga'],
+ WeaponL:['Perisai Besi','Perisai Naga','Perisai Api','Perisai Es','Perisai Suci','Belati Bayangan','Belati Petir','Buku Sihir Kristal','Buku Sihir Api','Orb Kiri Aether'],
+ Acc:['Cincin Polos','Cincin Naga','Cincin Kristal','Segel Api','Lingkar Bayangan','Relik Orb','Jimat Tengkorak','Kristal Aether','Pilar Kecil','Buku Mantra','Relik Naga','Amulet Petir','Amulet Suci','Amulet Es'],
+ Wings:['Cape Kulit','Cape Plat Baja','Sayap Naga','Cape Penyihir','Sayap Suci','Sayap Bayangan','Sayap Es','Sayap Api','Sayap Petir','Sayap Kristal']};
 const EVENTS={0:['🌌 Aether Sunday','Aether Dust 3× + drop bonus'],1:['💰 Gold Rush','Gold 2×'],2:['👹 Boss Invasion','Jenderal Miasma di Desa Awal, hadiah Epic!'],3:['⭐ EXP Surge','EXP +50%'],4:['💰 Gold Rush','Gold 2×'],5:['👹 Boss Invasion','Jenderal Miasma di Desa Awal, hadiah Epic!'],6:['⭐ EXP Surge','EXP +50%']};
 const SAVE_KEY='arcadia-rpg-save-v1';
 const $=id=>document.getElementById(id);
@@ -4686,11 +4701,14 @@ function newPlayer(job){
   inventory:[],invCap:50,invExpansions:0,pet:null,ownedPets:[],tutorialDone:false,
   stats:{kills:0,bossKills:0,goldTotal:0,quests:0,enchants:0,maxLevel:1,dungeonClears:0,salvages:0},
   achClaimed:[],achNotified:[],daily:{last:'',streak:0},gacha:{pity:0,history:[],pulls:0},
-  equipment:{Weapon:null,Armor:null,Ring:null,Relic:null}};
+  equipment:{Hat:null,Tshirt:null,Bottom:null,Shoes:null,WeaponR:null,WeaponL:null,Acc:null,Wings:null}};
 }
-function eqBonus(){const b={atk:0,def:0,hp:0,crit:0};
+function eqBonus(){const b={atk:0,def:0,hp:0,crit:0,speed:0,regen:0};
  if(!P)return b;
- for(const s of SLOTS){const it=P.equipment[s];if(it){const em=1+0.12*(it.plus||0);b.atk+=Math.round(it.atk*em);b.def+=Math.round(it.def*em);b.hp+=Math.round(it.hp*em);b.crit+=it.crit;}}
+ for(const s of SLOTS){const it=P.equipment[s];if(it){const em=1+0.12*(it.plus||0);
+  b.atk+=Math.round((it.atk||0)*em);b.def+=Math.round((it.def||0)*em);
+  b.hp+=Math.round((it.hp||0)*em);b.crit+=it.crit||0;
+  b.speed+=(it.speed||0)*em;b.regen+=(it.regen||0)*em;}}
  return b;}
 function stats(){const j=JOBS[P.job],b=eqBonus(),lv=P.level-1;
  let atk=j.atk+lv*4+b.atk,def=j.def+lv*1.6+b.def,maxhp=j.hp+lv*45+b.hp,maxmp=j.mp+lv*14;
@@ -4700,6 +4718,7 @@ function stats(){const j=JOBS[P.job],b=eqBonus(),lv=P.level-1;
  if(P.job2==='Berserker')atk*=1+(1-P.hp/maxhp)*0.6;
  if(P.job2==='Gladiator'){def*=1.15;}
  return {atk,def,maxhp:Math.round(maxhp),maxmp:Math.round(maxmp),
+  speedMul:1+Math.min(0.35,b.speed),regen:b.regen,
   crit:0.08+b.crit+(P.job2==='Gladiator'?0.08:0)+(P.job2==='Archmage'?0.12:0),range:j.range};}
 function expNeed(){return Math.round(80*Math.pow(P.level,1.55));}
 /* Map aktif: koordinat lokal, zona = map yang sedang dimuat (bukan dari x). */
@@ -5320,7 +5339,7 @@ function hideBuiltinProps(root){
  root.traverse(o=>{if(o.name&&PROP_RE.test(o.name))o.visible=false;});
 }
 function weaponModelFor(){
- const it=P&&P.equipment.Weapon;
+ const it=P&&P.equipment.WeaponR;
  if(it){const n=it.name;
   if(/Kapak/.test(n))return'axe_2handed';
   if(/Tongkat/.test(n))return'staff';
@@ -5335,7 +5354,7 @@ function refreshWeapon(){
  hideBuiltinProps(root);
  ['weaponHolderR','weaponHolderL'].forEach(h=>{
   const old=root.getObjectByName(h);if(old&&old.parent)old.parent.remove(old);});
- const wit=P.equipment.Weapon;
+ const wit=P.equipment.WeaponR;
  const rarity=wit?wit.rarity:0, wplus=wit?(wit.plus||0):0;
  const glow=[0,0x2f7fe0,0xa63dff,0xffa500][rarity];
  const glowI=[0,0.65,0.95,1.35][rarity]+wplus*0.22;
@@ -5371,10 +5390,14 @@ function refreshWeapon(){
      size:0.075+wplus*0.012,transparent:true,opacity:0.95,depthWrite:false}));
     pts.name='weaponAura';w.add(pts);eqFx.weaponAura=pts;}
    slot.add(w);}}
- if(P.job==='knight')attach('shield_badge','handslot.l','weaponHolderL');
+ const lit=P.equipment.WeaponL;
+ if(lit){const slot=eqFindBone(root,'handslot.l');
+  if(slot){const w=buildWeaponLVisual(lit);w.name='weaponHolderL';
+   w.scale.setScalar(([1,1.08,1.18,1.3][lit.rarity]+(lit.plus||0)*0.03)*0.9);
+   slot.add(w);}}
+ else if(P.job==='knight')attach('shield_badge','handslot.l','weaponHolderL');
  else if(P.job==='mage')attach('spellbook_open','handslot.l','weaponHolderL');
- else if(P.job==='cleric')attach('shield_round','handslot.l','weaponHolderL');
- else if(P.job==='warrior')attach('shield_round','handslot.l','weaponHolderL');
+ else attach('shield_round','handslot.l','weaponHolderL');
 }
 /* ---- visual equipment: Armor / Ring / Relic terlihat di karakter ---- */
 let eqVisualGroup=null,eqFx={};
@@ -5388,7 +5411,7 @@ function eqVisualDesc(it){
  const r=it.rarity,plus=it.plus||0;
  const glowTxt=['tanpa glow','glow biru','glow ungu + aura partikel','glow emas + aura partikel'][r]
   +(plus?' (enchant +'+plus+' makin terang)':'');
- return it.name+' — bentuk: '+eqShapeLabel(it)+(it.slot==='Armor'&&r===3?' + mahkota emas':'')+' ('+RARITY[r][0]+'), '+glowTxt;
+ return (SLOT_LABEL[it.slot]||it.slot)+' · bentuk: '+eqShapeLabel(it)+' ('+RARITY[r][0]+'), '+glowTxt;
 }
 function eqMat(color,emissive,intensity,opts){
  const m=new THREE.MeshLambertMaterial(Object.assign({color,flatShading:true,transparent:false,opacity:1},opts||{}));
@@ -5432,7 +5455,7 @@ const EQ_THEME_LABEL={dragon:'naga (sisik, tanduk, kepala naga)',flame:'lidah ap
  plain:'polos sederhana'};
 function eqShapeLabel(it){
  const t=eqTheme(it.name);let base=EQ_THEME_LABEL[t]||t;
- if(it.slot==='Weapon'){
+ if(it.slot==='WeaponR'||it.slot==='WeaponL'){
   if(/Kapak/.test(it.name))base='kapak '+base;
   else if(/Tongkat/.test(it.name))base='tongkat '+base;
   else if(/Busur/.test(it.name))base='busur '+base;
@@ -5761,6 +5784,186 @@ function buildArmorVisual(it){
  const s=1+plus*0.004;g.scale.setScalar(s); // rarity tidak mengubah proporsi
  return g;
 }
+
+/* ---- visual slot baru: Hat/Tshirt/Bottom/Shoes/Acc/Wings/WeaponL ----
+   Koordinat ruang pemain (y ke atas, depan +Z), lalu dipecah ke bone
+   oleh splitToBones. Detail pakaian: kerah, jahitan, trim, gesper,
+   sisik, bulu sayap — bukan blok polos membungkus badan. */
+function eqMats(it){
+ const r=it.rarity,plus=it.plus||0,st=EQ_STYLE[r],theme=eqTheme(it.name);
+ const glowI=(r===0?0:[0,0.18,0.3,0.42][r])+plus*0.07;
+ let main=st.main;
+ if(/Kulit Naga/.test(it.name))main=0x2f6b3e;
+ const themeCol={dragon:0x3e9d5c,flame:0xb34a12,frost:0x7fc7e8,lightning:0x8a7a1e,
+  shadow:0x2a1a3e,holy:0xf5ead0,crystal:0x7e57c2,robe:0x5e35b1,plate:0x9fb6c9,
+  leather:0x8a5a33,wood:0x8a6d3b}[theme];
+ if(themeCol&&!/Kulit Naga/.test(it.name))main=themeCol;
+ return {r,plus,theme,glowI,main: eqMat(main,st.glow,glowI),
+  trim:eqMat(st.trim,st.glow,Math.min(0.55,glowI*1.15)),
+  dark:eqMat(0x3a2c1c),gem:new THREE.MeshBasicMaterial({color:RARITY[r][1]})};}
+function buildHatVisual(it){
+ const g=new THREE.Group();g.name='eqHat';const M=eqMats(it),n=it.name;
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(a,h,sg)=>new THREE.ConeGeometry(a,h,sg||10),
+  CY=(a,b,h,sg)=>new THREE.CylinderGeometry(a,b,h,sg||18),
+  S=(a,sg)=>new THREE.SphereGeometry(a,sg||18,12),T=(a,t)=>new THREE.TorusGeometry(a,t,8,24),
+  O=a=>new THREE.OctahedronGeometry(a);
+ if(/Mahkota/.test(n)){
+  eqPart(g,CY(0.56,0.58,0.2),eqMat(0xffc107,0xffa500,0.55+M.plus*0.12),0,2.18,0,'hatCrown',0,0,0,1,1,0.94);
+  for(let i=0;i<6;i++){const a=i/6*Math.PI*2;
+   eqPart(g,C(0.075,0.3,6),eqMat(0xffd75e,0xffa500,0.7),Math.cos(a)*0.55,2.42,Math.sin(a)*0.52,'hatCrownSpike'+i);}
+  eqPart(g,O(0.11),M.gem,0,2.2,0.58,'hatCrownGem');
+  [-1,1].forEach(sd=>eqPart(g,O(0.06),M.gem,sd*0.56,2.2,0,'hatCrownSideGem'));}
+ else if(/Topi Penyihir/.test(n)){
+  eqPart(g,CY(0.78,0.82,0.07),M.main,0,2.08,0,'hatBrim',0,0,0,1,1,0.94);
+  eqPart(g,C(0.42,0.95,14),M.main,0,2.55,-0.05,'hatCone',0.18,0,0.12);
+  eqPart(g,T(0.43,0.05),M.trim,0,2.16,0,'hatBand',Math.PI/2,0,0,1,1,0.94);
+  eqPart(g,O(0.09),M.gem,0,2.18,0.46,'hatGem');
+  eqPart(g,S(0.09),M.trim,0.12,3.0,-0.14,'hatPom');}
+ else if(/Tudung/.test(n)){
+  eqPart(g,C(0.52,0.85,14),M.main,0,2.18,-0.08,'hatHood',0.22);
+  eqPart(g,T(0.44,0.05),M.trim,0,1.98,0.1,'hatHoodTrim',Math.PI/2.25);
+  [-1,1].forEach(sd=>eqPart(g,B(0.16,0.5,0.05),M.main,sd*0.34,1.66,0.3,'hatHoodFlap',0.1,0,sd*0.15));
+  eqPart(g,O(0.07),M.gem,0,2.28,0.4,'hatGem');}
+ else if(/Diadem/.test(n)){
+  eqPart(g,T(0.52,0.055),M.trim,0,2.16,0,'hatDiadem',Math.PI/2,0,0,1,1,0.94);
+  eqPart(g,O(0.13),M.gem,0,2.12,0.54,'hatGem',0,0,0,0.8,1.5,0.8);
+  [-1,1].forEach(sd=>{for(let i=0;i<3;i++)
+   eqPart(g,C(0.05,0.3-i*0.05,6),M.main,sd*(0.55+i*0.05),2.24+i*0.05,-0.05,'hatWing',0,0,-sd*(0.8-i*0.18),1,1,0.35);});}
+ else{ // helm perang
+  const dome=eqPart(g,new THREE.SphereGeometry(0.6,18,12,0,Math.PI*2,0,Math.PI*0.62),
+   M.main,0,2.02,0,'hatHelm');dome.scale.set(1,1,0.94);
+  eqPart(g,CY(0.6,0.62,0.11),M.trim,0,1.94,0,'hatBrim',0,0,0,1,1,0.94);
+  [-1,1].forEach(sd=>eqPart(g,B(0.1,0.34,0.42),M.main,sd*0.56,1.76,0.02,'hatCheek'));
+  eqPart(g,B(0.62,0.36,0.12),M.main,0,1.76,-0.5,'hatNeckGuard',0.15);
+  eqPart(g,B(0.1,0.36,0.07),M.trim,0,1.84,0.58,'hatNoseGuard');
+  eqPart(g,B(0.08,0.22,0.72),M.trim,0,2.42,0,'hatCrest');
+  if(M.theme==='dragon'||M.r>=2)[-1,1].forEach(sd=>
+   eqPart(g,C(0.1,0.52,8),eqMat(0xe8dcc0),sd*0.62,2.2,0,'hatHorn',0,0,-sd*0.85));
+  if(M.r>=1)eqPart(g,O(0.08),M.gem,0,2.14,0.56,'hatGem');}
+ g.userData.variant='hat:'+M.theme;return g;}
+function buildTshirtVisual(it){
+ /* basis armor lama tanpa helm/cape/fauld (itu slot Hat/Wings/Bottom) */
+ const g=buildArmorVisual(it);g.name='eqTshirt';
+ [...g.children].forEach(c=>{
+  if(/armorHelm|armorCrown|armorCheek|armorNeckGuard|armorNoseGuard|armorHorn|eqCape|armorFauld|armorSkirt|robeHood|robeSkirt|holyHalo|frostCrownSpike|dragonHornArmor|plateCrest|armorLegendRing|dragonTailArmor/.test(c.name||''))
+   g.remove(c);});
+ const M=eqMats(it);
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),T=(a,t)=>new THREE.TorusGeometry(a,t,8,24),
+  O=a=>new THREE.OctahedronGeometry(a),CY=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,18);
+ // kerah + lis leher, jahitan tengah, kancing/permata, hem bawah, saku
+ eqPart(g,T(0.3,0.055),M.trim,0,1.44,0,'tshirtCollar',Math.PI/2,0,0,1,1,0.9);
+ eqPart(g,B(0.07,0.52,0.04),M.trim,0,1.08,0.415,'tshirtSeam');
+ for(let i=0;i<3;i++)eqPart(g,O(0.045),M.gem,0,1.3-i*0.2,0.45,'tshirtButton'+i);
+ eqPart(g,CY(0.44,0.46,0.09),M.trim,0,0.82,0,'tshirtHem',0,0,0,1,1,0.9);
+ [-1,1].forEach(sd=>{
+  eqPart(g,B(0.17,0.15,0.05),M.main,sd*0.24,0.98,0.39,'tshirtPocket',0,sd*0.25,0);
+  eqPart(g,B(0.17,0.04,0.055),M.trim,sd*0.24,1.06,0.4,'tshirtPocketTrim',0,sd*0.25,0);
+  // lengan pendek bertrim di lengan atas
+  eqPart(g,CY(0.17,0.19,0.2),M.trim,sd*0.5,1.28,0,'tshirtCuff'+(sd<0?'L':'R'),0,0,sd*0.38);});
+ g.userData.variant='tshirt:'+M.theme;return g;}
+function buildBottomVisual(it){
+ const g=new THREE.Group();g.name='eqBottom';const M=eqMats(it),n=it.name;
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),CY=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,16),
+  T=(a,t)=>new THREE.TorusGeometry(a,t,8,24),O=a=>new THREE.OctahedronGeometry(a),
+  S=a=>new THREE.SphereGeometry(a,14,10);
+ eqPart(g,CY(0.43,0.45,0.16),M.main,0,0.74,0,'bottomWaist',0,0,0,1,1,0.9);
+ eqPart(g,CY(0.45,0.46,0.09),M.dark,0,0.83,0,'bottomBelt',0,0,0,1,1,0.9);
+ eqPart(g,B(0.17,0.13,0.07),M.trim,0,0.83,0.41,'bottomBuckle');
+ if(/Rok|Fauld/.test(n)){ // rok/fauld berlapis + celana dalam
+  for(let i=0;i<3;i++)eqPart(g,CY(0.44+i*0.035,0.5+i*0.045,0.17),
+   i%2?M.trim:M.main,0,0.64-i*0.15,0,'bottomSkirt'+i,0,0,0,1,1,0.9);
+  [-1,1].forEach(sd=>eqPart(g,CY(0.16,0.14,0.42),M.dark,sd*0.22,0.42,0,
+   'bottomLeg'+(sd<0?'L':'R')));}
+ else{ // celana dua kaki mengikuti paha + manset + pelindung lutut
+  [-1,1].forEach(sd=>{
+   eqPart(g,CY(0.19,0.155,0.52),M.main,sd*0.22,0.5,0,'bottomLeg'+(sd<0?'L':'R'));
+   eqPart(g,CY(0.165,0.175,0.11),M.trim,sd*0.22,0.27,0,'bottomCuff'+(sd<0?'L':'R'));
+   const knee=eqPart(g,S(0.14),M.trim,sd*0.22,0.34,0.13,'bottomKnee'+(sd<0?'L':'R'));
+   knee.scale.set(1,1.15,0.55);
+   eqPart(g,B(0.05,0.4,0.04),M.trim,sd*0.4,0.52,0.05,'bottomStripe'+(sd<0?'L':'R'));});}
+ if(M.r>=1)eqPart(g,O(0.07),M.gem,0,0.83,0.47,'bottomGem');
+ g.userData.variant='bottom:'+M.theme;return g;}
+function buildShoesVisual(it){
+ const g=new THREE.Group();g.name='eqShoes';const M=eqMats(it),n=it.name;
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),CY=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,14),
+  C=(a,h)=>new THREE.ConeGeometry(a,h,8),O=a=>new THREE.OctahedronGeometry(a);
+ [-1,1].forEach(sd=>{const s=sd<0?'L':'R';
+  if(/Sandal/.test(n)){
+   eqPart(g,B(0.24,0.06,0.46),M.dark,sd*0.22,0.05,0.08,'shoeSole'+s);
+   eqPart(g,B(0.2,0.05,0.08),M.main,sd*0.22,0.13,0.2,'shoeStrap'+s,0.3);
+   eqPart(g,B(0.05,0.22,0.05),M.main,sd*0.22,0.2,0.02,'shoeAnkleStrap'+s);}
+  else{
+   eqPart(g,CY(0.155,0.17,0.34),M.main,sd*0.22,0.3,0,'shoeShaft'+s);
+   eqPart(g,CY(0.175,0.185,0.09),M.trim,sd*0.22,0.46,0,'shoeCuff'+s);
+   eqPart(g,B(0.25,0.15,0.5),M.main,sd*0.22,0.1,0.1,'shoeFoot'+s);
+   eqPart(g,B(0.27,0.07,0.54),M.dark,sd*0.22,0.035,0.1,'shoeSole'+s);
+   eqPart(g,C(0.11,0.24),M.trim,sd*0.22,0.1,0.42,'shoeToe'+s,Math.PI/2);
+   eqPart(g,B(0.2,0.05,0.06),M.trim,sd*0.22,0.2,0.16,'shoeBuckle'+s);}
+  if(M.theme==='dragon'||M.theme==='holy')
+   eqPart(g,C(0.05,0.3),M.trim,sd*0.34,0.34,-0.12,'shoeWing'+s,-0.7,0,-sd*0.6,1,1,0.35);
+  if(M.r>=2)eqPart(g,O(0.055),M.gem,sd*0.22,0.48,0.16,'shoeGem'+s);});
+ g.userData.variant='shoes:'+M.theme;return g;}
+function buildWeaponLVisual(it){
+ const g=new THREE.Group();g.name='eqWeaponL';const M=eqMats(it),n=it.name;
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),CY=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,20),
+  C=(a,h)=>new THREE.ConeGeometry(a,h,8),O=a=>new THREE.OctahedronGeometry(a),
+  T=(a,t)=>new THREE.TorusGeometry(a,t,8,28),S=a=>new THREE.SphereGeometry(a,16,12);
+ if(/Perisai/.test(n)){
+  const disc=eqPart(g,CY(0.52,0.52,0.09),M.main,0,0.32,0,'shieldDisc',Math.PI/2);
+  eqPart(g,T(0.52,0.055),M.trim,0,0.32,0.03,'shieldRim');
+  eqPart(g,S(0.17),M.trim,0,0.32,0.09,'shieldBoss',0,0,0,1,1,0.55);
+  eqPart(g,O(0.1),M.gem,0,0.32,0.2,'shieldGem');
+  for(let i=0;i<4;i++){const a=i*Math.PI/2+0.78;
+   eqPart(g,O(0.055),M.trim,Math.cos(a)*0.4,0.32+Math.sin(a)*0.4,0.07,'shieldStud'+i);}
+  if(M.theme==='dragon')[-1,1].forEach(sd=>
+   eqPart(g,C(0.07,0.42),eqMat(0xe8dcc0),sd*0.42,0.78,0,'shieldHorn',0,0,-sd*0.7));}
+ else if(/Buku/.test(n)){
+  [-1,1].forEach(sd=>{
+   eqPart(g,B(0.34,0.46,0.05),M.main,sd*0.17,0.34,0,'bookCover',0,-sd*0.4,0);
+   eqPart(g,B(0.3,0.42,0.04),eqMat(0xf5ead0),sd*0.165,0.34,0.04,'bookPage',0,-sd*0.4,0);});
+  eqPart(g,O(0.09),M.gem,0,0.4,0.16,'bookGem');
+  eqPart(g,T(0.3,0.025),M.trim,0,0.34,0,'bookOrbit',Math.PI/2.5);}
+ else if(/Orb/.test(n)){
+  eqPart(g,O(0.24),M.gem,0,0.42,0,'orbCore',0,0,0,1,1.5,1);
+  eqPart(g,T(0.34,0.035),M.trim,0,0.42,0,'orbRing',Math.PI/2.6);
+  eqPart(g,CY(0.05,0.09,0.3),M.dark,0,0.05,0,'orbHandle');}
+ else{ // belati kiri: pedang pendek ramping
+  const w=buildWeaponVisual(it);w.scale.setScalar(0.62);w.position.y=0.02;g.add(w);}
+ g.userData.variant='weaponL:'+M.theme;return g;}
+function buildAccVisual(it){
+ if(/Cincin|Segel|Lingkar|Amulet/.test(it.name)){
+  const h=buildRingVisual(it);h.name='eqAcc';return {holder:h,bone:'hand.r'};}
+ const relic=buildRelicVisual(it);relic.orb.name='eqAcc';
+ return {holder:relic.orb,aura:relic.aura,bone:'chest'};}
+function buildWingsVisual(it){
+ const g=new THREE.Group();g.name='eqWings';const M=eqMats(it),n=it.name;
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(a,h,sg)=>new THREE.ConeGeometry(a,h,sg||7),
+  O=a=>new THREE.OctahedronGeometry(a);
+ if(/Cape/.test(n)){ // cape bersegmen bergoyang
+  const cape=new THREE.Group();cape.name='eqCape';cape.position.set(0,1.38,-0.4);
+  for(let i=0;i<3;i++){const seg=eqMesh(B(0.6+i*0.07,0.34,0.05),M.main,
+    0,-0.16-i*0.3,-0.02-i*0.05,'capeSeg'+i);seg.rotation.x=0.1+i*0.09;cape.add(seg);}
+  eqPart(cape,O(0.1),M.gem,0,0.02,0.05,'capeClasp');
+  eqPart(cape,B(0.64,0.07,0.055),M.trim,0,-0.98,-0.19,'capeHem',0.28);
+  g.add(cape);eqFx.cape=cape;}
+ else{ // sayap mengepak: rangka + bulu/membran berlapis
+  [-1,1].forEach(sd=>{
+   const wing=new THREE.Group();wing.name=sd<0?'wingL':'wingR';
+   wing.position.set(sd*0.18,1.34,-0.34);
+   const featherMat=M.theme==='holy'?eqMat(0xffffff,0xffe082,0.35):M.main;
+   for(let i=0;i<4;i++){
+    const f=eqPart(wing,C(0.15-i*0.02,0.8-i*0.11,6),featherMat,
+     sd*(0.28+i*0.19),0.34-i*0.17,-0.05-i*0.03,'wingFeather'+i,
+     0.25,0,-sd*(1.15-i*0.24),1,1,0.28);
+    eqPart(wing,C(0.11-i*0.015,0.54-i*0.08,6),M.trim,
+     sd*(0.25+i*0.18),0.08-i*0.15,-0.02-i*0.03,'wingCovert'+i,
+     0.25,0,-sd*(1.3-i*0.22),1,1,0.3);}
+   eqPart(wing,O(0.1),M.gem,sd*0.08,0.32,0.02,'wingGem');
+   g.add(wing);
+   if(sd<0)eqFx.wingL=wing;else eqFx.wingR=wing;});
+  eqPart(g,B(0.34,0.3,0.12),M.trim,0,1.32,-0.36,'wingsMount');}
+ g.userData.variant='wings:'+M.theme;return g;}
+
 function buildRingVisual(it){
  const r=it.rarity,plus=it.plus||0;
  const holder=new THREE.Group();holder.name='eqRingOrbit';
@@ -5821,21 +6024,27 @@ const EQ_FIT={warrior:{w:1,head:1},knight:{w:0.99,head:1.02},
  mage:{w:0.98,head:0.98},cleric:{w:0.96,head:1.08}};
 function eqBoneNameFor(child){
  const n=child.name||'';
- if(/SleeveL$/.test(n))return'upperarm.l';
- if(/SleeveR$/.test(n))return'upperarm.r';
- if(/CuffL$/.test(n))return'lowerarm.l';
- if(/CuffR$/.test(n))return'lowerarm.r';
- if(/Helm|Crown|Cheek|NeckGuard|NoseGuard|armorHorn|robeHood|holyHalo|frostCrown|dragonHornArmor|plateCrest/.test(n))return'head';
- if(/Fauld|armorBelt|armorBuckle|armorSkirt|robeSkirt|robeRope|dragonTailArmor|armorLegendRing/.test(n))return'hips';
+ if(/^(hat|armorHelm|armorCrown)/.test(n)||/Cheek|NeckGuard|NoseGuard|armorHorn|robeHood|holyHalo|frostCrown|dragonHornArmor|plateCrest/.test(n))return'head';
+ if(/SleeveL$|tshirtCuffL$/.test(n))return'upperarm.l';
+ if(/SleeveR$|tshirtCuffR$/.test(n))return'upperarm.r';
+ if(/armorCuffL$/.test(n))return'lowerarm.l';
+ if(/armorCuffR$/.test(n))return'lowerarm.r';
+ if(/bottomLegL$|bottomCuffL$|bottomStripeL$/.test(n))return'upperleg.l';
+ if(/bottomLegR$|bottomCuffR$|bottomStripeR$/.test(n))return'upperleg.r';
+ if(/bottomKneeL$|shoeShaftL$|shoeCuffL$|shoeWingL$|shoeGemL$/.test(n))return'lowerleg.l';
+ if(/bottomKneeR$|shoeShaftR$|shoeCuffR$|shoeWingR$|shoeGemR$/.test(n))return'lowerleg.r';
+ if(/shoe(Foot|Sole|Toe|Buckle|Strap|AnkleStrap)L$/.test(n))return'foot.l';
+ if(/shoe(Foot|Sole|Toe|Buckle|Strap|AnkleStrap)R$/.test(n))return'foot.r';
+ if(/^(bottom|armorFauld|armorBelt|armorBuckle|armorSkirt|robeSkirt|robeRope|dragonTailArmor|armorLegendRing)/.test(n))return'hips';
  return'chest';
 }
-function splitArmorToBones(armor){
+function splitToBones(armor,prefix){
  const fit=EQ_FIT[P.job]||EQ_FIT.warrior;
  const as=(armor.scale&&armor.scale.x)||1;
  const parts={};
  const holderFor=bone=>{
   if(!parts[bone]){const h=new THREE.Group();
-   h.name='eqArmor_'+bone;h.userData.eqBone=bone;parts[bone]=h;}
+   h.name=(prefix||'eqArmor')+'_'+bone;h.userData.eqBone=bone;parts[bone]=h;}
   return parts[bone];};
  [...armor.children].forEach(child=>{
   const bone=eqBoneNameFor(child),holder=holderFor(bone);
@@ -5847,6 +6056,16 @@ function splitArmorToBones(armor){
   }else if(bone==='lowerarm.l'||bone==='lowerarm.r'){
    child.position.set(0,0.17,0);child.rotation.set(0,0,0);
    child.scale.set(0.9,0.6,0.9);
+  }else if(bone==='upperleg.l'||bone==='upperleg.r'){
+   /* sumbu Y lokal upperleg = sepanjang paha ke lutut */
+   child.position.set(0,0.1,0);child.rotation.set(0,0,0);
+   child.scale.set(0.88,0.62,0.88);
+  }else if(bone==='lowerleg.l'||bone==='lowerleg.r'){
+   child.position.set(0,0.12,0.02);child.rotation.set(0,0,0);
+   child.scale.set(0.88,0.66,0.88);
+  }else if(bone==='foot.l'||bone==='foot.r'){
+   child.position.set(0,-0.03,0.05);child.rotation.set(0,0,0);
+   child.scale.set(0.85,0.85,0.85);
   }else{
    const bp=EQ_BONE_POS[bone],k=1/EQ_MODEL_SCALE;
    const w=bone==='head'?fit.head:fit.w;
@@ -5859,6 +6078,7 @@ function splitArmorToBones(armor){
  });
  return parts;
 }
+function splitArmorToBones(armor){return splitToBones(armor,'eqArmor');}
 function eqFindBone(root,name){
  /* GLTFLoader menyanitasi nama node: titik dihapus, jadi bone GLB
     'upperarm.r'/'handslot.r'/'hand.r' menjadi 'upperarmr' dst.
@@ -5876,7 +6096,7 @@ function clearEqVisual(){
  if(!playerMesh)return;
  const kill=[];
  playerMesh.traverse(o=>{
-  if(o!==playerMesh&&/^(eqVisual|eqArmor_.+|eqRingOrbit|eqRelic|eqRelicAura)$/.test(o.name||''))
+  if(o!==playerMesh&&/^(eqVisual|eq(Hat|Tshirt|Bottom|Shoes|Wings|Armor)_.+|eqAcc|eqRingOrbit|eqRelic|eqRelicAura)$/.test(o.name||''))
    kill.push(o);});
  kill.forEach(o=>{
   if(o.parent)o.parent.remove(o);
@@ -5899,31 +6119,32 @@ function refreshEquipmentVisual(){
  eqVisualGroup=new THREE.Group();eqVisualGroup.name='eqVisual';
  eqVisualGroup.userData.keep=true;playerMesh.add(eqVisualGroup);
  const root=playerModelRoot;
- hideBuiltinArmor(root,!!P.equipment.Armor);
- if(P.equipment.Armor){
-  const armor=buildArmorVisual(P.equipment.Armor);
+ hideBuiltinArmor(root,!!(P.equipment.Hat||P.equipment.Tshirt));
+ const builders={Hat:buildHatVisual,Tshirt:buildTshirtVisual,
+  Bottom:buildBottomVisual,Shoes:buildShoesVisual,Wings:buildWingsVisual};
+ for(const slot of Object.keys(builders)){
+  const it=P.equipment[slot];if(!it)continue;
+  const visual=builders[slot](it);
   if(root){
-   const parts=splitArmorToBones(armor);
+   const parts=splitToBones(visual,'eq'+slot);
    for(const bone of Object.keys(parts)){
     const b=eqFindBone(root,bone);
     (b||root).add(parts[bone]);}
-   if(parts.chest)parts.chest.userData.variant=armor.userData.variant;
-   eqFx.cape=parts.chest?parts.chest.getObjectByName('eqCape'):null;
-  }else eqVisualGroup.add(armor);
+   const main=parts.chest||parts.head||parts.hips;
+   if(main)main.userData.variant=visual.userData.variant;
+   if(slot==='Wings'){
+    eqFx.cape=parts.chest?parts.chest.getObjectByName('eqCape'):null;
+    eqFx.wingL=parts.chest?parts.chest.getObjectByName('wingL'):null;
+    eqFx.wingR=parts.chest?parts.chest.getObjectByName('wingR'):null;}
+  }else eqVisualGroup.add(visual);
  }
- if(P.equipment.Ring){
-  const ring=buildRingVisual(P.equipment.Ring);
-  const hand=root&&eqFindBone(root,'hand.r');
-  if(hand)hand.add(ring);
-  else if(root)(eqFindBone(root,'chest')||root).add(ring);
-  else{ring.position.set(0.88,1.08,0);eqVisualGroup.add(ring);}
- }
- if(P.equipment.Relic){
-  const relic=buildRelicVisual(P.equipment.Relic);
-  const chest=root&&eqFindBone(root,'chest');
-  if(chest)chest.add(relic.orb);
-  else{relic.orb.position.set(0,1.15,0);eqVisualGroup.add(relic.orb);}
-  eqVisualGroup.add(relic.aura);
+ if(P.equipment.Acc){
+  const acc=buildAccVisual(P.equipment.Acc);
+  const bone=root&&eqFindBone(root,acc.bone);
+  if(bone)bone.add(acc.holder);
+  else if(root)(eqFindBone(root,'chest')||root).add(acc.holder);
+  else{acc.holder.position.set(0.88,1.08,0);eqVisualGroup.add(acc.holder);}
+  if(acc.aura)eqVisualGroup.add(acc.aura);
  }
  refreshWeapon();
 }
@@ -5939,6 +6160,9 @@ function updateEqVisual(dt,t){
  if(eqFx.cape)eqFx.cape.rotation.x=0.06+Math.sin(t*2.2)*0.07+
   clamp(playerSpeedNow*0.012,0,0.22);
  if(eqFx.weaponAura)eqFx.weaponAura.rotation.y=t*4.5;
+ const flap=Math.sin(t*3.2)*0.16+clamp(playerSpeedNow*0.02,0,0.3);
+ if(eqFx.wingL)eqFx.wingL.rotation.z=flap;
+ if(eqFx.wingR)eqFx.wingR.rotation.z=-flap;
 }
 /* ---- NPC 3D ---- */
 function nameSprite(text){
@@ -6146,19 +6370,30 @@ function spawnAll(){
   b.mesh.scale.setScalar(1.9);}
 }
 function itemIdOf(slot,name){return slot.toLowerCase()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+/* Formula stat resmi per slot — server validate.js memakai cap yang sama. */
+const SLOT_STAT={ // [atk,def,hp,speed,regen] pengali base*mult
+ Hat:[0.25,0.75,5,0,0],Tshirt:[0.3,1.4,6,0,0],Bottom:[0.2,0.85,4.5,0,0],
+ Shoes:[0.2,0.5,3,0.012,0],WeaponR:[2.2,0.15,2,0,0],WeaponL:[0.9,0.9,3.5,0,0],
+ Acc:[0.55,0.3,3,0,0],Wings:[0.25,0.45,7,0,0.35]};
+function itemStatsFor(slot,lv,rarity,randomize){
+ const mult=RARITY[rarity][3],base=2+lv*0.9,f=SLOT_STAT[slot]||SLOT_STAT.Acc;
+ const rndF=()=>randomize?0.55+Math.random()*0.45:1;
+ return {atk:Math.round(base*f[0]*mult*rndF()),def:Math.round(base*f[1]*mult*rndF()),
+  hp:Math.round(base*f[2]*mult*rndF()),
+  speed:+(f[3]*mult*rndF()).toFixed(4),regen:+(base*f[4]*mult*rndF()).toFixed(2),
+  crit:slot==='Acc'?(rarity>=1?+(0.015*rarity).toFixed(3):0)
+   :(rarity>=2?+(0.012*rarity).toFixed(3):0)};}
 function makeItem(lv,minRarity){
- const slot=SLOTS[irnd(0,3)];
+ const slot=SLOTS[irnd(0,SLOTS.length-1)];
  let r=Math.random();let ri=r<0.55?0:r<0.82?1:r<0.96?2:3;
  if(minRarity!=null)ri=Math.max(ri,minRarity);
- const mult=RARITY[ri][3],base=2+lv*0.9;
+ const mult=RARITY[ri][3];
  const baseName=ITEM_NAMES[slot][irnd(0,ITEM_NAMES[slot].length-1)];
- const it={id:uid++,itemId:itemIdOf(slot,baseName),slot,rarity:ri,lv,jobReq:itemJobReq(slot,baseName),
-  name:RARITY[ri][0]+' '+baseName+' Lv'+lv,
-  atk:slot==='Weapon'?Math.round(base*2.2*mult):Math.round(base*0.4*mult*Math.random()),
-  def:slot==='Armor'?Math.round(base*1.4*mult):Math.round(base*0.3*mult*Math.random()),
-  hp:Math.round(base*6*mult*Math.random()),
-  crit:ri>=2?+(0.02*ri).toFixed(2):0};
- it.price=Math.round((8+lv*3)*mult);it.power=it.atk*2+it.def*1.6+it.hp*0.15+it.crit*300;
+ const it=Object.assign({id:uid++,itemId:itemIdOf(slot,baseName),slot,rarity:ri,lv,
+  jobReq:itemJobReq(slot,baseName),name:RARITY[ri][0]+' '+baseName+' Lv'+lv,plus:0},
+  itemStatsFor(slot,lv,ri,true));
+ it.price=Math.round((8+lv*3)*mult);
+ it.power=it.atk*2+it.def*1.6+it.hp*0.15+it.crit*300+it.speed*400+it.regen*4;
  return it;
 }
 function dropLoot(m){
@@ -6346,7 +6581,7 @@ function completeTutQuest(){
  if(q.id==='tut-3'&&P.inventory.length<P.invCap){
   const rewardArmor={warrior:'Plat Baja',knight:'Zirah Suci',
    mage:'Jubah Penyihir',cleric:'Zirah Kulit'}[P.job];
-  const it=makeGmItem('Armor',rewardArmor,1);P.inventory.push(it);
+  const it=makeGmItem('Tshirt',rewardArmor,1);P.inventory.push(it);
   showMsg('🎁 Hadiah equipment: '+it.name);}
  showMsg('📜 Quest tutorial selesai: '+q.t+' (+'+(r.gold||0)+' gold'+
   (r.exp?', +'+r.exp+' EXP':'')+')');SFX.quest();
@@ -6541,7 +6776,7 @@ let joyVec={x:0,y:0},keys={},autoQuest=false,autoHunt=false,curZone=-1,faceAngle
 function faceTowards(x,z){faceAngle=Math.atan2(x-P.x,z-P.z);}
 function movePlayer(dx,dz,dt,speed){
  const len=Math.hypot(dx,dz);if(len<0.01)return false;
- dx/=len;dz/=len;const sp=(speed||13)*(window.__gmSpeed||1);
+ dx/=len;dz/=len;const sp=(speed||13)*(window.__gmSpeed||1)*(P?stats().speedMul:1);
  faceAngle=Math.atan2(dx,dz);
  // kemiringan memperlambat tanjakan landai; tebing curam diblokir tryMoveEntity
  const h0=groundHeightAt(currentMap,P.x,P.z);
@@ -6784,7 +7019,9 @@ function itemCompareHtml(it){
    (d>0?'▲':d<0?'▼':'=')+' '+t+'</span>';};
  return '<br>⚖️ vs dipakai ('+eq.name+plusLabel(eq)+'): '+
   row('ATK','atk')+' · '+row('DEF','def')+' · '+row('HP','hp')+' · '+
-  row('Crit','crit',d=>(d>0?'+':'')+Math.round(d*100)+'%');}
+  row('Crit','crit',d=>(d>0?'+':'')+Math.round(d*100)+'%')+
+  ((it.speed||eq.speed)?' · '+row('Speed','speed',d=>(d>0?'+':'')+Math.round(d*100)+'%'):'')+
+  ((it.regen||eq.regen)?' · '+row('Regen','regen',d=>(d>0?'+':'')+d.toFixed(1)):'');}
 function sortedInvIndices(){
  const idx=P.inventory.map((it,i)=>i)
   .filter(i=>invFilter==='all'||P.inventory[i].slot===invFilter);
@@ -6795,19 +7032,33 @@ function sortedInvIndices(){
   :key(P.inventory[a])-key(P.inventory[b]));
  return idx;}
 function itemLabel(it){return SLOT_ICON[it.slot]+' '+it.name+plusLabel(it);}
-function itemStats(it){return 'ATK +'+it.atk+' · DEF +'+it.def+' · HP +'+it.hp+
- (it.crit?' · Crit +'+Math.round(it.crit*100)+'%':'')+' · Jual '+it.price+' gold';}
+function itemStats(it){return (SLOT_LABEL[it.slot]||it.slot)+' · ATK +'+it.atk+
+ ' · DEF +'+it.def+' · HP +'+it.hp+
+ (it.crit?' · Crit +'+Math.round(it.crit*100)+'%':'')+
+ (it.speed?' · Speed +'+Math.round(it.speed*100)+'%':'')+
+ (it.regen?' · Regen +'+it.regen+'/dtk':'')+' · Jual '+it.price+' gold';}
 function renderInventory(){
  $('invCap').textContent='('+P.inventory.length+'/'+P.invCap+' slot)';
+ const pet=P.pet&&typeof petDef==='function'?petDef():null;
  $('eqRow').innerHTML=SLOTS.map(s=>{const it=P.equipment[s];
-  return '<div class="eqslot" data-eq="'+s+'" style="cursor:pointer"><div style="font-size:22px">'+SLOT_ICON[s]+'</div><b>'+s+'</b><br>'+
+  return '<div class="eqslot'+(it?' filled':'')+'" data-eq="'+s+'" style="cursor:pointer"><div style="font-size:22px">'+SLOT_ICON[s]+'</div><b>'+SLOT_LABEL[s]+'</b><br>'+
    (it?'<span style="color:'+RARITY[it.rarity][2]+'">'+it.name+plusLabel(it)+'</span>'+
-    '<br><small style="color:#9fc6e8">👁️ '+eqVisualDesc(it)+'</small>'
-    :'<span style="color:#889">— kosong —</span>')+'</div>';}).join('');
+    '<small>👁️ '+eqVisualDesc(it)+'</small><small>ketuk: lepas / enchant</small>'
+    :'<span style="color:#889">— kosong —</span><small>ketuk: cari di tas</small>')+'</div>';}).join('')
+  +'<div class="eqslot'+(pet?' filled':'')+'" data-eq="Pet" style="cursor:pointer"><div style="font-size:22px">'+(pet?pet.icon:SLOT_ICON.Pet)+'</div><b>Pet</b><br>'+
+   (pet?'<span style="color:#8aff9a">'+pet.name+'</span><small>'+pet.desc+'</small><small>ketuk: ganti di Mall</small>'
+    :'<span style="color:#889">— kosong —</span><small>ketuk: beli di Item Mall</small>')+'</div>';
  document.querySelectorAll('#eqRow .eqslot').forEach(el=>{
-  el.onclick=()=>{const it=P.equipment[el.dataset.eq];if(it){selItem=it;renderInventory();}};});
+  el.onclick=()=>{const slot=el.dataset.eq;
+   if(slot==='Pet'){closePanel('invPanel');renderMall();openPanel('mallPanel');return;}
+   const it=P.equipment[slot];
+   if(it){selItem=it;renderInventory();}
+   else{invFilter=slot;selItem=null;renderInventory();
+    showMsg(SLOT_ICON[slot]+' Pilih item '+SLOT_LABEL[slot]+' dari tas untuk dipakai');}};});
  const b=eqBonus();
- $('eqBonus').textContent='Bonus equipment: ATK +'+b.atk+' · DEF +'+b.def+' · HP +'+b.hp+' · Crit +'+Math.round(b.crit*100)+'%';
+ $('eqBonus').textContent='Bonus equipment: ATK +'+b.atk+' · DEF +'+b.def+' · HP +'+b.hp+
+  ' · Crit +'+Math.round(b.crit*100)+'%'+(b.speed?' · Speed +'+Math.round(b.speed*100)+'%':'')+
+  (b.regen?' · Regen +'+b.regen.toFixed(1)+'/dtk':'');
  document.querySelectorAll('#invTools [data-invsort]').forEach(b=>{
   b.classList.toggle('on',b.dataset.invsort===invSort);
   b.onclick=()=>{invSort=b.dataset.invsort;renderInventory();};});
@@ -6973,7 +7224,26 @@ function normalizeSave(p){
  const out=Object.assign(base,p);
  out.inventory=Array.isArray(p.inventory)?p.inventory:[];
  out.invCap=p.invCap||50;out.invExpansions=p.invExpansions||0;
- out.equipment=Object.assign({Weapon:null,Armor:null,Ring:null,Relic:null},p.equipment||{});
+ /* Migrasi slot lama: Weapon->WeaponR, Armor->Tshirt, Ring/Relic->Acc.
+    Bila Ring+Relic sama-sama terpasang, Relic masuk tas agar tidak hilang. */
+ out.equipment={Hat:null,Tshirt:null,Bottom:null,Shoes:null,WeaponR:null,WeaponL:null,Acc:null,Wings:null};
+ const migrateItem=it=>{
+  if(!it)return it;
+  if(LEGACY_SLOT[it.slot])it.slot=LEGACY_SLOT[it.slot];
+  const mm=(it.name||'').match(/^(?:Common|Rare|Epic|Legendary) (.+) Lv\d+$/);
+  if(mm)it.itemId=itemIdOf(it.slot,mm[1]);
+  if(it.speed==null)it.speed=0;if(it.regen==null)it.regen=0;
+  if(it.plus==null)it.plus=0;
+  return it;};
+ out.inventory.forEach(migrateItem);
+ const oldEq=p.equipment||{};
+ for(const s of SLOTS)if(oldEq[s])out.equipment[s]=migrateItem(oldEq[s]);
+ if(oldEq.Weapon&&!out.equipment.WeaponR)out.equipment.WeaponR=migrateItem(oldEq.Weapon);
+ if(oldEq.Armor&&!out.equipment.Tshirt)out.equipment.Tshirt=migrateItem(oldEq.Armor);
+ if(oldEq.Ring&&!out.equipment.Acc)out.equipment.Acc=migrateItem(oldEq.Ring);
+ if(oldEq.Relic){
+  if(!out.equipment.Acc)out.equipment.Acc=migrateItem(oldEq.Relic);
+  else out.inventory.push(migrateItem(oldEq.Relic));}
  out.gems=p.gems!=null?p.gems:5;
  /* Migrasi save lama: dulu 8 zona menyambung (x global 0..1540).
     Save baru menyimpan mapId + koordinat lokal map itu. */
@@ -6990,10 +7260,8 @@ function normalizeSave(p){
  out.settings=p.settings||null;
  out.tutQuestIdx=clamp(p.tutQuestIdx|0,0,TUTORIAL_QUESTS.length);
  out.tutQuestProg=Math.max(0,p.tutQuestProg|0);
- const mapOld=it=>{if(it&&!it.itemId&&it.name){const mm=it.name.match(/^(?:Common|Rare|Epic|Legendary) (.+) Lv\d+$/);
-   if(mm)it.itemId=itemIdOf(it.slot,mm[1]);}return it;};
- out.inventory.forEach(mapOld);
- Object.keys(out.equipment).forEach(k=>mapOld(out.equipment[k]));
+ out.inventory.forEach(migrateItem);
+ Object.keys(out.equipment).forEach(k=>migrateItem(out.equipment[k]));
  return ensureV6(out);
 }
 
@@ -7230,7 +7498,7 @@ function animate(){
   for(let ci=0;ci<cds.length;ci++)cds[ci]=Math.max(0,cds[ci]-dt);
   const st=stats();
   P.mp=Math.min(st.maxmp,P.mp+dt*(P.job2==='Archmage'?7:3.5));
-  if(P.job2==='High Priest')P.hp=Math.min(st.maxhp,P.hp+dt*st.maxhp*0.008);
+  P.hp=Math.min(st.maxhp,P.hp+dt*(st.regen+(P.job2==='High Priest'?st.maxhp*0.008:0)));
   // gerak manual relatif kamera
   let mx=joyVec.x,mz=joyVec.y;
   if(keys['w']||keys['arrowup'])mz-=1;if(keys['s']||keys['arrowdown'])mz+=1;
@@ -7888,14 +8156,25 @@ function bindOnline(){
 /* ---- item & batasan job ---- */
 function itemJobReq(slot,name){
  const n=name.toLowerCase();
- if(slot==='Weapon'){
-  if(n.includes('tongkat'))return 'mage';
+ if(slot==='WeaponR'){
+  if(n.includes('tongkat')||n.includes('busur kristal'))return 'mage';
+  if(n.includes('suci')||n.includes('trisula'))return 'knight';
+  if(n.includes('bintang'))return 'cleric';
   return 'warrior';}
- if(slot==='Armor'){
-  if(n.includes('jubah'))return 'mage';
+ if(slot==='WeaponL'){
+  if(n.includes('buku')||n.includes('orb'))return 'mage';
+  if(n.includes('perisai suci'))return 'knight';
+  return null;}
+ if(slot==='Hat'){
+  if(n.includes('topi penyihir')||n.includes('tudung'))return 'mage';
+  if(n.includes('mahkota suci'))return 'cleric';
+  return null;}
+ if(slot==='Tshirt'||slot==='Bottom'){
+  if(n.includes('jubah')||n.includes('rok penyihir'))return 'mage';
   if(n.includes('suci'))return 'knight';
   if(n.includes('kulit')&&!n.includes('naga'))return 'cleric';
-  return 'warrior';}
+  return null;}
+ if(slot==='Shoes'&&n.includes('sandal'))return 'cleric';
  return null;}
 function canEquip(it){
  if(window.__isGM)return true; // GM memakai segala jenis item tanpa perbedaan job
@@ -7903,13 +8182,11 @@ function canEquip(it){
  return it.jobReq===P.job;}
 function makeGmItem(slot,name,rarity){
  const lv=Math.max(P?P.level:1,10),mult=RARITY[rarity][3],base=2+lv*0.9;
- const it={id:uid++,itemId:itemIdOf(slot,name),slot,rarity,lv,jobReq:itemJobReq(slot,name),
-  name:RARITY[rarity][0]+' '+name+' Lv'+lv,
-  atk:slot==='Weapon'?Math.round(base*2.2*mult):Math.round(base*0.4*mult),
-  def:slot==='Armor'?Math.round(base*1.4*mult):Math.round(base*0.3*mult),
-  hp:Math.round(base*6*mult),crit:rarity>=2?+(0.02*rarity).toFixed(2):0,plus:0};
+ const it=Object.assign({id:uid++,itemId:itemIdOf(slot,name),slot,rarity,lv,
+  jobReq:itemJobReq(slot,name),name:RARITY[rarity][0]+' '+name+' Lv'+lv,plus:0},
+  itemStatsFor(slot,lv,rarity,false));
  it.price=Math.round((8+lv*3)*mult);
- it.power=it.atk*2+it.def*1.6+it.hp*0.15+it.crit*300;
+ it.power=it.atk*2+it.def*1.6+it.hp*0.15+it.crit*300+it.speed*400+it.regen*4;
  return it;}
 function gmLogServer(command){
  if(ONLINE.token&&ONLINE.isGM)api('/api/gm/command','POST',{command}).catch(()=>{});}
@@ -8591,7 +8868,7 @@ function gachaRollRarity(){
  for(let i=0;i<4;i++){acc+=GACHA_RATES[i];if(r<acc)return i;}
  return 0;}
 function makeGachaItem(rarity){
- const slot=SLOTS[irnd(0,3)];
+ const slot=SLOTS[irnd(0,SLOTS.length-1)];
  const name=ITEM_NAMES[slot][irnd(0,ITEM_NAMES[slot].length-1)];
  return makeGmItem(slot,name,rarity);}
 function gachaPull(count){
