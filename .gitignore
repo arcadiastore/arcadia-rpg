@@ -1,0 +1,24 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# Disalin otomatis oleh workflow Build APK dari www/
+android/app/src/main/assets/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Node / server
+node_modules/
+.env
+*.log
+server/db/*.json
+server/data.json
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

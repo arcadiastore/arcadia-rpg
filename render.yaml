@@ -1,3 +1,7 @@
+# Catatan: paket gratis Render memakai disk sementara. Data akun/save
+# (server/db/*.json) hilang saat deploy ulang. Untuk data permanen pakai
+# Persistent Disk (berbayar), mount ke mis. /var/data, lalu tambahkan env
+# DB_DIR=/var/data. Lihat README bagian "Deploy server ke Render".
 services:
   - type: web
     name: arcadia-rpg-server

@@ -1,14 +1,14 @@
 # Arcadia RPG — Open World 3D
 
 Game RPG open world 3D untuk Android (APK), dibangun Adi untuk Yahana dengan
-bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v5.0**
-(17 Des 2026).
+bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v19.0** (18 Des 2026).
 
 Cerita: **“Retakan Segel Arcadia”** — 5 Pilar Cahaya, serpihan Aether,
 Miasma, dan Raja Iblis penjaga pintu.
 
 ## Fitur
-- Open world **8 zona** terhubung: Desa Awal, Hutan Rimbun, Gurun Pasir,
+- **8 map terpisah** dihubungkan **Warp portal** dua arah bersyarat level:
+  Desa Awal (tutorial Lv1–10), Hutan Rimbun, Gurun Pasir,
   Gunung Es, Kastil Gelap, Rawa Terkutuk (Lv25–35), Reruntuhan Langit
   (Lv35–45), Kawah Abadi (Lv45–60), masing-masing dengan boss
   (termasuk Vespera, Vaelor, dan Malakor 2 fase)
@@ -16,10 +16,14 @@ Miasma, dan Raja Iblis penjaga pintu.
 - **Job kedua di level 10**: Berserker/Gladiator, Paladin/Dark Knight,
   Archmage/Necromancer, High Priest/Exorcist — lengkap dengan skill
   signature dan pasif
+- **Desa Awal tutorial lengkap Lv1–10**: plaza dan bangunan tertata
+  (balai desa, toko, pandai besi, penginapan, kuil, menara mage, barak),
+  terrain berbukit terencana dengan sungai + jembatan, 9 NPC, quest
+  tutorial berantai 9 tahap, monster bertahap sampai mini-boss Lv10
 - Quest chain berbeda untuk tiap job (9 quest/job) + penunjuk arah
 - **Auto Quest** dan **Auto Hunt** (otomatis jalan, bertarung, skill, potion)
 - **3D penuh** (Three.js): kamera perspektif bisa diputar dengan drag,
-  mode Dekat/Jauh/Top-Down 3D, fog dan langit per zona
+  pinch zoom, fog, rumput instanced, cuaca per map, siklus siang-malam
 - **Inventory awal 50 slot**, bisa diperluas permanen lewat **Item Mall**
   (+10 slot: 500 → 1.000 → 2.000 → 4.000 gold… atau 10 permata);
   mall juga menjual potion, elixir EXP, scroll teleport, kantong permata
@@ -40,25 +44,50 @@ Miasma, dan Raja Iblis penjaga pintu.
 - HUD mobile RPG: avatar + HP/MP/EXP, joystick analog, quest tracker,
   target frame, minimap, tombol serang besar + skill melengkung dengan
   cooldown radial, safe area notch
-- Progres tersimpan otomatis (localStorage); install APK baru menimpa
-  versi lama tanpa menghapus save
+- **Gacha permata dalam game** (rate transparan, pity Legendary maks
+  pull ke-50, permata dari gameplay — bukan uang asli)
+- **Auto-save seperti game online**: perubahan penting tersimpan seketika,
+  posisi tercatat terus saat bergerak dan saat disconnect; server menolak
+  rollback, item/stat palsu, dan lonjakan tidak masuk akal
+- Install APK baru menimpa versi lama tanpa menghapus save
 
 ## Cara main di browser
 Buka `www/index.html` lewat server lokal (model 3D di `www/models/`
-perlu dimuat lewat http, bukan `file://`), atau aktifkan GitHub Pages
-dari folder `www`.
+perlu dimuat lewat http, bukan `file://`):
+
+```bash
+cd www && python3 -m http.server 8000   # lalu buka http://localhost:8000
+```
+
+Atau tayangkan lewat GitHub Pages: di **Settings → Pages**, pilih
+**Source: GitHub Actions**. Workflow `Deploy Pages` akan menayangkan folder
+`www/` setiap ada perubahan di sana.
 
 ## Cara dapat APK
 Setiap push ke `main` memicu GitHub Actions **Build APK**. Unduh hasilnya
 di tab **Actions → run terakhir → Artifacts → arcadia-rpg-apk**, lalu
 install `app-debug.apk` di Android (izinkan install dari sumber tidak
-dikenal).
+dikenal). Workflow menyalin isi `www/` ke `android/app/src/main/assets/`
+saat build, jadi folder assets itu tidak perlu (dan tidak boleh) di-commit.
+
+Build lokal (butuh JDK 17, Android SDK, dan Gradle 8.9):
+
+```bash
+mkdir -p android/app/src/main/assets && cp -r www/. android/app/src/main/assets/
+cd android && gradle assembleDebug
+```
 
 ## Struktur
-- `www/index.html` — game (Three.js) + `www/models/*.glb` — mesh 3D
-- `android/` — proyek Android WebView pembungkus game
-  (`id.arcadia.rpg`, landscape fullscreen)
-- `.github/workflows/build-apk.yml` — build APK otomatis
+```
+www/                     game (Three.js, satu file index.html) + models/*.glb
+android/                 proyek Android WebView pembungkus game (id.arcadia.rpg)
+server/                  server online Node.js tanpa dependensi (lihat server/README.md)
+render.yaml              blueprint deploy server ke Render
+.github/workflows/
+  build-apk.yml          build APK debug otomatis (artifact: arcadia-rpg-apk)
+  pages.yml              tayang game web ke GitHub Pages
+  server-test.yml        jalankan tes server di setiap perubahan server/
+```
 
 ## Aset 3D
 Mesh karakter, monster, weapon, NPC, dan bangunan memakai **KayKit**
@@ -76,3 +105,24 @@ badge 👑 + panel GM: cari/tambah item apa pun ke inventory, command cepat &
 teks (`/item`, `/gold`, `/level`, `/tp`, `/killall`, `/god`, `/heal`, dll),
 serta bebas memakai segala jenis item tanpa perbedaan job.
 Cara menjalankan & deploy: lihat `server/README.md`.
+
+### Deploy server ke Render
+1. Di Render pilih **New → Blueprint** dan arahkan ke repo ini (`render.yaml`).
+2. Isi env `GM_PASSWORD` saat diminta (`GM_ID` sudah ada di `render.yaml`).
+3. Salin URL layanan (mis. `https://<nama-layanan>.onrender.com`) ke kolom
+   **Server URL** di menu Main Online pada game.
+
+Penting: paket gratis Render memakai disk sementara, jadi akun dan save di
+`server/db/*.json` hilang saat layanan di-deploy ulang. Untuk data permanen
+pasang Persistent Disk (paket berbayar) dan set env `DB_DIR` ke path disk itu.
+
+## Tes
+```bash
+cd server && npm test      # butuh Node 18+
+```
+Tes smoke menyalakan server sementara lalu memeriksa register/login, save sah,
+penolakan rollback, item/stat palsu, lonjakan progres, batas posisi, dan hak
+akses command GM.
+
+## Lisensi
+Kode game dan server: MIT (lihat `LICENSE`). Model 3D KayKit: CC0.
