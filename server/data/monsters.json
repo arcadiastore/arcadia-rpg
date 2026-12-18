@@ -1,20 +1,38 @@
 {
- "version": 1,
+ "version": 2,
  "monsters": [
   {
    "id": "slime",
    "name": "Slime",
+   "mapId": 0,
+   "mapKey": "desa-awal",
    "zone": 0,
    "type": "blob",
    "boss": false,
+   "miniBoss": false,
+   "area": "Padang dekat desa",
    "levelRange": [
     1,
-    4
+    2
    ],
    "hpFormula": "120*1.32^(lv-1)",
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -40,
+     "z": 30,
+     "count": 3,
+     "radius": 10
+    },
+    {
+     "x": 40,
+     "z": 36,
+     "count": 3,
+     "radius": 10
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -29,42 +47,35 @@
   {
    "id": "kelinci-liar",
    "name": "Kelinci Liar",
+   "mapId": 0,
+   "mapKey": "desa-awal",
    "zone": 0,
    "type": "blob",
    "boss": false,
+   "miniBoss": false,
+   "area": "Padang dekat desa",
    "levelRange": [
     1,
-    4
+    3
    ],
    "hpFormula": "120*1.32^(lv-1)",
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
-   "drop": {
-    "chance": 0.24,
-    "minRarity": null,
-    "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
-    ]
-   }
-  },
-  {
-   "id": "serigala",
-   "name": "Serigala",
-   "zone": 1,
-   "type": "beast",
-   "boss": false,
-   "levelRange": [
-    4,
-    8
+   "spawnGroups": [
+    {
+     "x": -62,
+     "z": 10,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "x": 62,
+     "z": 16,
+     "count": 2,
+     "radius": 10
+    }
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -79,9 +90,222 @@
   {
    "id": "goblin",
    "name": "Goblin",
-   "zone": 1,
+   "mapId": 0,
+   "mapKey": "desa-awal",
+   "zone": 0,
    "type": "humanoid",
    "boss": false,
+   "miniBoss": false,
+   "area": "Padang Latihan",
+   "levelRange": [
+    4,
+    6
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -54,
+     "z": -2,
+     "count": 3,
+     "radius": 9
+    },
+    {
+     "x": 54,
+     "z": -4,
+     "count": 3,
+     "radius": 9
+    }
+   ],
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "babi-hutan",
+   "name": "Babi Hutan",
+   "mapId": 0,
+   "mapKey": "desa-awal",
+   "zone": 0,
+   "type": "beast",
+   "boss": false,
+   "miniBoss": false,
+   "area": "Padang Latihan",
+   "levelRange": [
+    4,
+    6
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -76,
+     "z": 34,
+     "count": 2,
+     "radius": 9
+    },
+    {
+     "x": 78,
+     "z": 32,
+     "count": 2,
+     "radius": 9
+    }
+   ],
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "serigala-muda",
+   "name": "Serigala Muda",
+   "mapId": 0,
+   "mapKey": "desa-awal",
+   "zone": 0,
+   "type": "beast",
+   "boss": false,
+   "miniBoss": false,
+   "area": "Tepi Hutan",
+   "levelRange": [
+    7,
+    9
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -64,
+     "z": -64,
+     "count": 3,
+     "radius": 11
+    },
+    {
+     "x": 66,
+     "z": -60,
+     "count": 3,
+     "radius": 11
+    }
+   ],
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "bandit",
+   "name": "Bandit",
+   "mapId": 0,
+   "mapKey": "desa-awal",
+   "zone": 0,
+   "type": "humanoid",
+   "boss": false,
+   "miniBoss": false,
+   "area": "Tepi Hutan",
+   "levelRange": [
+    7,
+    9
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": 44,
+     "z": -88,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "x": -30,
+     "z": -80,
+     "count": 2,
+     "radius": 10
+    }
+   ],
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "kapten-bandit-rurik",
+   "name": "Kapten Bandit Rurik",
+   "mapId": 0,
+   "mapKey": "desa-awal",
+   "zone": 0,
+   "type": "humanoid",
+   "boss": true,
+   "miniBoss": true,
+   "area": "Reruntuhan Kecil",
+   "levelRange": [
+    10,
+    10
+   ],
+   "hpFormula": "1500*1.32^(lv-1)",
+   "atkFormula": "24*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)*7",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)*11",
+   "spawnGroups": [
+    {
+     "x": -58,
+     "z": -98,
+     "count": 1,
+     "radius": 2
+    }
+   ],
+   "drop": {
+    "chance": 1,
+    "minRarity": 2,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "serigala",
+   "name": "Serigala",
+   "mapId": 1,
+   "mapKey": "hutan-rimbun",
+   "zone": 1,
+   "type": "beast",
+   "boss": false,
+   "miniBoss": false,
+   "area": "Hutan Rimbun",
    "levelRange": [
     4,
     8
@@ -90,6 +314,63 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -48,
+     "z": 30,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "x": 52,
+     "z": -34,
+     "count": 5,
+     "radius": 16
+    }
+   ],
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "goblin-hutan",
+   "name": "Goblin Hutan",
+   "mapId": 1,
+   "mapKey": "hutan-rimbun",
+   "zone": 1,
+   "type": "humanoid",
+   "boss": false,
+   "miniBoss": false,
+   "area": "Hutan Rimbun",
+   "levelRange": [
+    4,
+    8
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -44,
+     "z": -62,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "x": 46,
+     "z": 52,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -104,9 +385,13 @@
   {
    "id": "kalajengking",
    "name": "Kalajengking",
+   "mapId": 2,
+   "mapKey": "gurun-pasir",
    "zone": 2,
    "type": "beast",
    "boss": false,
+   "miniBoss": false,
+   "area": "Gurun Pasir",
    "levelRange": [
     8,
     13
@@ -115,6 +400,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -50,
+     "z": 26,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "x": 54,
+     "z": -40,
+     "count": 5,
+     "radius": 17
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -129,9 +428,13 @@
   {
    "id": "mumi",
    "name": "Mumi",
+   "mapId": 2,
+   "mapKey": "gurun-pasir",
    "zone": 2,
    "type": "humanoid",
    "boss": false,
+   "miniBoss": false,
+   "area": "Gurun Pasir",
    "levelRange": [
     8,
     13
@@ -140,6 +443,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -46,
+     "z": -66,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "x": 48,
+     "z": 56,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -154,9 +471,13 @@
   {
    "id": "serigala-es",
    "name": "Serigala Es",
+   "mapId": 3,
+   "mapKey": "gunung-es",
    "zone": 3,
    "type": "beast",
    "boss": false,
+   "miniBoss": false,
+   "area": "Gunung Es",
    "levelRange": [
     13,
     19
@@ -165,6 +486,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -50,
+     "z": 28,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "x": 54,
+     "z": -38,
+     "count": 5,
+     "radius": 17
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -179,9 +514,13 @@
   {
    "id": "golem-es",
    "name": "Golem Es",
+   "mapId": 3,
+   "mapKey": "gunung-es",
    "zone": 3,
    "type": "golem",
    "boss": false,
+   "miniBoss": false,
+   "area": "Gunung Es",
    "levelRange": [
     13,
     19
@@ -190,6 +529,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -46,
+     "z": -64,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "x": 48,
+     "z": 54,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -204,9 +557,13 @@
   {
    "id": "skeleton",
    "name": "Skeleton",
+   "mapId": 4,
+   "mapKey": "kastil-gelap",
    "zone": 4,
    "type": "humanoid",
    "boss": false,
+   "miniBoss": false,
+   "area": "Kastil Gelap",
    "levelRange": [
     19,
     25
@@ -215,6 +572,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -52,
+     "z": 30,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "x": 54,
+     "z": 44,
+     "count": 5,
+     "radius": 17
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -229,9 +600,13 @@
   {
    "id": "ksatria-gelap",
    "name": "Ksatria Gelap",
+   "mapId": 4,
+   "mapKey": "kastil-gelap",
    "zone": 4,
    "type": "humanoid",
    "boss": false,
+   "miniBoss": false,
+   "area": "Kastil Gelap",
    "levelRange": [
     19,
     25
@@ -240,6 +615,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -48,
+     "z": -30,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "x": 52,
+     "z": -14,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -254,9 +643,13 @@
   {
    "id": "raja-iblis",
    "name": "Raja Iblis",
+   "mapId": 4,
+   "mapKey": "kastil-gelap",
    "zone": 4,
    "type": "humanoid",
    "boss": true,
+   "miniBoss": false,
+   "area": "Kastil Gelap",
    "levelRange": [
     25,
     25
@@ -265,6 +658,14 @@
    "atkFormula": "34*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)*14",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "spawnGroups": [
+    {
+     "x": 0,
+     "z": -72,
+     "count": 1,
+     "radius": 2
+    }
+   ],
    "drop": {
     "chance": 1,
     "minRarity": 2,
@@ -279,9 +680,13 @@
   {
    "id": "bog-slime",
    "name": "Bog Slime",
+   "mapId": 5,
+   "mapKey": "rawa-terkutuk",
    "zone": 5,
    "type": "blob",
    "boss": false,
+   "miniBoss": false,
+   "area": "Rawa Terkutuk",
    "levelRange": [
     25,
     35
@@ -290,6 +695,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -52,
+     "z": 34,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "x": 50,
+     "z": -58,
+     "count": 4,
+     "radius": 15
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -304,9 +723,13 @@
   {
    "id": "swamp-witch",
    "name": "Swamp Witch",
+   "mapId": 5,
+   "mapKey": "rawa-terkutuk",
    "zone": 5,
    "type": "humanoid",
    "boss": false,
+   "miniBoss": false,
+   "area": "Rawa Terkutuk",
    "levelRange": [
     25,
     35
@@ -315,6 +738,14 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": 54,
+     "z": 20,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -329,9 +760,13 @@
   {
    "id": "plague-toad",
    "name": "Plague Toad",
+   "mapId": 5,
+   "mapKey": "rawa-terkutuk",
    "zone": 5,
    "type": "beast",
    "boss": false,
+   "miniBoss": false,
+   "area": "Rawa Terkutuk",
    "levelRange": [
     25,
     35
@@ -340,6 +775,14 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -48,
+     "z": -36,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -354,9 +797,13 @@
   {
    "id": "ratu-lintah-vespera",
    "name": "Ratu Lintah Vespera",
+   "mapId": 5,
+   "mapKey": "rawa-terkutuk",
    "zone": 5,
    "type": "humanoid",
    "boss": true,
+   "miniBoss": false,
+   "area": "Rawa Terkutuk",
    "levelRange": [
     35,
     35
@@ -365,6 +812,14 @@
    "atkFormula": "34*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)*14",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "spawnGroups": [
+    {
+     "x": 0,
+     "z": -84,
+     "count": 1,
+     "radius": 2
+    }
+   ],
    "drop": {
     "chance": 1,
     "minRarity": 2,
@@ -379,9 +834,13 @@
   {
    "id": "wind-wisp",
    "name": "Wind Wisp",
+   "mapId": 6,
+   "mapKey": "reruntuhan-langit",
    "zone": 6,
    "type": "blob",
    "boss": false,
+   "miniBoss": false,
+   "area": "Reruntuhan Langit",
    "levelRange": [
     35,
     45
@@ -390,6 +849,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -52,
+     "z": 32,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "x": -48,
+     "z": -40,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -404,9 +877,13 @@
   {
    "id": "stone-gargoyle",
    "name": "Stone Gargoyle",
+   "mapId": 6,
+   "mapKey": "reruntuhan-langit",
    "zone": 6,
    "type": "golem",
    "boss": false,
+   "miniBoss": false,
+   "area": "Reruntuhan Langit",
    "levelRange": [
     35,
     45
@@ -415,6 +892,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": 54,
+     "z": 18,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "x": 50,
+     "z": -60,
+     "count": 4,
+     "radius": 15
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -429,9 +920,13 @@
   {
    "id": "archon-vaelor",
    "name": "Archon Vaelor",
+   "mapId": 6,
+   "mapKey": "reruntuhan-langit",
    "zone": 6,
    "type": "humanoid",
    "boss": true,
+   "miniBoss": false,
+   "area": "Reruntuhan Langit",
    "levelRange": [
     45,
     45
@@ -440,6 +935,14 @@
    "atkFormula": "34*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)*14",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "spawnGroups": [
+    {
+     "x": 0,
+     "z": -84,
+     "count": 1,
+     "radius": 2
+    }
+   ],
    "drop": {
     "chance": 1,
     "minRarity": 2,
@@ -454,9 +957,13 @@
   {
    "id": "magma-imp",
    "name": "Magma Imp",
+   "mapId": 7,
+   "mapKey": "kawah-abadi",
    "zone": 7,
    "type": "humanoid",
    "boss": false,
+   "miniBoss": false,
+   "area": "Kawah Abadi",
    "levelRange": [
     45,
     60
@@ -465,6 +972,20 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -52,
+     "z": 34,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "x": 50,
+     "z": -58,
+     "count": 4,
+     "radius": 15
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -479,9 +1000,13 @@
   {
    "id": "obsidian-golem",
    "name": "Obsidian Golem",
+   "mapId": 7,
+   "mapKey": "kawah-abadi",
    "zone": 7,
    "type": "golem",
    "boss": false,
+   "miniBoss": false,
+   "area": "Kawah Abadi",
    "levelRange": [
     45,
     60
@@ -490,6 +1015,14 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": 54,
+     "z": 16,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -504,9 +1037,13 @@
   {
    "id": "void-stalker",
    "name": "Void Stalker",
+   "mapId": 7,
+   "mapKey": "kawah-abadi",
    "zone": 7,
    "type": "beast",
    "boss": false,
+   "miniBoss": false,
+   "area": "Kawah Abadi",
    "levelRange": [
     45,
     60
@@ -515,6 +1052,14 @@
    "atkFormula": "9*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "spawnGroups": [
+    {
+     "x": -48,
+     "z": -38,
+     "count": 5,
+     "radius": 16
+    }
+   ],
    "drop": {
     "chance": 0.24,
     "minRarity": null,
@@ -527,11 +1072,15 @@
    }
   },
   {
-   "id": "malakor-sang-arsitek-miasma",
+   "id": "malakor",
    "name": "Malakor, Sang Arsitek Miasma",
+   "mapId": 7,
+   "mapKey": "kawah-abadi",
    "zone": 7,
    "type": "humanoid",
    "boss": true,
+   "miniBoss": false,
+   "area": "Kawah Abadi",
    "levelRange": [
     60,
     60
@@ -540,6 +1089,14 @@
    "atkFormula": "34*1.22^(lv-1)",
    "expFormula": "16*1.3^(lv-1)*14",
    "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "spawnGroups": [
+    {
+     "x": 0,
+     "z": -86,
+     "count": 1,
+     "radius": 2
+    }
+   ],
    "drop": {
     "chance": 1,
     "minRarity": 2,

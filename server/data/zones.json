@@ -1,125 +1,2010 @@
 {
- "version": 1,
- "zones": [
+ "version": 2,
+ "coordinateSystem": "local-per-map",
+ "maps": [
   {
    "id": 0,
-   "name": "Desa Awal",
+   "key": "desa-awal",
+   "name": "Desa Awal Arcadia",
+   "subtitle": "Desa & Padang Latihan · Tutorial",
    "levelRange": [
     1,
-    4
+    10
    ],
-   "centerX": 0,
+   "size": [
+    240,
+    280
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 62
+   },
+   "bounds": {
+    "xMin": -120,
+    "xMax": 120,
+    "zMin": -140,
+    "zMax": 140
+   },
+   "decor": "village",
+   "weather": [
+    "cerah",
+    "cerah",
+    "berawan",
+    "hujan"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.5,
+    "base": 1
+   },
+   "warps": [
+    {
+     "to": 1,
+     "x": 0,
+     "z": -122,
+     "requiredLevel": 4,
+     "label": "Hutan Rimbun",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pemandu-lyra",
+     "name": "Pemandu Lyra",
+     "role": "Pemandu Tutorial",
+     "x": 4,
+     "z": 56
+    },
+    {
+     "id": "mentor-warrior",
+     "name": "Mentor Warrior Bram",
+     "role": "Mentor Warrior",
+     "x": -24,
+     "z": 44
+    },
+    {
+     "id": "mentor-knight",
+     "name": "Mentor Knight Seren",
+     "role": "Mentor Knight",
+     "x": -30,
+     "z": 76
+    },
+    {
+     "id": "mentor-mage",
+     "name": "Mentor Mage Elion",
+     "role": "Mentor Mage",
+     "x": 30,
+     "z": 76
+    },
+    {
+     "id": "mentor-cleric",
+     "name": "Mentor Cleric Mira",
+     "role": "Mentor Cleric",
+     "x": 24,
+     "z": 44
+    },
+    {
+     "id": "pedagang-sella",
+     "name": "Pedagang Sella",
+     "role": "Pedagang",
+     "x": 18,
+     "z": 64
+    },
+    {
+     "id": "pandai-besi-durgan",
+     "name": "Pandai Besi Durgan",
+     "role": "Pandai Besi",
+     "x": -18,
+     "z": 64
+    },
+    {
+     "id": "penyembuh-ana",
+     "name": "Penyembuh Ana",
+     "role": "Penyembuh",
+     "x": 12,
+     "z": 84
+    },
+    {
+     "id": "penjaga-warp-tomas",
+     "name": "Penjaga Warp Tomas",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -116
+    }
+   ],
+   "monsterIds": [
+    "slime",
+    "kelinci-liar",
+    "goblin",
+    "babi-hutan",
+    "serigala-muda",
+    "bandit",
+    "kapten-bandit-rurik"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "slime",
+     "x": -40,
+     "z": 30,
+     "count": 3,
+     "radius": 10
+    },
+    {
+     "mobId": "slime",
+     "x": 40,
+     "z": 36,
+     "count": 3,
+     "radius": 10
+    },
+    {
+     "mobId": "kelinci-liar",
+     "x": -62,
+     "z": 10,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "kelinci-liar",
+     "x": 62,
+     "z": 16,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "goblin",
+     "x": -54,
+     "z": -2,
+     "count": 3,
+     "radius": 9
+    },
+    {
+     "mobId": "goblin",
+     "x": 54,
+     "z": -4,
+     "count": 3,
+     "radius": 9
+    },
+    {
+     "mobId": "babi-hutan",
+     "x": -76,
+     "z": 34,
+     "count": 2,
+     "radius": 9
+    },
+    {
+     "mobId": "babi-hutan",
+     "x": 78,
+     "z": 32,
+     "count": 2,
+     "radius": 9
+    },
+    {
+     "mobId": "serigala-muda",
+     "x": -64,
+     "z": -64,
+     "count": 3,
+     "radius": 11
+    },
+    {
+     "mobId": "serigala-muda",
+     "x": 66,
+     "z": -60,
+     "count": 3,
+     "radius": 11
+    },
+    {
+     "mobId": "bandit",
+     "x": 44,
+     "z": -88,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "bandit",
+     "x": -30,
+     "z": -80,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "kapten-bandit-rurik",
+     "x": -58,
+     "z": -98,
+     "count": 1,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "key": "hutan-rimbun",
+   "name": "Hutan Rimbun",
+   "subtitle": "Hutan Serigala & Goblin",
+   "levelRange": [
+    4,
+    8
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
     "xMin": -110,
     "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
-  },
-  {
-   "id": 1,
-   "name": "Hutan Rimbun",
-   "levelRange": [
-    4,
-    8
+   },
+   "decor": "forest",
+   "weather": [
+    "cerah",
+    "berawan",
+    "hujan",
+    "hujan",
+    "kabut"
    ],
-   "centerX": 220,
-   "bounds": {
-    "xMin": 110,
-    "xMax": 330,
-    "zMin": -130,
-    "zMax": 130
-   }
+   "music": {
+    "mode": "calm",
+    "tempo": 0.46,
+    "base": 0.94
+   },
+   "warps": [
+    {
+     "to": 0,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Desa Awal Arcadia",
+     "arrive": {
+      "x": 0,
+      "z": -112
+     }
+    },
+    {
+     "to": 2,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 8,
+     "label": "Gurun Pasir",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pemburu-raka",
+     "name": "Pemburu Hutan Raka",
+     "role": "Pemburu",
+     "x": -16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-hutan",
+     "name": "Penjaga Warp Nia",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "serigala",
+    "goblin-hutan"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "serigala",
+     "x": -48,
+     "z": 30,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "serigala",
+     "x": 52,
+     "z": -34,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "goblin-hutan",
+     "x": -44,
+     "z": -62,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "goblin-hutan",
+     "x": 46,
+     "z": 52,
+     "count": 5,
+     "radius": 16
+    }
+   ]
   },
   {
    "id": 2,
+   "key": "gurun-pasir",
    "name": "Gurun Pasir",
+   "subtitle": "Bukit Pasir & Reruntuhan",
    "levelRange": [
     8,
     13
    ],
-   "centerX": 440,
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
-    "xMin": 330,
-    "xMax": 550,
+    "xMin": -110,
+    "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
+   },
+   "decor": "desert",
+   "weather": [
+    "cerah",
+    "cerah",
+    "berawan",
+    "badaiPasir"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.52,
+    "base": 0.89
+   },
+   "warps": [
+    {
+     "to": 1,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Hutan Rimbun",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 3,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 13,
+     "label": "Gunung Es",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pandai-besi-gurun",
+     "name": "Pandai Besi Durgan",
+     "role": "Pandai Besi",
+     "x": 16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-gurun",
+     "name": "Penjaga Warp Sari",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "kalajengking",
+    "mumi"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "kalajengking",
+     "x": -50,
+     "z": 26,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "kalajengking",
+     "x": 54,
+     "z": -40,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "mumi",
+     "x": -46,
+     "z": -66,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "mumi",
+     "x": 48,
+     "z": 56,
+     "count": 5,
+     "radius": 16
+    }
+   ]
   },
   {
    "id": 3,
+   "key": "gunung-es",
    "name": "Gunung Es",
+   "subtitle": "Puncak Beku",
    "levelRange": [
     13,
     19
    ],
-   "centerX": 660,
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
-    "xMin": 550,
-    "xMax": 770,
+    "xMin": -110,
+    "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
+   },
+   "decor": "ice",
+   "weather": [
+    "cerah",
+    "berawan",
+    "salju",
+    "salju"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.56,
+    "base": 1.06
+   },
+   "warps": [
+    {
+     "to": 2,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Gurun Pasir",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 4,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 19,
+     "label": "Kastil Gelap",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pendeta-mira",
+     "name": "Pendeta Salju Mira",
+     "role": "Pendeta",
+     "x": -16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-es",
+     "name": "Penjaga Warp Bimo",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "serigala-es",
+    "golem-es"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "serigala-es",
+     "x": -50,
+     "z": 28,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "serigala-es",
+     "x": 54,
+     "z": -38,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "golem-es",
+     "x": -46,
+     "z": -64,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "golem-es",
+     "x": 48,
+     "z": 54,
+     "count": 5,
+     "radius": 16
+    }
+   ]
   },
   {
    "id": 4,
+   "key": "kastil-gelap",
    "name": "Kastil Gelap",
+   "subtitle": "Makam & Dungeon Wave",
    "levelRange": [
     19,
     25
    ],
-   "centerX": 880,
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
-    "xMin": 770,
-    "xMax": 990,
+    "xMin": -110,
+    "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
+   },
+   "decor": "castle",
+   "weather": [
+    "berawan",
+    "kabut",
+    "kabut",
+    "hujan"
+   ],
+   "music": {
+    "mode": "tense",
+    "tempo": 0.36,
+    "base": 0.92
+   },
+   "warps": [
+    {
+     "to": 3,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Gunung Es",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 5,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 25,
+     "label": "Rawa Terkutuk",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ksatria-vex",
+     "name": "Ksatria Bayangan Vex",
+     "role": "Penjaga Kastil",
+     "x": 18,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-kastil",
+     "name": "Penjaga Warp Vex",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "skeleton",
+    "ksatria-gelap",
+    "raja-iblis"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "skeleton",
+     "x": -52,
+     "z": 30,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "skeleton",
+     "x": 54,
+     "z": 44,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "ksatria-gelap",
+     "x": -48,
+     "z": -30,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "ksatria-gelap",
+     "x": 52,
+     "z": -14,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "raja-iblis",
+     "x": 0,
+     "z": -72,
+     "count": 1,
+     "radius": 2
+    }
+   ]
   },
   {
    "id": 5,
+   "key": "rawa-terkutuk",
    "name": "Rawa Terkutuk",
+   "subtitle": "Genangan Racun Vespera",
    "levelRange": [
     25,
     35
    ],
-   "centerX": 1100,
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
-    "xMin": 990,
-    "xMax": 1210,
+    "xMin": -110,
+    "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
+   },
+   "decor": "swamp",
+   "weather": [
+    "kabut",
+    "hujan",
+    "berawan",
+    "kabut"
+   ],
+   "music": {
+    "mode": "tense",
+    "tempo": 0.4,
+    "base": 0.86
+   },
+   "warps": [
+    {
+     "to": 4,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Kastil Gelap",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 6,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 35,
+     "label": "Reruntuhan Langit",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "peramal-sinta",
+     "name": "Peramal Rawa Nyai Sinta",
+     "role": "Peramal",
+     "x": -16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-rawa",
+     "name": "Penjaga Warp Sinta",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "bog-slime",
+    "swamp-witch",
+    "plague-toad",
+    "ratu-lintah-vespera"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "bog-slime",
+     "x": -52,
+     "z": 34,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "swamp-witch",
+     "x": 54,
+     "z": 20,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "plague-toad",
+     "x": -48,
+     "z": -36,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "bog-slime",
+     "x": 50,
+     "z": -58,
+     "count": 4,
+     "radius": 15
+    },
+    {
+     "mobId": "ratu-lintah-vespera",
+     "x": 0,
+     "z": -84,
+     "count": 1,
+     "radius": 2
+    }
+   ]
   },
   {
    "id": 6,
+   "key": "reruntuhan-langit",
    "name": "Reruntuhan Langit",
+   "subtitle": "Pilar & Kristal Aether",
    "levelRange": [
     35,
     45
    ],
-   "centerX": 1320,
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
-    "xMin": 1210,
-    "xMax": 1430,
+    "xMin": -110,
+    "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
+   },
+   "decor": "sky",
+   "weather": [
+    "cerah",
+    "cerah",
+    "berawan"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.5,
+    "base": 1.12
+   },
+   "warps": [
+    {
+     "to": 5,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Rawa Terkutuk",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 7,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 45,
+     "label": "Kawah Abadi",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "penjaga-langit-aurel",
+     "name": "Penjaga Langit Aurel",
+     "role": "Penjaga Langit",
+     "x": 16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-langit",
+     "name": "Penjaga Warp Aurel",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "wind-wisp",
+    "stone-gargoyle",
+    "archon-vaelor"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "wind-wisp",
+     "x": -52,
+     "z": 32,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "stone-gargoyle",
+     "x": 54,
+     "z": 18,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "wind-wisp",
+     "x": -48,
+     "z": -40,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "stone-gargoyle",
+     "x": 50,
+     "z": -60,
+     "count": 4,
+     "radius": 15
+    },
+    {
+     "mobId": "archon-vaelor",
+     "x": 0,
+     "z": -84,
+     "count": 1,
+     "radius": 2
+    }
+   ]
   },
   {
    "id": 7,
+   "key": "kawah-abadi",
    "name": "Kawah Abadi",
+   "subtitle": "Sarang Malakor",
    "levelRange": [
     45,
     60
    ],
-   "centerX": 1540,
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
    "bounds": {
-    "xMin": 1430,
-    "xMax": 1650,
+    "xMin": -110,
+    "xMax": 110,
     "zMin": -130,
     "zMax": 130
-   }
+   },
+   "decor": "lava",
+   "weather": [
+    "ember",
+    "ember",
+    "berawan"
+   ],
+   "music": {
+    "mode": "tense",
+    "tempo": 0.32,
+    "base": 0.8
+   },
+   "warps": [
+    {
+     "to": 6,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Reruntuhan Langit",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "jiwa-malphas",
+     "name": "Jiwa Terkutuk Malphas",
+     "role": "Jiwa Terkutuk",
+     "x": -18,
+     "z": 88
+    }
+   ],
+   "monsterIds": [
+    "magma-imp",
+    "obsidian-golem",
+    "void-stalker",
+    "malakor"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "magma-imp",
+     "x": -52,
+     "z": 34,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "obsidian-golem",
+     "x": 54,
+     "z": 16,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "void-stalker",
+     "x": -48,
+     "z": -38,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "magma-imp",
+     "x": 50,
+     "z": -58,
+     "count": 4,
+     "radius": 15
+    },
+    {
+     "mobId": "malakor",
+     "x": 0,
+     "z": -86,
+     "count": 1,
+     "radius": 2
+    }
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "id": 0,
+   "key": "desa-awal",
+   "name": "Desa Awal Arcadia",
+   "subtitle": "Desa & Padang Latihan · Tutorial",
+   "levelRange": [
+    1,
+    10
+   ],
+   "size": [
+    240,
+    280
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 62
+   },
+   "bounds": {
+    "xMin": -120,
+    "xMax": 120,
+    "zMin": -140,
+    "zMax": 140
+   },
+   "decor": "village",
+   "weather": [
+    "cerah",
+    "cerah",
+    "berawan",
+    "hujan"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.5,
+    "base": 1
+   },
+   "warps": [
+    {
+     "to": 1,
+     "x": 0,
+     "z": -122,
+     "requiredLevel": 4,
+     "label": "Hutan Rimbun",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pemandu-lyra",
+     "name": "Pemandu Lyra",
+     "role": "Pemandu Tutorial",
+     "x": 4,
+     "z": 56
+    },
+    {
+     "id": "mentor-warrior",
+     "name": "Mentor Warrior Bram",
+     "role": "Mentor Warrior",
+     "x": -24,
+     "z": 44
+    },
+    {
+     "id": "mentor-knight",
+     "name": "Mentor Knight Seren",
+     "role": "Mentor Knight",
+     "x": -30,
+     "z": 76
+    },
+    {
+     "id": "mentor-mage",
+     "name": "Mentor Mage Elion",
+     "role": "Mentor Mage",
+     "x": 30,
+     "z": 76
+    },
+    {
+     "id": "mentor-cleric",
+     "name": "Mentor Cleric Mira",
+     "role": "Mentor Cleric",
+     "x": 24,
+     "z": 44
+    },
+    {
+     "id": "pedagang-sella",
+     "name": "Pedagang Sella",
+     "role": "Pedagang",
+     "x": 18,
+     "z": 64
+    },
+    {
+     "id": "pandai-besi-durgan",
+     "name": "Pandai Besi Durgan",
+     "role": "Pandai Besi",
+     "x": -18,
+     "z": 64
+    },
+    {
+     "id": "penyembuh-ana",
+     "name": "Penyembuh Ana",
+     "role": "Penyembuh",
+     "x": 12,
+     "z": 84
+    },
+    {
+     "id": "penjaga-warp-tomas",
+     "name": "Penjaga Warp Tomas",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -116
+    }
+   ],
+   "monsterIds": [
+    "slime",
+    "kelinci-liar",
+    "goblin",
+    "babi-hutan",
+    "serigala-muda",
+    "bandit",
+    "kapten-bandit-rurik"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "slime",
+     "x": -40,
+     "z": 30,
+     "count": 3,
+     "radius": 10
+    },
+    {
+     "mobId": "slime",
+     "x": 40,
+     "z": 36,
+     "count": 3,
+     "radius": 10
+    },
+    {
+     "mobId": "kelinci-liar",
+     "x": -62,
+     "z": 10,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "kelinci-liar",
+     "x": 62,
+     "z": 16,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "goblin",
+     "x": -54,
+     "z": -2,
+     "count": 3,
+     "radius": 9
+    },
+    {
+     "mobId": "goblin",
+     "x": 54,
+     "z": -4,
+     "count": 3,
+     "radius": 9
+    },
+    {
+     "mobId": "babi-hutan",
+     "x": -76,
+     "z": 34,
+     "count": 2,
+     "radius": 9
+    },
+    {
+     "mobId": "babi-hutan",
+     "x": 78,
+     "z": 32,
+     "count": 2,
+     "radius": 9
+    },
+    {
+     "mobId": "serigala-muda",
+     "x": -64,
+     "z": -64,
+     "count": 3,
+     "radius": 11
+    },
+    {
+     "mobId": "serigala-muda",
+     "x": 66,
+     "z": -60,
+     "count": 3,
+     "radius": 11
+    },
+    {
+     "mobId": "bandit",
+     "x": 44,
+     "z": -88,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "bandit",
+     "x": -30,
+     "z": -80,
+     "count": 2,
+     "radius": 10
+    },
+    {
+     "mobId": "kapten-bandit-rurik",
+     "x": -58,
+     "z": -98,
+     "count": 1,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "key": "hutan-rimbun",
+   "name": "Hutan Rimbun",
+   "subtitle": "Hutan Serigala & Goblin",
+   "levelRange": [
+    4,
+    8
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "forest",
+   "weather": [
+    "cerah",
+    "berawan",
+    "hujan",
+    "hujan",
+    "kabut"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.46,
+    "base": 0.94
+   },
+   "warps": [
+    {
+     "to": 0,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Desa Awal Arcadia",
+     "arrive": {
+      "x": 0,
+      "z": -112
+     }
+    },
+    {
+     "to": 2,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 8,
+     "label": "Gurun Pasir",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pemburu-raka",
+     "name": "Pemburu Hutan Raka",
+     "role": "Pemburu",
+     "x": -16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-hutan",
+     "name": "Penjaga Warp Nia",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "serigala",
+    "goblin-hutan"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "serigala",
+     "x": -48,
+     "z": 30,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "serigala",
+     "x": 52,
+     "z": -34,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "goblin-hutan",
+     "x": -44,
+     "z": -62,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "goblin-hutan",
+     "x": 46,
+     "z": 52,
+     "count": 5,
+     "radius": 16
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "key": "gurun-pasir",
+   "name": "Gurun Pasir",
+   "subtitle": "Bukit Pasir & Reruntuhan",
+   "levelRange": [
+    8,
+    13
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "desert",
+   "weather": [
+    "cerah",
+    "cerah",
+    "berawan",
+    "badaiPasir"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.52,
+    "base": 0.89
+   },
+   "warps": [
+    {
+     "to": 1,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Hutan Rimbun",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 3,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 13,
+     "label": "Gunung Es",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pandai-besi-gurun",
+     "name": "Pandai Besi Durgan",
+     "role": "Pandai Besi",
+     "x": 16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-gurun",
+     "name": "Penjaga Warp Sari",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "kalajengking",
+    "mumi"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "kalajengking",
+     "x": -50,
+     "z": 26,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "kalajengking",
+     "x": 54,
+     "z": -40,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "mumi",
+     "x": -46,
+     "z": -66,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "mumi",
+     "x": 48,
+     "z": 56,
+     "count": 5,
+     "radius": 16
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "key": "gunung-es",
+   "name": "Gunung Es",
+   "subtitle": "Puncak Beku",
+   "levelRange": [
+    13,
+    19
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "ice",
+   "weather": [
+    "cerah",
+    "berawan",
+    "salju",
+    "salju"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.56,
+    "base": 1.06
+   },
+   "warps": [
+    {
+     "to": 2,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Gurun Pasir",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 4,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 19,
+     "label": "Kastil Gelap",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pendeta-mira",
+     "name": "Pendeta Salju Mira",
+     "role": "Pendeta",
+     "x": -16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-es",
+     "name": "Penjaga Warp Bimo",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "serigala-es",
+    "golem-es"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "serigala-es",
+     "x": -50,
+     "z": 28,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "serigala-es",
+     "x": 54,
+     "z": -38,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "golem-es",
+     "x": -46,
+     "z": -64,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "golem-es",
+     "x": 48,
+     "z": 54,
+     "count": 5,
+     "radius": 16
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "key": "kastil-gelap",
+   "name": "Kastil Gelap",
+   "subtitle": "Makam & Dungeon Wave",
+   "levelRange": [
+    19,
+    25
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "castle",
+   "weather": [
+    "berawan",
+    "kabut",
+    "kabut",
+    "hujan"
+   ],
+   "music": {
+    "mode": "tense",
+    "tempo": 0.36,
+    "base": 0.92
+   },
+   "warps": [
+    {
+     "to": 3,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Gunung Es",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 5,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 25,
+     "label": "Rawa Terkutuk",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ksatria-vex",
+     "name": "Ksatria Bayangan Vex",
+     "role": "Penjaga Kastil",
+     "x": 18,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-kastil",
+     "name": "Penjaga Warp Vex",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "skeleton",
+    "ksatria-gelap",
+    "raja-iblis"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "skeleton",
+     "x": -52,
+     "z": 30,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "skeleton",
+     "x": 54,
+     "z": 44,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "ksatria-gelap",
+     "x": -48,
+     "z": -30,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "ksatria-gelap",
+     "x": 52,
+     "z": -14,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "raja-iblis",
+     "x": 0,
+     "z": -72,
+     "count": 1,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "key": "rawa-terkutuk",
+   "name": "Rawa Terkutuk",
+   "subtitle": "Genangan Racun Vespera",
+   "levelRange": [
+    25,
+    35
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "swamp",
+   "weather": [
+    "kabut",
+    "hujan",
+    "berawan",
+    "kabut"
+   ],
+   "music": {
+    "mode": "tense",
+    "tempo": 0.4,
+    "base": 0.86
+   },
+   "warps": [
+    {
+     "to": 4,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Kastil Gelap",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 6,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 35,
+     "label": "Reruntuhan Langit",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "peramal-sinta",
+     "name": "Peramal Rawa Nyai Sinta",
+     "role": "Peramal",
+     "x": -16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-rawa",
+     "name": "Penjaga Warp Sinta",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "bog-slime",
+    "swamp-witch",
+    "plague-toad",
+    "ratu-lintah-vespera"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "bog-slime",
+     "x": -52,
+     "z": 34,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "swamp-witch",
+     "x": 54,
+     "z": 20,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "plague-toad",
+     "x": -48,
+     "z": -36,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "bog-slime",
+     "x": 50,
+     "z": -58,
+     "count": 4,
+     "radius": 15
+    },
+    {
+     "mobId": "ratu-lintah-vespera",
+     "x": 0,
+     "z": -84,
+     "count": 1,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "key": "reruntuhan-langit",
+   "name": "Reruntuhan Langit",
+   "subtitle": "Pilar & Kristal Aether",
+   "levelRange": [
+    35,
+    45
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "sky",
+   "weather": [
+    "cerah",
+    "cerah",
+    "berawan"
+   ],
+   "music": {
+    "mode": "calm",
+    "tempo": 0.5,
+    "base": 1.12
+   },
+   "warps": [
+    {
+     "to": 5,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Rawa Terkutuk",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    },
+    {
+     "to": 7,
+     "x": 0,
+     "z": -116,
+     "requiredLevel": 45,
+     "label": "Kawah Abadi",
+     "arrive": {
+      "x": 0,
+      "z": 104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "penjaga-langit-aurel",
+     "name": "Penjaga Langit Aurel",
+     "role": "Penjaga Langit",
+     "x": 16,
+     "z": 88
+    },
+    {
+     "id": "penjaga-warp-langit",
+     "name": "Penjaga Warp Aurel",
+     "role": "Penjaga Warp",
+     "x": 7,
+     "z": -110
+    }
+   ],
+   "monsterIds": [
+    "wind-wisp",
+    "stone-gargoyle",
+    "archon-vaelor"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "wind-wisp",
+     "x": -52,
+     "z": 32,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "stone-gargoyle",
+     "x": 54,
+     "z": 18,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "wind-wisp",
+     "x": -48,
+     "z": -40,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "stone-gargoyle",
+     "x": 50,
+     "z": -60,
+     "count": 4,
+     "radius": 15
+    },
+    {
+     "mobId": "archon-vaelor",
+     "x": 0,
+     "z": -84,
+     "count": 1,
+     "radius": 2
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "key": "kawah-abadi",
+   "name": "Kawah Abadi",
+   "subtitle": "Sarang Malakor",
+   "levelRange": [
+    45,
+    60
+   ],
+   "size": [
+    220,
+    260
+   ],
+   "spawn": {
+    "x": 0,
+    "z": 104
+   },
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   },
+   "decor": "lava",
+   "weather": [
+    "ember",
+    "ember",
+    "berawan"
+   ],
+   "music": {
+    "mode": "tense",
+    "tempo": 0.32,
+    "base": 0.8
+   },
+   "warps": [
+    {
+     "to": 6,
+     "x": 0,
+     "z": 116,
+     "requiredLevel": 0,
+     "label": "Reruntuhan Langit",
+     "arrive": {
+      "x": 0,
+      "z": -104
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "jiwa-malphas",
+     "name": "Jiwa Terkutuk Malphas",
+     "role": "Jiwa Terkutuk",
+     "x": -18,
+     "z": 88
+    }
+   ],
+   "monsterIds": [
+    "magma-imp",
+    "obsidian-golem",
+    "void-stalker",
+    "malakor"
+   ],
+   "spawnGroups": [
+    {
+     "mobId": "magma-imp",
+     "x": -52,
+     "z": 34,
+     "count": 5,
+     "radius": 17
+    },
+    {
+     "mobId": "obsidian-golem",
+     "x": 54,
+     "z": 16,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "void-stalker",
+     "x": -48,
+     "z": -38,
+     "count": 5,
+     "radius": 16
+    },
+    {
+     "mobId": "magma-imp",
+     "x": 50,
+     "z": -58,
+     "count": 4,
+     "radius": 15
+    },
+    {
+     "mobId": "malakor",
+     "x": 0,
+     "z": -86,
+     "count": 1,
+     "radius": 2
+    }
+   ]
   }
  ]
 }

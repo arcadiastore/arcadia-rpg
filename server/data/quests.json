@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "questsPerJob": 9,
  "quests": [
   {
@@ -325,6 +325,153 @@
    "type": "boss",
    "zone": 7,
    "target": 1
+  }
+ ],
+ "tutorialQuests": [
+  {
+   "id": "tut-1",
+   "title": "Selamat Datang di Arcadia",
+   "desc": "Bicara dengan Pemandu Lyra di plaza desa",
+   "type": "talk",
+   "mapId": 0,
+   "target": 1,
+   "mobIds": null,
+   "npcId": "pemandu-lyra",
+   "reward": {
+    "gold": 60,
+    "exp": 35
+   }
+  },
+  {
+   "id": "tut-2",
+   "title": "Latihan Pertama",
+   "desc": "Kalahkan 4 Slime / Kelinci Liar di padang dekat desa",
+   "type": "kill",
+   "mapId": 0,
+   "target": 4,
+   "mobIds": [
+    "slime",
+    "kelinci-liar"
+   ],
+   "npcId": null,
+   "reward": {
+    "gold": 90,
+    "exp": 70,
+    "potions": 2
+   }
+  },
+  {
+   "id": "tut-3",
+   "title": "Kumpulkan Gel Slime",
+   "desc": "Kumpulkan 3 Gel Slime dari Slime",
+   "type": "collect",
+   "mapId": 0,
+   "target": 3,
+   "mobIds": [
+    "slime"
+   ],
+   "npcId": null,
+   "reward": {
+    "gold": 110,
+    "exp": 90,
+    "dust": 6
+   }
+  },
+  {
+   "id": "tut-4",
+   "title": "Pakai Equipment",
+   "desc": "Equip 1 equipment dari Inventory (drop monster / hadiah)",
+   "type": "equip",
+   "mapId": 0,
+   "target": 1,
+   "mobIds": null,
+   "npcId": null,
+   "reward": {
+    "gold": 120,
+    "exp": 100
+   }
+  },
+  {
+   "id": "tut-5",
+   "title": "Skill Pertamamu",
+   "desc": "Gunakan skill 2 kali melawan Goblin / Babi Hutan di Padang Latihan",
+   "type": "skill",
+   "mapId": 0,
+   "target": 2,
+   "mobIds": [
+    "goblin",
+    "babi-hutan"
+   ],
+   "npcId": null,
+   "reward": {
+    "gold": 160,
+    "exp": 150
+   }
+  },
+  {
+   "id": "tut-6",
+   "title": "Enchant Dasar",
+   "desc": "Enchant 1 equipment (gold + Aether Dust) — tanya Pandai Besi Durgan",
+   "type": "enchant",
+   "mapId": 0,
+   "target": 1,
+   "mobIds": null,
+   "npcId": null,
+   "reward": {
+    "gold": 200,
+    "exp": 180,
+    "dust": 10
+   }
+  },
+  {
+   "id": "tut-7",
+   "title": "Seberangi Sungai",
+   "desc": "Kalahkan 5 Serigala Muda / Bandit di Tepi Hutan (seberang jembatan)",
+   "type": "kill",
+   "mapId": 0,
+   "target": 5,
+   "mobIds": [
+    "serigala-muda",
+    "bandit"
+   ],
+   "npcId": null,
+   "reward": {
+    "gold": 260,
+    "exp": 260,
+    "potions": 3
+   }
+  },
+  {
+   "id": "tut-8",
+   "title": "Mini-Boss Reruntuhan",
+   "desc": "Kalahkan Kapten Bandit Rurik (Lv10) di Reruntuhan Kecil barat laut",
+   "type": "kill",
+   "mapId": 0,
+   "target": 1,
+   "mobIds": [
+    "kapten-bandit-rurik"
+   ],
+   "npcId": null,
+   "reward": {
+    "gold": 450,
+    "exp": 420,
+    "gems": 5
+   }
+  },
+  {
+   "id": "tut-9",
+   "title": "Warp Pertamamu",
+   "desc": "Gunakan Warp di utara desa menuju Hutan Rimbun",
+   "type": "warp",
+   "mapId": 1,
+   "target": 1,
+   "mobIds": null,
+   "npcId": null,
+   "reward": {
+    "gold": 300,
+    "exp": 300,
+    "gems": 3
+   }
   }
  ]
 }
