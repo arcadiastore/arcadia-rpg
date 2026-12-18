@@ -42,7 +42,7 @@ canvas{display:block}
 #playerCastFill{display:block;height:100%;background:linear-gradient(90deg,#42a5f5,#ffd75e)}
 #autoBtns{left:calc(14px + var(--sal));bottom:calc(168px + var(--sab));display:flex;flex-direction:column;gap:8px}
 button{font-family:inherit;cursor:pointer}
-.hbtn{background:rgba(20,28,55,.88);color:#fff;border:1px solid #ffffff44;border-radius:12px;padding:10px 12px;font-size:14px;min-height:44px;touch-action:none}
+.hbtn{background:rgba(20,28,55,.88);color:#fff;border:1px solid #ffffff44;border-radius:12px;padding:10px 12px;font-size:14px;min-height:48px;min-width:48px;touch-action:none}
 .hbtn.on{background:linear-gradient(180deg,#d99a16,#9a6a06);border-color:#ffd75e;box-shadow:0 0 12px #ffd75e99;font-weight:800}
 #joy{bottom:calc(22px + var(--sab));left:calc(22px + var(--sal));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid #ffffff33;touch-action:none}
 #stick{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.45)}
@@ -65,10 +65,11 @@ button{font-family:inherit;cursor:pointer}
 .jobgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .jobcard{background:#1d2749;border:2px solid #ffffff2a;border-radius:14px;padding:14px;text-align:left;color:#fff;font-size:15px}
 .jobcard:hover{border-color:#ffd75e}.jobcard .ic{font-size:38px}
-.bigbtn{background:linear-gradient(180deg,#f5b921,#c47f08);border:0;color:#201400;font-weight:800;border-radius:12px;padding:12px 20px;font-size:16px;margin:6px 4px}
-.ghostbtn{background:#26315c;border:1px solid #ffffff33;color:#fff;border-radius:12px;padding:11px 16px;font-size:15px;margin:6px 4px}
+.bigbtn{background:linear-gradient(180deg,#f5b921,#c47f08);border:0;color:#201400;font-weight:800;border-radius:12px;padding:12px 20px;font-size:16px;margin:6px 4px;min-height:48px}
+.ghostbtn{background:#26315c;border:1px solid #ffffff33;color:#fff;border-radius:12px;padding:11px 16px;font-size:15px;margin:6px 4px;min-height:48px}
 #invGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
-.slot{aspect-ratio:1;background:#0d1328;border:1px solid #ffffff26;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;position:relative;cursor:pointer;min-height:34px}
+.slot{aspect-ratio:1;background:#0d1328;border:1px solid #ffffff26;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:19px;position:relative;cursor:pointer;min-height:48px}
+.slot.rar2{box-shadow:0 0 8px #b388ff88}.slot.rar3{box-shadow:0 0 12px #ffd75ecc}
 .slot.sel{border-color:#ffd75e;box-shadow:0 0 0 2px #ffd75e66}
 .slot .rar{position:absolute;bottom:1px;right:3px;font-size:8px;font-weight:800}
 .eqrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -119,7 +120,19 @@ button{font-family:inherit;cursor:pointer}
 #gmItemList{max-height:38vh;overflow-y:auto;margin-top:8px}
 .gmitem{display:flex;align-items:center;gap:6px;padding:7px 8px;border-bottom:1px solid #ffffff1c;font-size:14px}
 .gmitem b{flex:1;text-align:left}
-.gmchip{border-radius:8px;border:1px solid;padding:5px 8px;background:#0b1020;font-weight:700;font-size:12px}
+.gmchip{border-radius:8px;border:1px solid;padding:5px 8px;background:#0b1020;font-weight:700;font-size:12px;min-height:48px;min-width:48px}
+/* HUD kontekstual: combat menonjolkan target+skill, eksplorasi quest+minimap */
+#iconRow,#questbox,#minimap,#actions,#autoBtns{transition:transform .12s ease,opacity .12s ease}
+body.hud-combat #iconRow{transform:scale(.8);transform-origin:top right;opacity:.5}
+body.hud-combat #questbox{opacity:.42;transform:scale(.92);transform-origin:top left}
+body.hud-combat #minimap{width:84px;height:84px;opacity:.75}
+body.hud-combat #autoBtns{opacity:.55}
+body.hud-combat #actions{transform:scale(1.06);transform-origin:bottom right}
+body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opacity:.92}
+#invTools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#invTools button{min-height:48px;min-width:48px;border-radius:10px;border:1px solid #ffffff33;background:#26315c;color:#fff;padding:8px 12px;font-weight:700}
+#invTools button.on{background:#b8860b;border-color:#ffd75e}
+.cmpUp{color:#8aff9a;font-weight:800}.cmpDown{color:#ff8a8a;font-weight:800}.cmpSame{color:#9fc6e8}
 </style></head><body>
 <div id="game"></div>
 <div id="loading"><div style="font-size:54px">⚔️</div><h1>Arcadia RPG 3D</h1>
@@ -241,6 +254,8 @@ button{font-family:inherit;cursor:pointer}
   <button class="bigbtn" id="gmCmdBtn">Jalankan</button>
  </div>
  <div id="gmCmdResult" style="font-size:13px;color:#bfe3ff;min-height:18px;margin-top:6px"></div>
+ <h3>📊 Performa Render</h3>
+ <div id="gmPerf" style="font-size:13px;color:#bfe3ff;line-height:1.6">—</div>
  <div style="text-align:center"><button class="ghostbtn" onclick="closePanel('gmPanel')">Tutup</button></div>
 </div></div>
 
@@ -251,6 +266,13 @@ button{font-family:inherit;cursor:pointer}
  <h2>🎒 Inventory <span id="invCap" style="font-size:15px;color:#ffd75e"></span></h2>
  <div class="eqrow" id="eqRow"></div>
  <div id="eqBonus" style="margin-top:8px;font-size:14px;color:#bfe3ff"></div>
+ <div id="invTools">
+  <button data-invsort="rarity">↕ Rarity</button><button data-invsort="level">↕ Level</button>
+  <button data-invsort="name">↕ Nama</button><button data-invsort="power">↕ Power</button>
+  <button data-invfilter="all">Semua</button><button data-invfilter="Weapon">⚔️</button>
+  <button data-invfilter="Armor">🛡️</button><button data-invfilter="Ring">💍</button>
+  <button data-invfilter="Relic">🔮</button>
+ </div>
  <div id="invGrid"></div>
  <div id="invDetail" style="margin-top:10px;min-height:44px"></div>
  <div style="text-align:center"><button class="ghostbtn" onclick="closePanel('invPanel')">Tutup</button>
@@ -4485,13 +4507,13 @@ const MAPS=[
   decor:'village',weather:['cerah','cerah','berawan','hujan'],music:{mode:'calm',tempo:0.5,base:1},
   warps:[{to:1,x:0,z:-122,req:4,label:'Hutan Rimbun',arrive:[0,104]}],
   mobs:[
-   {id:'slime',name:'Slime',color:0x58d68d,type:'blob',lv:[1,2],area:'Padang dekat desa'},
-   {id:'kelinci-liar',name:'Kelinci Liar',color:0xf2f2f2,type:'blob',lv:[1,3],area:'Padang dekat desa'},
-   {id:'goblin',name:'Goblin',color:0x7fb069,type:'humanoid',lv:[4,6],area:'Padang Latihan'},
-   {id:'babi-hutan',name:'Babi Hutan',color:0x9a6a4a,type:'beast',lv:[4,6],area:'Padang Latihan'},
-   {id:'serigala-muda',name:'Serigala Muda',color:0x8d99ae,type:'beast',lv:[7,9],area:'Tepi Hutan'},
-   {id:'bandit',name:'Bandit',color:0x6d4c41,type:'humanoid',lv:[7,9],area:'Tepi Hutan'},
-   {id:'kapten-bandit-rurik',name:'Kapten Bandit Rurik',color:0xb5523c,type:'humanoid',lv:[10,10],boss:true,miniBoss:true,area:'Reruntuhan Kecil'}],
+   {id:'slime',modelKey:'mon_greenblob',mscale:0.95,name:'Slime',color:0x58d68d,type:'blob',lv:[1,2],area:'Padang dekat desa'},
+   {id:'kelinci-liar',modelKey:'mon_bunny',mscale:0.8,name:'Kelinci Liar',color:0xf2f2f2,type:'blob',lv:[1,3],area:'Padang dekat desa'},
+   {id:'goblin',modelKey:'mon_orc',mscale:0.85,name:'Goblin',color:0x7fb069,type:'humanoid',lv:[4,6],area:'Padang Latihan'},
+   {id:'babi-hutan',modelKey:'mon_boar',mscale:1.0,name:'Babi Hutan',color:0x9a6a4a,type:'beast',lv:[4,6],area:'Padang Latihan'},
+   {id:'serigala-muda',modelKey:'mon_fox',mscale:0.95,name:'Serigala Muda',color:0x8d99ae,type:'beast',lv:[7,9],area:'Tepi Hutan'},
+   {id:'bandit',modelKey:'mon_ninja',mscale:1.0,name:'Bandit',color:0x6d4c41,type:'humanoid',lv:[7,9],area:'Tepi Hutan'},
+   {id:'kapten-bandit-rurik',modelKey:'mon_mushroomking',mscale:1.5,name:'Kapten Bandit Rurik',color:0xb5523c,type:'humanoid',lv:[10,10],boss:true,miniBoss:true,area:'Reruntuhan Kecil'}],
   groups:[
    {mob:'slime',x:-40,z:30,n:3,r:10},{mob:'slime',x:40,z:36,n:3,r:10},
    {mob:'kelinci-liar',x:-62,z:10,n:2,r:10},{mob:'kelinci-liar',x:62,z:16,n:2,r:10},
@@ -4524,8 +4546,8 @@ const MAPS=[
   weather:['cerah','berawan','hujan','hujan','kabut'],music:{mode:'calm',tempo:0.46,base:0.94},
   warps:[{to:0,x:0,z:116,req:0,label:'Desa Awal Arcadia',arrive:[0,-112]},
          {to:2,x:0,z:-116,req:8,label:'Gurun Pasir',arrive:[0,104]}],
-  mobs:[{id:'serigala',name:'Serigala',color:0x8d99ae,type:'beast',lv:[4,8]},
-        {id:'goblin-hutan',name:'Goblin Hutan',color:0x7fb069,type:'humanoid',lv:[4,8]}],
+  mobs:[{id:'serigala',modelKey:'mon_wolf',mscale:1.05,name:'Serigala',color:0x8d99ae,type:'beast',lv:[4,8]},
+        {id:'goblin-hutan',modelKey:'mon_mushnub',mscale:0.95,name:'Goblin Hutan',color:0x7fb069,type:'humanoid',lv:[4,8]}],
   groups:[{mob:'serigala',x:-48,z:30,n:5,r:16},{mob:'serigala',x:52,z:-34,n:5,r:16},
           {mob:'goblin-hutan',x:-44,z:-62,n:5,r:16},{mob:'goblin-hutan',x:46,z:52,n:5,r:16}],
   npcs:[{id:'pemburu-raka',name:'Pemburu Hutan Raka',role:'Pemburu',model:'rogue',x:-16,z:88,rot:1.4,
@@ -4537,8 +4559,8 @@ const MAPS=[
   weather:['cerah','cerah','berawan','badaiPasir'],music:{mode:'calm',tempo:0.52,base:0.89},
   warps:[{to:1,x:0,z:116,req:0,label:'Hutan Rimbun',arrive:[0,-104]},
          {to:3,x:0,z:-116,req:13,label:'Gunung Es',arrive:[0,104]}],
-  mobs:[{id:'kalajengking',name:'Kalajengking',color:0xd98e4a,type:'beast',lv:[8,13]},
-        {id:'mumi',name:'Mumi',color:0xe8dcc0,type:'humanoid',lv:[8,13]}],
+  mobs:[{id:'kalajengking',modelKey:'mon_scorpion',mscale:1.1,name:'Kalajengking',color:0xd98e4a,type:'beast',lv:[8,13]},
+        {id:'mumi',modelKey:'mon_tribal',mscale:1.05,name:'Mumi',color:0xe8dcc0,type:'humanoid',lv:[8,13]}],
   groups:[{mob:'kalajengking',x:-50,z:26,n:5,r:17},{mob:'kalajengking',x:54,z:-40,n:5,r:17},
           {mob:'mumi',x:-46,z:-66,n:5,r:16},{mob:'mumi',x:48,z:56,n:5,r:16}],
   npcs:[{id:'pandai-besi-gurun',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'warrior',x:16,z:88,rot:-1.2,
@@ -4550,8 +4572,8 @@ const MAPS=[
   weather:['cerah','berawan','salju','salju'],music:{mode:'calm',tempo:0.56,base:1.06},
   warps:[{to:2,x:0,z:116,req:0,label:'Gurun Pasir',arrive:[0,-104]},
          {to:4,x:0,z:-116,req:19,label:'Kastil Gelap',arrive:[0,104]}],
-  mobs:[{id:'serigala-es',name:'Serigala Es',color:0xbfe3ff,type:'beast',lv:[13,19]},
-        {id:'golem-es',name:'Golem Es',color:0x9fd4ef,type:'golem',lv:[13,19]}],
+  mobs:[{id:'serigala-es',modelKey:'mon_dog',mscale:1.0,name:'Serigala Es',color:0xbfe3ff,type:'beast',lv:[13,19]},
+        {id:'golem-es',modelKey:'mon_yeti',mscale:1.35,name:'Golem Es',color:0x9fd4ef,type:'golem',lv:[13,19]}],
   groups:[{mob:'serigala-es',x:-50,z:28,n:5,r:17},{mob:'serigala-es',x:54,z:-38,n:5,r:17},
           {mob:'golem-es',x:-46,z:-64,n:5,r:16},{mob:'golem-es',x:48,z:54,n:5,r:16}],
   npcs:[{id:'pendeta-mira',name:'Pendeta Salju Mira',role:'Pendeta',model:'cleric',x:-16,z:88,rot:2.0,
@@ -4563,9 +4585,9 @@ const MAPS=[
   weather:['berawan','kabut','kabut','hujan'],music:{mode:'tense',tempo:0.36,base:0.92},
   warps:[{to:3,x:0,z:116,req:0,label:'Gunung Es',arrive:[0,-104]},
          {to:5,x:0,z:-116,req:25,label:'Rawa Terkutuk',arrive:[0,104]}],
-  mobs:[{id:'skeleton',name:'Skeleton',color:0xe8e8e8,type:'humanoid',lv:[19,25]},
-        {id:'ksatria-gelap',name:'Ksatria Gelap',color:0x2c2c3c,type:'humanoid',lv:[19,25]},
-        {id:'raja-iblis',name:'Raja Iblis',color:0x8e24aa,type:'humanoid',lv:[25,25],boss:true}],
+  mobs:[{id:'skeleton',modelKey:'skel_minion',mscale:1.05,name:'Skeleton',color:0xe8e8e8,type:'humanoid',lv:[19,25]},
+        {id:'ksatria-gelap',modelKey:'skel_warrior',mscale:1.15,name:'Ksatria Gelap',color:0x2c2c3c,type:'humanoid',lv:[19,25]},
+        {id:'raja-iblis',modelKey:'mon_demon',mscale:1.9,name:'Raja Iblis',color:0x8e24aa,type:'humanoid',lv:[25,25],boss:true}],
   groups:[{mob:'skeleton',x:-52,z:30,n:5,r:17},{mob:'skeleton',x:54,z:44,n:5,r:17},
           {mob:'ksatria-gelap',x:-48,z:-30,n:5,r:16},{mob:'ksatria-gelap',x:52,z:-14,n:5,r:16},
           {mob:'raja-iblis',x:0,z:-72,n:1,r:2}],
@@ -4578,10 +4600,10 @@ const MAPS=[
   weather:['kabut','hujan','berawan','kabut'],music:{mode:'tense',tempo:0.4,base:0.86},
   warps:[{to:4,x:0,z:116,req:0,label:'Kastil Gelap',arrive:[0,-104]},
          {to:6,x:0,z:-116,req:35,label:'Reruntuhan Langit',arrive:[0,104]}],
-  mobs:[{id:'bog-slime',name:'Bog Slime',color:0x6a994e,type:'blob',lv:[25,35]},
-        {id:'swamp-witch',name:'Swamp Witch',color:0x5e548e,type:'humanoid',lv:[25,35]},
-        {id:'plague-toad',name:'Plague Toad',color:0x90a955,type:'beast',lv:[25,35]},
-        {id:'ratu-lintah-vespera',name:'Ratu Lintah Vespera',color:0x9d4edd,type:'humanoid',lv:[35,35],boss:true}],
+  mobs:[{id:'bog-slime',modelKey:'mon_pinkblob',mscale:1.0,name:'Bog Slime',color:0x6a994e,type:'blob',lv:[25,35]},
+        {id:'swamp-witch',modelKey:'mon_mushnubevolved',mscale:1.15,name:'Swamp Witch',color:0x5e548e,type:'humanoid',lv:[25,35]},
+        {id:'plague-toad',modelKey:'mon_frog',mscale:1.1,name:'Plague Toad',color:0x90a955,type:'beast',lv:[25,35]},
+        {id:'ratu-lintah-vespera',modelKey:'mon_squidle',mscale:1.8,name:'Ratu Lintah Vespera',color:0x9d4edd,type:'humanoid',lv:[35,35],boss:true}],
   groups:[{mob:'bog-slime',x:-52,z:34,n:5,r:17},{mob:'swamp-witch',x:54,z:20,n:5,r:16},
           {mob:'plague-toad',x:-48,z:-36,n:5,r:16},{mob:'bog-slime',x:50,z:-58,n:4,r:15},
           {mob:'ratu-lintah-vespera',x:0,z:-84,n:1,r:2}],
@@ -4594,9 +4616,9 @@ const MAPS=[
   weather:['cerah','cerah','berawan'],music:{mode:'calm',tempo:0.5,base:1.12},
   warps:[{to:5,x:0,z:116,req:0,label:'Rawa Terkutuk',arrive:[0,-104]},
          {to:7,x:0,z:-116,req:45,label:'Kawah Abadi',arrive:[0,104]}],
-  mobs:[{id:'wind-wisp',name:'Wind Wisp',color:0xbde0fe,type:'blob',lv:[35,45]},
-        {id:'stone-gargoyle',name:'Stone Gargoyle',color:0x9a938f,type:'golem',lv:[35,45]},
-        {id:'archon-vaelor',name:'Archon Vaelor',color:0xffc300,type:'humanoid',lv:[45,45],boss:true}],
+  mobs:[{id:'wind-wisp',modelKey:'mon_glub',mscale:1.0,name:'Wind Wisp',color:0xbde0fe,type:'blob',lv:[35,45]},
+        {id:'stone-gargoyle',modelKey:'mon_golelingevolved',mscale:1.3,name:'Stone Gargoyle',color:0x9a938f,type:'golem',lv:[35,45]},
+        {id:'archon-vaelor',modelKey:'mon_dragon',mscale:1.9,name:'Archon Vaelor',color:0xffc300,type:'humanoid',lv:[45,45],boss:true}],
   groups:[{mob:'wind-wisp',x:-52,z:32,n:5,r:17},{mob:'stone-gargoyle',x:54,z:18,n:5,r:16},
           {mob:'wind-wisp',x:-48,z:-40,n:5,r:16},{mob:'stone-gargoyle',x:50,z:-60,n:4,r:15},
           {mob:'archon-vaelor',x:0,z:-84,n:1,r:2}],
@@ -4608,10 +4630,10 @@ const MAPS=[
   spawn:[0,104],ground:0x3d2b2b,sky:0x5c2e2e,fog:0x6e4038,decor:'lava',
   weather:['ember','ember','berawan'],music:{mode:'tense',tempo:0.32,base:0.8},
   warps:[{to:6,x:0,z:116,req:0,label:'Reruntuhan Langit',arrive:[0,-104]}],
-  mobs:[{id:'magma-imp',name:'Magma Imp',color:0xff6d00,type:'humanoid',lv:[45,60]},
-        {id:'obsidian-golem',name:'Obsidian Golem',color:0x212121,type:'golem',lv:[45,60]},
-        {id:'void-stalker',name:'Void Stalker',color:0x4a148c,type:'beast',lv:[45,60]},
-        {id:'malakor',name:'Malakor, Sang Arsitek Miasma',color:0xd50000,type:'humanoid',lv:[60,60],boss:true}],
+  mobs:[{id:'magma-imp',modelKey:'mon_bat',mscale:0.95,name:'Magma Imp',color:0xff6d00,type:'humanoid',lv:[45,60]},
+        {id:'obsidian-golem',modelKey:'mon_goleling',mscale:1.3,name:'Obsidian Golem',color:0x212121,type:'golem',lv:[45,60]},
+        {id:'void-stalker',modelKey:'mon_ghost',mscale:1.1,name:'Void Stalker',color:0x4a148c,type:'beast',lv:[45,60]},
+        {id:'malakor',modelKey:'mon_dragonevolved',mscale:2.1,name:'Malakor, Sang Arsitek Miasma',color:0xd50000,type:'humanoid',lv:[60,60],boss:true}],
   groups:[{mob:'magma-imp',x:-52,z:34,n:5,r:17},{mob:'obsidian-golem',x:54,z:16,n:5,r:16},
           {mob:'void-stalker',x:-48,z:-38,n:5,r:16},{mob:'magma-imp',x:50,z:-58,n:4,r:15},
           {mob:'malakor',x:0,z:-86,n:1,r:2}],
@@ -4893,14 +4915,14 @@ function buildWorld(){
  camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,700);
  renderer=new THREE.WebGLRenderer({antialias:true});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  renderer.setSize(innerWidth,innerHeight);
  $('game').appendChild(renderer.domElement);
  const ambLight=new THREE.AmbientLight(0xffffff,0.72);scene.add(ambLight);window._ambLight=ambLight;
  const sun=new THREE.DirectionalLight(0xfff2d8,0.95);sun.position.set(30,46,22);
  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
- sun.shadow.camera.left=-30;sun.shadow.camera.right=30;
- sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;
+ sun.shadow.camera.left=-26;sun.shadow.camera.right=26;
+ sun.shadow.camera.top=26;sun.shadow.camera.bottom=-26;
  sun.shadow.camera.near=5;sun.shadow.camera.far=160;sun.shadow.bias=-0.0006;
  scene.add(sun);scene.add(sun.target);window._sun=sun;
  decorGroup=new THREE.Group();scene.add(decorGroup);
@@ -5059,11 +5081,13 @@ function buildWarpPortal(def){
 function disposeMapGroup(){
  if(!mapGroup)return;
  mapGroup.traverse(o=>{
-  if(o.geometry&&o.userData.ownGeo){if(o.geometry.dispose)o.geometry.dispose();
-   if(o.material&&o.material.dispose)o.material.dispose();}
-  else if(o.material&&o.userData.ownMat&&o.material.dispose){
-   if(o.material.map&&o.material.map.dispose)o.material.map.dispose();
-   o.material.dispose();}});
+  if(o.geometry&&o.geometry.dispose&&!o.userData.sharedGeo&&!o.userData.modelGeo)
+   o.geometry.dispose();
+  const mat=o.material;
+  if(mat&&mat.dispose&&!o.userData.sharedMat&&!o.userData.modelMat&&
+     !(mat.userData&&mat.userData.shared)){
+   if(o.userData.ownMat&&mat.map&&mat.map.dispose)mat.map.dispose();
+   mat.dispose();}});
  scene.remove(mapGroup);mapGroup=null;}
 /* Muat SATU map aktif: terrain+bangunan+props+NPC+monster+warp map itu saja. */
 function loadMap(mapId,opts){
@@ -5085,6 +5109,7 @@ function loadMap(mapId,opts){
  placeBuildings(mapId);
  spawnNPCs();
  if(typeof buildMapProps==='function')buildMapProps(mapId,mapGroup);
+ if(typeof batchProps==='function')batchProps(mapGroup);
  MAPS[mapId].warps.forEach(buildWarpPortal);
  if(mapId===4)buildDungeonPortal();
  spawnAll();
@@ -5163,8 +5188,10 @@ function makeMonsterMesh(type,color,boss){
 }
 
 
-/* ================= MODEL 3D KayKit CC0 =================
-   Mesh: KayKit Adventurers / Skeletons / Medieval Hexagon (CC0, Kay Lousberg).
+/* ================= MODEL 3D CC0 =================
+   Karakter/bangunan/skeleton: KayKit (CC0, Kay Lousberg).
+   Monster per map (mon_*.glb): Quaternius Ultimate Monsters + hewan
+   (CC0 1.0, quaternius.com, diunduh via Poly Pizza).
    Dimuat dari models/*.glb; fallback primitif bila gagal. */
 const JOB_MODEL={warrior:'warrior',knight:'knight',mage:'mage',cleric:'cleric'};
 const JOB_WEAPON={warrior:'axe_2handed',knight:'sword_1handed',mage:'staff',cleric:'wand'};
@@ -5196,7 +5223,8 @@ function attachModel(wrapper,name,scale,tint,onReady){
   const root=(THREE.SkeletonUtils?THREE.SkeletonUtils.clone(gltf.scene):gltf.scene.clone(true));
   root.scale.setScalar(scale||1);
   tintModel(root,tint);
-  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;}});
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=false;
+   o.userData.modelGeo=true;o.userData.modelMat=true;}});
   [...wrapper.children].forEach(c=>{if(!c.userData.keep)wrapper.remove(c);});
   wrapper.add(root);
   const mixer=new THREE.AnimationMixer(root),actions={};
@@ -5220,7 +5248,25 @@ function playAnim(wrapper,names,opts){
  const tier=opts.tier!=null?opts.tier:(opts.once?TIER.combat:TIER.loco);
  if(a.dead&&tier<TIER.death)return false;
  if(tier<a.tier&&nowT<a.lockUntil&&!opts.force)return false;
- const avail=names.filter(n=>a.actions[n]);if(!avail.length)return false;
+ const SYN={Idle:['Idle','Flying_Idle','Idle_2','Frog_Idle','Spider_Idle','Bat_Flying'],
+  Walking_A:['Walk','Spider_Walk','Snake_Walk','Frog_Jump','Jump','Flying_Idle'],
+  Running_A:['Run','Gallop','Fast_Flying','Walk','Jump'],
+  Hit_A:['HitReact','HitRecieve','Idle_HitReact_Left','Frog_Idle'],
+  Death_A:['Death','Frog_Death','Spider_Death','Bat_Death','Dragon_Death'],
+  '1H_Melee_Attack_Chop':['Punch','Headbutt','Bite_Front','Attack','Frog_Attack',
+   'Spider_Attack','Bat_Attack','Snake_Attack','Dragon_Attack'],
+  '2H_Melee_Attack_Chop':['Punch','Headbutt','Attack','Dragon_Attack2','Bat_Attack2'],
+  Taunt:['Yes','Dance','Idle'],Idle_Combat:['Idle','Flying_Idle'],Spellcasting:['Yes','Idle']};
+ const resolve=n=>{
+  if(a.actions[n])return n;
+  const suf=Object.keys(a.actions).find(k=>k.split('|').pop()===n);
+  if(suf)return suf;
+  for(const alt of (SYN[n]||[])){
+   if(a.actions[alt])return alt;
+   const s2=Object.keys(a.actions).find(k=>k.split('|').pop()===alt);
+   if(s2)return s2;}
+  return null;};
+ const avail=names.map(resolve).filter(Boolean);if(!avail.length)return false;
  const name=opts.random?avail[Math.floor(Math.random()*avail.length)]:avail[0];
  const act=a.actions[name];
  if(a.cur===name&&!opts.once){if(opts.timeScale)act.timeScale=opts.timeScale;return true;}
@@ -5251,8 +5297,8 @@ function setLocomotion(wrapper,speed,runAt){
  const a=wrapper&&wrapper.userData.anim;if(!a||a.dead)return;
  if(a.tier>TIER.loco&&nowT<a.lockUntil)return;
  if(speed<0.4){playAnim(wrapper,['Idle','Idle_Combat','Unarmed_Idle'],{tier:TIER.loco});return;}
- const fam=speed>=(runAt||7)?['Running_A','Running_B','Running_C']
-  :['Walking_A','Walking_B','Walking_C','Walking_D_Skeletons'];
+ const fam=speed>=(runAt||7)?['Running_A','Running_B','Running_C','Run','Gallop']
+  :['Walking_A','Walking_B','Walking_C','Walking_D_Skeletons','Walk'];
  const ts=speed>=(runAt||7)?clamp(speed/11,0.7,1.35):clamp(speed/4.2,0.6,1.4);
  if(fam.includes(a.cur)){const act=a.actions[a.cur];if(act)act.timeScale=ts;return;}
  playAnim(wrapper,fam,{tier:TIER.loco,random:true,timeScale:ts});
@@ -5953,10 +5999,16 @@ function spawnMonster(zi,forceBoss,group){
  mesh.add(makeMonsterMesh(def.type,def.color,boss));
  const y=groundHeightAt(zi,x,z2);
  mesh.position.set(x,y,z2);mapGroup.add(mesh);
- const skelModel=boss?(zi>=6?'skel_warrior':'skel_mage')
-  :def.type==='blob'?'skel_minion':def.type==='beast'?'skel_rogue'
-  :def.type==='golem'?'skel_warrior':(Math.random()<0.5?'skel_mage':'skel_warrior');
- attachModel(mesh,skelModel,boss?(def.miniBoss?1.65:2.55):def.type==='blob'?0.85:def.type==='golem'?1.3:1.12,def.color);
+ /* Model khas tiap monster (Quaternius CC0 / KayKit skeleton), bukan seragam. */
+ const modelKey=def.modelKey||'skel_minion';
+ const mscale=(def.mscale||1.1)*(boss&&!def.miniBoss?1.25:1);
+ attachModel(mesh,modelKey,mscale,modelKey.indexOf('skel_')===0?def.color:null);
+ if(boss){ /* aura boss: cincin bercahaya di kaki, tetap tampil setelah model termuat */
+  const aura=new THREE.Mesh(new THREE.RingGeometry(1.5,2.05,36),
+   new THREE.MeshBasicMaterial({color:def.miniBoss?0xffd75e:0xff5252,
+    transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
+  aura.rotation.x=-Math.PI/2;aura.position.y=0.12;aura.name='bossAura';
+  aura.userData.keep=true;mesh.add(aura);}
  const hpBase=boss?(def.miniBoss?1500:2600):120;
  const m={id:uid++,mobId:def.id,name:def.name,zone:zi,mapId:zi,lv,boss,
   miniBoss:!!def.miniBoss,mesh,x,z:z2,homeX:group?group.x:x,homeZ:group?group.z:z2,
@@ -6075,8 +6127,9 @@ function weaponTrail(color){if(!playerMesh)return;
 /* ================= COMBAT ================= */
 let cds=[0,0,0],atkTimer=0,swingT=0,shake=0,elixirT=0;
 const SKILL_CD=[6,9,14],SKILL_MP=[14,22,34];
+const _floaterV=(typeof THREE!=='undefined')?new THREE.Vector3():null;
 function floater(worldPos,text,color,size){
- const v=new THREE.Vector3(worldPos.x,groundHeightAt(currentMap,worldPos.x,worldPos.z)+3.2,worldPos.z).project(camera);
+ const v=_floaterV.set(worldPos.x,groundHeightAt(currentMap,worldPos.x,worldPos.z)+3.2,worldPos.z).project(camera);
  if(v.z>1)return;
  const el=document.createElement('div');el.className='floater'+((size||0)>=26?' crit':'');el.textContent=text;
  el.style.left=((v.x*0.5+0.5)*innerWidth)+'px';
@@ -6608,7 +6661,28 @@ function openPanel(id){$(id).classList.add('open');}
 window.closePanel=closePanel;
 
 /* inventory */
-let selItem=null;
+let selItem=null,invSort='rarity',invFilter='all';
+function effStat(it,k){return Math.round((it[k]||0)*(1+0.12*(it.plus||0)));}
+function itemCompareHtml(it){
+ const eq=P.equipment[it.slot];
+ if(!eq)return '<br><span class="cmpUp">▲ Slot '+it.slot+' kosong — langsung pakai!</span>';
+ if(eq===it)return '';
+ const row=(label,k,fmt)=>{const a=effStat(it,k),b=effStat(eq,k),d=a-b;
+  const t=fmt?fmt(d):((d>0?'+':'')+d);
+  return label+' <span class="'+(d>0?'cmpUp':d<0?'cmpDown':'cmpSame')+'">'+
+   (d>0?'▲':d<0?'▼':'=')+' '+t+'</span>';};
+ return '<br>⚖️ vs dipakai ('+eq.name+plusLabel(eq)+'): '+
+  row('ATK','atk')+' · '+row('DEF','def')+' · '+row('HP','hp')+' · '+
+  row('Crit','crit',d=>(d>0?'+':'')+Math.round(d*100)+'%');}
+function sortedInvIndices(){
+ const idx=P.inventory.map((it,i)=>i)
+  .filter(i=>invFilter==='all'||P.inventory[i].slot===invFilter);
+ const key={rarity:it=>-(it.rarity*1000+(it.lv||0)),
+  level:it=>-(it.lv||0),power:it=>-(it.power||0)}[invSort];
+ idx.sort((a,b)=>invSort==='name'
+  ?P.inventory[a].name.localeCompare(P.inventory[b].name)
+  :key(P.inventory[a])-key(P.inventory[b]));
+ return idx;}
 function itemLabel(it){return SLOT_ICON[it.slot]+' '+it.name+plusLabel(it);}
 function itemStats(it){return 'ATK +'+it.atk+' · DEF +'+it.def+' · HP +'+it.hp+
  (it.crit?' · Crit +'+Math.round(it.crit*100)+'%':'')+' · Jual '+it.price+' gold';}
@@ -6623,9 +6697,16 @@ function renderInventory(){
   el.onclick=()=>{const it=P.equipment[el.dataset.eq];if(it){selItem=it;renderInventory();}};});
  const b=eqBonus();
  $('eqBonus').textContent='Bonus equipment: ATK +'+b.atk+' · DEF +'+b.def+' · HP +'+b.hp+' · Crit +'+Math.round(b.crit*100)+'%';
+ document.querySelectorAll('#invTools [data-invsort]').forEach(b=>{
+  b.classList.toggle('on',b.dataset.invsort===invSort);
+  b.onclick=()=>{invSort=b.dataset.invsort;renderInventory();};});
+ document.querySelectorAll('#invTools [data-invfilter]').forEach(b=>{
+  b.classList.toggle('on',b.dataset.invfilter===invFilter);
+  b.onclick=()=>{invFilter=b.dataset.invfilter;renderInventory();};});
+ const order=sortedInvIndices();
  let html='';
- for(let i=0;i<P.invCap;i++){const it=P.inventory[i];
-  if(it)html+='<div class="slot'+(selItem===it?' sel':'')+'" data-i="'+i+
+ for(let k=0;k<P.invCap;k++){const i=order[k],it=i!=null?P.inventory[i]:null;
+  if(it)html+='<div class="slot rar'+it.rarity+(selItem===it?' sel':'')+'" data-i="'+i+
    '" style="border-color:'+RARITY[it.rarity][2]+'">'+SLOT_ICON[it.slot]+
    '<span class="rar" style="color:'+RARITY[it.rarity][2]+'">'+RARITY[it.rarity][0][0]+'</span></div>';
   else html+='<div class="slot" style="opacity:.35"></div>';}
@@ -6637,7 +6718,7 @@ function renderInventory(){
   const ec=enchantCost(selItem),plus=selItem.plus||0;
   $('invDetail').innerHTML='<b style="color:'+RARITY[selItem.rarity][2]+'">'+itemLabel(selItem)+
    '</b>'+(equipped?' <span style="color:#8aff9a">(dipakai)</span>':'')+
-   '<br>'+itemStats(selItem)+
+   '<br>'+itemStats(selItem)+itemCompareHtml(selItem)+
    (plus>0?'<br>🔨 Enchant +'+plus+': stat equipment +'+(plus*12)+'%':'')+
    (selItem.jobReq?'<br>🎭 Khusus job: '+JOBS[selItem.jobReq].name+(window.__isGM?' (GM bebas pakai 👑)':''):'')+
     '<br>👁️ Tampilan: '+eqVisualDesc(selItem)+
@@ -6991,11 +7072,19 @@ function updateCooldownUI(){
  const db=$('dodgeBtn');
  if(db)db.style.opacity=dodgeCd>0?0.45:1;
 }
+let hudMode='';
+function setHudMode(combat){
+ const mode=combat?'hud-combat':'hud-explore';
+ if(mode===hudMode)return;hudMode=mode;
+ if(document.body&&document.body.classList){
+  document.body.classList.remove('hud-combat','hud-explore');
+  document.body.classList.add(mode);}}
 function updateTargetFrame(){
  const tf=$('targetFrame');
  if(!curTarget||curTarget.dead||dist2(P,curTarget)>34){
   curTarget=nearestMonster(30);}
- if(!curTarget){tf.style.display='none';return;}
+ if(!curTarget){tf.style.display='none';setHudMode(false);return;}
+ setHudMode(dist2(P,curTarget)<30||curTarget.windup>0);
  const m=curTarget;tf.style.display='block';
  $('targetName').textContent=(m.boss?'👑 ':'')+m.name+'  Lv'+m.lv;
  $('targetFill').style.width=clamp(m.hp/m.maxhp*100,0,100)+'%';
@@ -7027,7 +7116,7 @@ function animate(){
   if(pVel.x||pVel.z){tryMoveEntity(P,pVel.x*dt,pVel.z*dt);
    const dec=Math.max(0,1-dt*7);pVel.x*=dec;pVel.z*=dec;
    if(Math.hypot(pVel.x,pVel.z)<0.2){pVel.x=0;pVel.z=0;}}
-  cds=cds.map(c=>Math.max(0,c-dt));
+  for(let ci=0;ci<cds.length;ci++)cds[ci]=Math.max(0,cds[ci]-dt);
   const st=stats();
   P.mp=Math.min(st.maxmp,P.mp+dt*(P.job2==='Archmage'?7:3.5));
   if(P.job2==='High Priest')P.hp=Math.min(st.maxhp,P.hp+dt*st.maxhp*0.008);
@@ -7059,7 +7148,7 @@ function animate(){
   if(window._ambient){window._ambient.position.set(P.x,groundY+Math.sin(t*0.7)*0.4,P.z);
    window._ambient.rotation.y=t*0.02;
    const ambCols=[0xfff3b0,0xaef29a,0xffd9a0,0xbfe3ff,0xff9e9e,0xa8e6a1,0xcfe8ff,0xffab91];
-   window._ambient.material.color=new THREE.Color(ambCols[curZone]||0xfff3b0);}
+   if(window._ambient.material.color.setHex)window._ambient.material.color.setHex(ambCols[curZone]||0xfff3b0);}
   // NPC terdekat -> tombol Bicara
   nearNpc=null;let nd=7;
   for(const n of npcs){const d=Math.hypot(P.x-n.x,P.z-n.z);
@@ -7097,6 +7186,8 @@ function animate(){
   updatePet(dt,t);updateEqVisual(dt,t);bgmTick(dt);updateDungeonBtn();
   if(typeof updateEnvironment==='function')updateEnvironment(dt,t);
   updateCooldownUI();updateTargetFrame();
+  if(window.__isGM&&$('gmPanel')&&$('gmPanel').classList.contains('open')&&
+     typeof updateGmPerf==='function')updateGmPerf();
   miniTimer-=dt;if(miniTimer<=0){miniTimer=0.25;drawMinimap();updateHUD();}
   if(typeof positionTick==='function')positionTick(dt);
  }
@@ -7246,7 +7337,7 @@ function endTutorial(){closePanel('tutorialPanel');
 /* ---- preset grafis ---- */
 const GFX_PRESETS={low:{label:'Low',pr:1.0,shadow:0,ambient:60},
  medium:{label:'Medium',pr:1.5,shadow:1024,ambient:140},
- high:{label:'High',pr:1.75,shadow:2048,ambient:220}};
+ high:{label:'High',pr:1.5,shadow:2048,ambient:220}};
 function applyPreset(){
  const pr=GFX_PRESETS[SETTINGS.gfx]||GFX_PRESETS.medium;
  if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,pr.pr));
@@ -7737,7 +7828,7 @@ function renderGmItems(){
  document.querySelectorAll('[data-gmitem]').forEach(b=>b.onclick=()=>{
   const [slot,name,ri]=b.dataset.gmitem.split('|');gmAddItem(slot,name,+ri);});}
 function renderGmPanel(){
- renderGmItems();
+ renderGmItems();updateGmPerf();
  const sel=$('gmTpSelect');
  sel.innerHTML=ZONES.map((z,i)=>'<option value="'+i+'">'+z.name+' (Lv'+z.lv[0]+'–'+z.lv[1]+')</option>').join('');
  sel.value=currentMap;
@@ -7745,6 +7836,16 @@ function renderGmPanel(){
  $('gmGodBtn').classList.toggle('on',!!window.__gmGod);
  $('gmSpeedBtn').textContent='🏃 Kecepatan ×2: '+(window.__gmSpeed>1?'ON':'OFF');
  $('gmSpeedBtn').classList.toggle('on',window.__gmSpeed>1);}
+function updateGmPerf(){
+ const el=$('gmPerf');if(!el||typeof perfStats!=='function')return;
+ const p=perfStats();
+ el.textContent='Draw call/frame: '+(p.calls!=null?p.calls:'—')+
+  ' · Segitiga: '+(p.triangles!=null?p.triangles:'—')+
+  ' · Geometri: '+(p.geometries!=null?p.geometries:'—')+
+  ' · Tekstur: '+(p.textures!=null?p.textures:'—')+
+  ' · Pixel ratio: '+(p.pixelRatio!=null?p.pixelRatio:'—')+
+  ' · Props map: '+p.propsBefore+' mesh → '+p.propsAfter+
+  ' ('+p.propsBatched+' digabung ke '+p.instancedGroups+' InstancedMesh)';}
 function gmSetLevel(n){
  if(!P||!n)return;P.level=clamp(Math.round(n),1,99);P.exp=0;
  P.stats.maxLevel=Math.max(P.stats.maxLevel,P.level);
@@ -7847,21 +7948,87 @@ const GRASS_COL={village:0x4e9e3e,forest:0x2f7d33,desert:0xc2a75a,ice:0xdff2fb,
 function hexLerp(a,b,k){const ar=(a>>16)&255,ag=(a>>8)&255,ab=a&255;
  const br=(b>>16)&255,bg=(b>>8)&255,bb=b&255;
  return (Math.round(ar+(br-ar)*k)<<16)|(Math.round(ag+(bg-ag)*k)<<8)|Math.round(ab+(bb-ab)*k);}
-function envMat(c,opts){return new THREE.MeshLambertMaterial(
- Object.assign({color:c,flatShading:true},opts||{}));}
-function eBox(g,w,h,d,c,x,y,z,ry){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
- typeof c==='object'?c:envMat(c));m.position.set(x,y,z);if(ry)m.rotation.y=ry;
- m.castShadow=true;g.add(m);return m;}
-function eCyl(g,rt,rb,h,c,x,y,z){const m=new THREE.Mesh(
- new THREE.CylinderGeometry(rt,rb,h,9),typeof c==='object'?c:envMat(c));
- m.position.set(x,y,z);m.castShadow=true;g.add(m);return m;}
-function eSph(g,r,c,x,y,z,sy){const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),
- typeof c==='object'?c:envMat(c));m.position.set(x,y,z);if(sy)m.scale.y=sy;
- m.castShadow=true;g.add(m);return m;}
-function eCone(g,r,h,c,x,y,z){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,9),
- typeof c==='object'?c:envMat(c));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m;}
-function glowMat(c){const m=new THREE.MeshBasicMaterial({color:c});
- ENV.lanternMats.push(m);return m;}
+const _matCache={},_geoCache={};
+function envMat(c,opts){
+ const key=c+'|'+JSON.stringify(opts||{});
+ if(!_matCache[key]){const m=new THREE.MeshLambertMaterial(
+  Object.assign({color:c,flatShading:true},opts||{}));
+  m.userData=Object.assign({},m.userData,{shared:true});_matCache[key]=m;}
+ return _matCache[key];}
+function sharedGeo(key,make){
+ if(!_geoCache[key])_geoCache[key]=make();
+ return _geoCache[key];}
+function propMesh(g,geo,c,x,y,z){
+ const mat=typeof c==='object'?c:envMat(c);
+ const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;
+ m.userData.batch=true;m.userData.sharedGeo=true;
+ m.userData.sharedMat=!!(mat.userData&&mat.userData.shared);
+ g.add(m);return m;}
+function eBox(g,w,h,d,c,x,y,z,ry){
+ const m=propMesh(g,sharedGeo('box'+w+','+h+','+d,
+  ()=>new THREE.BoxGeometry(w,h,d)),c,x,y,z);
+ if(ry)m.rotation.y=ry;return m;}
+function eCyl(g,rt,rb,h,c,x,y,z){
+ return propMesh(g,sharedGeo('cyl'+rt+','+rb+','+h,
+  ()=>new THREE.CylinderGeometry(rt,rb,h,9)),c,x,y,z);}
+function eSph(g,r,c,x,y,z,sy){
+ const m=propMesh(g,sharedGeo('sph'+r,
+  ()=>new THREE.SphereGeometry(r,12,10)),c,x,y,z);
+ if(sy)m.scale.y=sy;return m;}
+function eCone(g,r,h,c,x,y,z){
+ return propMesh(g,sharedGeo('cone'+r+','+h,
+  ()=>new THREE.ConeGeometry(r,h,9)),c,x,y,z);}
+function glowMat(c){
+ const key='glow'+c;
+ if(!_matCache[key]){const m=new THREE.MeshBasicMaterial({color:c});
+  m.userData=Object.assign({},m.userData,{shared:true});
+  _matCache[key]=m;}
+ if(!ENV.lanternMats.includes(_matCache[key]))
+  ENV.lanternMats.push(_matCache[key]);
+ return _matCache[key];}
+/* Gabung props berulang (pohon/batu/pagar/lentera/ladang) jadi InstancedMesh
+   per geometri+material: ratusan draw call -> belasan. */
+let drawAudit={before:0,after:0,batched:0,groups:0};
+function batchProps(root){
+ if(!root||typeof THREE.InstancedMesh!=='function')return drawAudit;
+ if(root.updateMatrixWorld)root.updateMatrixWorld(true);
+ const items=[];
+ root.traverse(o=>{if(o.isMesh&&o.userData.batch)items.push(o);});
+ const groups=new Map();
+ for(const o of items){
+  const key=items.indexOf(o)>=0?(o.geometry.__bid||(o.geometry.__bid='g'+Math.random())):'';
+  const gk=(o.geometry.__bid||'')+'|'+(o.material.__mid||(o.material.__mid='m'+Math.random()));
+  if(!groups.has(gk))groups.set(gk,{geo:o.geometry,mat:o.material,list:[]});
+  groups.get(gk).list.push(o);}
+ let batched=0,inst=0;
+ const dummy=(typeof THREE.Object3D==='function')?new THREE.Object3D():null;
+ for(const grp of groups.values()){
+  if(grp.list.length<3)continue;
+  const im=new THREE.InstancedMesh(grp.geo,grp.mat,grp.list.length);
+  im.castShadow=true;im.frustumCulled=false;im.userData.sharedGeo=true;im.userData.sharedMat=true;
+  grp.list.forEach((o,i)=>{
+   if(o.matrixWorld&&im.setMatrixAt)im.setMatrixAt(i,o.matrixWorld);
+   else if(dummy){dummy.position.copy(o.position);
+    dummy.rotation.set(o.rotation.x,o.rotation.y,o.rotation.z);
+    if(dummy.scale&&o.scale)dummy.scale.set(o.scale.x||1,o.scale.y||1,o.scale.z||1);
+    dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);}
+   if(o.parent)o.parent.remove(o);batched++;});
+  if(im.instanceMatrix)im.instanceMatrix.needsUpdate=true;
+  root.add(im);inst++;}
+ drawAudit={before:items.length,after:items.length-batched+inst,
+  batched,groups:inst};
+ return drawAudit;}
+function perfStats(){
+ const r=(typeof renderer!=='undefined'&&renderer&&renderer.info)?renderer.info:null;
+ return {calls:r&&r.render?r.render.calls:null,
+  triangles:r&&r.render?r.render.triangles:null,
+  geometries:r&&r.memory?r.memory.geometries:null,
+  textures:r&&r.memory?r.memory.textures:null,
+  programs:r&&r.programs?r.programs.length:null,
+  propsBefore:drawAudit.before,propsAfter:drawAudit.after,
+  propsBatched:drawAudit.batched,instancedGroups:drawAudit.groups,
+  pixelRatio:(typeof renderer!=='undefined'&&renderer&&renderer.getPixelRatio)
+   ?renderer.getPixelRatio():null};}
 function makeTree(g,x,z,s,leaf,trunkC,snow){
  const t=new THREE.Group();t.position.set(x,groundHeightAt(currentMap,x,z)-0.08,z);t.scale.setScalar(s||1);
  t.rotation.y=rnd(0,6.28);g.add(t);
@@ -8016,9 +8183,9 @@ function buildMapProps(mapId,g){
  }else if(decor==='ice'){
   scatterProps(mapId,g,44,(x,z,r)=>pine(x,z,0.9+r()*0.7,true));
   scatterProps(mapId,g,18,(x,z,r)=>{const y=groundHeightAt(mapId,x,z);
-   const cr=new THREE.Mesh(new THREE.OctahedronGeometry(0.7+r()*0.7),
-    envMat(0xa8dcf5,{transparent:true,opacity:0.92}));
-   cr.position.set(x,y+1.1,z);cr.scale.y=2.1;g.add(cr);
+   const cr=propMesh(g,sharedGeo('octa1',()=>new THREE.OctahedronGeometry(1)),
+    envMat(0xa8dcf5,{transparent:true,opacity:0.92}),x,y+1.1,z);
+   cr.scale.set(0.7+r()*0.7,2.1,0.7+r()*0.7);
    mapColliders.push({x,z,r:0.8});});
   [[-58,36],[52,44],[10,-70]].forEach(p=>{
    const y=groundHeightAt(mapId,p[0],p[1]);
@@ -8057,20 +8224,21 @@ function buildMapProps(mapId,g){
    eBox(g,2.0,0.55,2.0,0xd9b45b,x,y+0.28,z);
    mapColliders.push({x,z,r:1.15});});
   scatterProps(mapId,g,20,(x,z,r)=>{const y=groundHeightAt(mapId,x,z);
-   const cr=new THREE.Mesh(new THREE.OctahedronGeometry(0.7+r()*0.6),
-    new THREE.MeshBasicMaterial({color:0xffe9a8}));
-   cr.position.set(x,y+1.4+r()*1.4,z);cr.scale.y=2.0;g.add(cr);});
+   const cr=propMesh(g,sharedGeo('octa1',()=>new THREE.OctahedronGeometry(1)),
+    glowMat(0xffe9a8),x,y+1.4+r()*1.4,z);
+   cr.scale.set(0.7+r()*0.6,2.0,0.7+r()*0.6);});
   scatterProps(mapId,g,16,(x,z,r)=>tree(x,z,0.8+r()*0.5,0x8ab86a,0x8a6d3b));
  }else{ // lava
   scatterProps(mapId,g,12,(x,z,r)=>{const y=groundHeightAt(mapId,x,z);
-   const lava=new THREE.Mesh(new THREE.CircleGeometry(4+r()*4,22),
-    new THREE.MeshBasicMaterial({color:0xff5722}));
-   lava.rotation.x=-Math.PI/2;lava.position.set(x,y+0.1,z);g.add(lava);
-   ENV.waterMats.push(lava.material);});
+   const lava=propMesh(g,sharedGeo('circle1',()=>new THREE.CircleGeometry(1,22)),
+    glowMat(0xff5722),x,y+0.1,z);
+   lava.rotation.x=-Math.PI/2;const lr=4+r()*4;lava.scale.set(lr,lr,1);
+   if(!ENV.waterMats.includes(lava.material))ENV.waterMats.push(lava.material);});
   scatterProps(mapId,g,34,(x,z,r)=>{const y=groundHeightAt(mapId,x,z);
-   const ob=new THREE.Mesh(new THREE.DodecahedronGeometry(0.8+r()*1.3),
-    envMat(0x1c1c22));ob.position.set(x,y+0.8,z);
-   ob.rotation.set(r()*3,r()*3,0);ob.castShadow=true;g.add(ob);
+   const ob=propMesh(g,sharedGeo('dodeca1',()=>new THREE.DodecahedronGeometry(1)),
+    0x1c1c22,x,y+0.8,z);
+   const os=0.8+r()*1.3;ob.scale.set(os,os,os);
+   ob.rotation.set(r()*3,r()*3,0);
    eCone(g,0.5+r()*0.5,2+r()*2,0x2b2b2b,x+2,y+1.2,z-1);
    mapColliders.push({x,z,r:1.1});});
  }
