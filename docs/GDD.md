@@ -1,6 +1,6 @@
 # Arcadia RPG: Retakan Segel Arcadia — Game Design Document
 
-**Version:** 32.0 · **Updated:** 2026-12-18 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log) · [Architecture](ARCHITECTURE.md)
+**Version:** 33.0-docs · **Updated:** 2026-12-19 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log) · [Architecture](ARCHITECTURE.md)
 
 ## Summary
 RPG open-world 3D mobile Bahasa Indonesia. Pemain adalah Penjaga Segel:
@@ -65,6 +65,22 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 | Mount | implemented | later | Serigala/banteng/naga, naik-turun, kecepatan ×1,6. | [design](features/mount/design.md) |
 | Crafting (Pandai Besi) | implemented | later | Material kulit/besi/kristal, 8 resep, kualitas 60/30/9/1, server validasi. | [design](features/crafting/design.md) |
 | Season Pass | implemented | later | Trek 30 tier poin aktivitas, klaim gratis, reset bulanan, cap server. | [design](features/season-pass/design.md) |
+| Onboarding & Retensi 7 Hari | designed | later | Checklist pemain baru, misi mingguan, hadiah comeback. | [design](features/onboarding-retensi/design.md) |
+| Akun, Cloud Save & Pemulihan | designed | later | Tautkan Google, reset kata sandi, konflik save antar perangkat. | [design](features/akun-cloud-save/design.md) |
+| Server Permanen, Backup & Otoritatif | designed | later | Hosting tidak tidur, backup teruji restore, validasi combat bertahap. | [design](features/server-permanen-backup/design.md) |
+| Live Ops, Analytics & Crash | designed | later | Funnel, crash opt-in, remote config, banner rotasi pity terbawa. | [design](features/liveops-analytics-crash/design.md) |
+| Aksesibilitas & Lokalisasi | designed | later | Skala font, rarity ikon+label, kurangi gerak/kilatan, string ber-ID. | [design](features/aksesibilitas-lokalisasi/design.md) |
+| Raid & World Boss Terjadwal | designed | later | Boss terjadwal 3x/hari, raid 4-8, lockout mingguan. | [design](features/raid-world-boss/design.md) |
+| Menara Endless | designed | later | Run roguelike seeded, buff tiap 5 lantai, leaderboard musim. | [design](features/tower-endless/design.md) |
+| Skill Tree & Awakening | designed | later | 2 cabang/job, awakening Lv40, respec adil. | [design](features/skill-tree-awakening/design.md) |
+| Teman, Mail & Trade | designed | later | Friend list, whisper, mail hadiah, trade escrow atomik. | [design](features/teman-mail-trade/design.md) |
+| Story Chapter & Cutscene | designed | later | Chapter lanjutan, cutscene skip-able, map baru per chapter. | [design](features/story-chapter-cutscene/design.md) |
+| PvP Ranked | designed | later | MMR musim, normalisasi gear, anti-wintrade, hadiah kosmetik. | [design](features/pvp-ranked/design.md) |
+| Guild War & Raid Guild | designed | later | Raid guild mingguan, war wilayah terjadwal. | [design](features/guild-war-raid/design.md) |
+| Transmog, Fashion & Title | designed | later | Tampilan bebas stat, dye, title, emote, photo mode. | [design](features/transmog-fashion-title/design.md) |
+| Auction House | designed | later | Bid/buyout, riwayat harga, pajak progresif anti-inflasi. | [design](features/auction-house/design.md) |
+| QoL Preset & Auto-Path | designed | later | Preset equipment, auto-path, notifikasi opt-in maks 3/hari. | [design](features/qol-preset-autopath/design.md) |
+| Monetisasi Etis Kosmetik | designed | later | Hanya kosmetik, tanpa power berbayar. | [design](features/monetisasi-kosmetik/design.md) |
 
 ## Milestones
 1. **M1, core loop 3D:** karakter, combat, equipment, map tutorial · done v20–v24.
@@ -72,6 +88,9 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 3. **M3, hidup dan seimbang:** mesh cowok/cewek, balance audit, boss berpola, event, toon · done v27–v31.
 4. **M4, uji rasa di HP:** joystick, toon, event, NPC dinilai Yahana di POCO F7 · done when: keluhan visual berikutnya tertutup satu versi.
 5. **M5, sosial & roadmap tuntas:** mount, crafting, season pass, guild, marketplace, housing, multiplayer party/PvP · done v32 (menunggu uji HP + deploy server).
+6. **M6, fondasi rilis & retensi:** onboarding 7 hari, akun/cloud save, server permanen + backup, live ops/analytics, aksesibilitas/lokalisasi · designed v33-docs, belum diimplementasikan.
+7. **M7, endgame & sosial:** raid/world boss, tower endless, skill tree/awakening, teman/mail/trade, story chapter 2 · designed v33-docs.
+8. **M8, kompetisi & ekspresi:** PvP ranked, guild war/raid, transmog/title, auction house, QoL lanjutan, monetisasi kosmetik · designed v33-docs.
 
 ## Decisions
 | ID | Date | Decision | Alternatives considered | Why | Affects |
@@ -83,12 +102,17 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 | D-005 | 2026-12-18 | Gacha tetap 10/90💎 hard pity 50 + soft pity | patch 100💎 pity 70 | patch lebih buruk untuk pemain | [gacha](features/gacha/design.md) |
 | D-006 | 2026-12-18 | Update repo git pull/push saja | upload file per folder via browser | lebih cepat (perintah Yahana) | [save-online-anticheat](features/save-online-anticheat/design.md) |
 | D-007 | 2026-12-18 | Semua 7 fitur roadmap sekaligus v32; mutasi ekonomi sosial otoritatif di server, offline degradasi anggun | rilis satu-satu | perintah Yahana "Buat semua sekaligus" | [multiplayer](features/multiplayer-party-pvp/design.md) |
+| D-008 | 2026-12-19 | Fondasi rilis/retensi (M6) sebelum endgame baru (M7/M8) | tambah konten/endgame dulu | gap analysis v33: akun hilang, server tidur, tanpa analytics adalah risiko terbesar | [onboarding](features/onboarding-retensi/design.md) |
+| D-009 | 2026-12-19 | Monetisasi hanya kosmetik, tanpa power berbayar | jual stat/equipment/permata power | pilar progresi adil dan transparan | [monetisasi](features/monetisasi-kosmetik/design.md) |
+| D-010 | 2026-12-19 | Play Store hanya setelah server permanen + akun Google + signing resmi | rilis store sekarang | server tidur berisiko ulasan buruk dan kehilangan pemain | [server permanen](features/server-permanen-backup/design.md) |
 
 ## Open questions
 - **Assumptions to confirm:** rasa floating joystick, mode Toon, event dunia, NPC baru, posisi duduk mount, ukuran housing, dan panel Sosial di HP belum dinilai Yahana.
 - **Risks:** server Codespaces tidur saat idle ±1,5 jam (bangunkan + verifikasi health); presence/party/PvP in-memory hilang saat server restart; anti-cheat client tidak penuh tanpa server otoritatif penuh; Play Store belum diputuskan (signing key resmi).
+- **Gap analysis v33:** 16 fitur designed ditambah (lihat [GAP-ANALYSIS-v33](GAP-ANALYSIS-v33.md)); belum ada yang diimplementasikan. Keputusan Yahana yang dibutuhkan: biaya hosting permanen, jadwal world boss, nama awakening job ketiga, dan apakah monetisasi kosmetik diinginkan.
 
 ## Change log
+**33.0-docs (2026-12-19):** gap analysis skill gamedev — 16 fitur designed baru (M6 fondasi rilis/retensi, M7 endgame/sosial, M8 kompetisi/ekspresi), keputusan D-008 s.d. D-010, [GAP-ANALYSIS-v33](GAP-ANALYSIS-v33.md). Belum implementasi gameplay.
 **32.0 (2026-12-18):** semua fitur roadmap sekaligus — mount, crafting, season pass, guild, marketplace pemain, housing, multiplayer presence/party/PvP; panel 🌐 Sosial; server endpoint social + database social.json; GDD 7 fitur idea → implemented. Detail [CHANGELOG-v32](CHANGELOG-v32.md).
 **31.0 (2026-12-18):** dialog bercabang, mode Toon, event dunia, ekonomi seimbang, GDD ringkas.
 **Docs (2026-12-18):** GDD lengkap dimigrasikan ke layout skill game-docs (GDD + features/ + ARCHITECTURE), angka dari kode v31.
