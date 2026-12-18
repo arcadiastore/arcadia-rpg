@@ -1,7 +1,7 @@
 # Arcadia RPG — Open World 3D
 
 Game RPG open world 3D untuk Android (APK), dibangun Adi untuk Yahana dengan
-bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v19.0** (18 Des 2026).
+bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v20.0** (18 Des 2026).
 
 Cerita: **“Retakan Segel Arcadia”** — 5 Pilar Cahaya, serpihan Aether,
 Miasma, dan Raja Iblis penjaga pintu.
@@ -90,9 +90,12 @@ render.yaml              blueprint deploy server ke Render
 ```
 
 ## Aset 3D
-Mesh karakter, monster, weapon, NPC, dan bangunan memakai **KayKit**
+Mesh karakter, weapon, NPC, bangunan, dan skeleton memakai **KayKit**
 (Kay Lousberg) — Adventurers, Skeletons, dan Medieval Hexagon Pack —
 berlisensi **CC0** (gratis untuk komersial, tanpa kewajiban atribusi).
+Monster khas tiap map (`www/models/mon_*.glb`) memakai **Quaternius**
+Ultimate Monsters dan pack hewan Quaternius, berlisensi **CC0 1.0**
+(quaternius.com; berkas diunduh melalui Poly Pizza).
 Model di `www/models/*.glb`, dimuat Three.js GLTFLoader dengan fallback
 primitif bila gagal.
 
@@ -125,4 +128,4 @@ penolakan rollback, item/stat palsu, lonjakan progres, batas posisi, dan hak
 akses command GM.
 
 ## Lisensi
-Kode game dan server: MIT (lihat `LICENSE`). Model 3D KayKit: CC0.
+Kode game dan server: MIT (lihat `LICENSE`). Model 3D KayKit & Quaternius: CC0.
