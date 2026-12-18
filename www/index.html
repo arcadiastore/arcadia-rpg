@@ -336,7 +336,7 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
  <div class="rateRow"><span style="color:#4da3ff;font-weight:800">Rare</span><b>30%</b></div>
  <div class="rateRow"><span style="color:#c05cff;font-weight:800">Epic</span><b>12%</b></div>
  <div class="rateRow"><span style="color:#ffb300;font-weight:800">Legendary</span><b>3%</b></div>
- <div style="font-size:13px;color:#bcd;margin-top:7px">🎯 Pity: pull ke-50 tanpa Legendary dijamin Legendary. Inventory penuh → item berubah jadi Aether Dust.</div>
+ <div style="font-size:13px;color:#bcd;margin-top:7px">🎯 Pity: pull ke-50 tanpa Legendary dijamin Legendary. Soft pity: mulai pull ke-35 rate Legendary naik +4% per pull. Duplikat Epic/Legendary → Aether Dust + gold. Inventory penuh → item berubah jadi Aether Dust.</div>
  <h3>🕘 Riwayat Pull Terakhir</h3>
  <div id="gachaHistory" style="max-height:24vh;overflow:auto;font-size:13.5px"></div>
  <div style="text-align:center"><button class="ghostbtn" onclick="closePanel('gachaPanel')">Tutup</button></div>
@@ -5141,6 +5141,7 @@ function loadMap(mapId,opts){
  if(typeof scatterGrass==='function')scatterGrass(P?P.x:m.spawn[0],P?P.z:m.spawn[1]);
  if(!opts.silent)zoneToast('🌀 '+m.name,m.sub+' · Level '+m.lv[0]+'–'+m.lv[1]);
  updateWeatherHud();updateQuestBox&&P&&updateQuestBox();
+ if(typeof scheduleMapAssets==='function')scheduleMapAssets(mapId);
  return m;}
 function useWarp(warp,opts){
  opts=opts||{};
@@ -5217,7 +5218,9 @@ const JOB_WEAPON={warrior:'axe_2handed',knight:'sword_1handed',mage:'staff',cler
 const modelCache={},animWrappers=new Set();let npcs=[],particles=[],fxList=[];
 let playerModelRoot=null,weaponToken=0,nearNpc=null;
 const gltfLoader=(typeof THREE!=='undefined'&&THREE.GLTFLoader)?new THREE.GLTFLoader():null;
+const modelCacheMeta={};
 function loadModel(name){
+ modelCacheMeta[name]=Date.now();
  if(!modelCache[name]){
   modelCache[name]=new Promise((resolve,reject)=>{
    if(!gltfLoader)return reject(new Error('no loader'));
@@ -5228,6 +5231,36 @@ function loadModel(name){
  }
  return modelCache[name];
 }
+/* Patch optimasi assetLoader, diintegrasikan ke loader satu file:
+   cache per nama model (modelCache), prefetch saat idle/dekat warp,
+   dispose model zona lama yang tidak dipakai map aktif/tetangga. */
+function mapModelNames(mapId){
+ const m=MAPS[mapId],names=new Set();
+ (m.mobs||[]).forEach(d=>names.add(d.modelKey||'skel_minion'));
+ (m.npcs||[]).forEach(d=>{if(d.model)names.add(d.model);});
+ return [...names];}
+function prefetchModels(names){
+ const run=()=>{(names||[]).forEach(n=>{if(n&&!modelCache[n])loadModel(n).catch(()=>{});});};
+ if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:3000});
+ else setTimeout(run,1200);}
+function disposeZoneAssets(keepNames){
+ const keep=new Set(keepNames||[]);
+ Object.keys(modelCache).forEach(name=>{
+  if(keep.has(name)||name.indexOf('building_')===0)return;
+  const p=modelCache[name];delete modelCache[name];delete modelCacheMeta[name];
+  Promise.resolve(p).then(gltf=>{if(gltf&&gltf.scene)gltf.scene.traverse(o=>{
+   if(o.geometry&&o.geometry.dispose)o.geometry.dispose();
+   const mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+   mats.forEach(mt=>{if(mt.map&&mt.map.dispose)mt.map.dispose();
+    if(mt.dispose)mt.dispose();});});}).catch(()=>{});});}
+function scheduleMapAssets(mapId){
+ const keep=new Set(['warrior','knight','mage','cleric','rogue','skel_minion',
+  'skel_warrior','skel_mage','skel_rogue']);
+ mapModelNames(mapId).forEach(n=>keep.add(n));
+ const targets=(MAPS[mapId].warps||[]).map(w=>w.to);
+ targets.forEach(t=>mapModelNames(t).forEach(n=>keep.add(n)));
+ disposeZoneAssets([...keep]);
+ prefetchModels(targets.flatMap(t=>mapModelNames(t)));}
 function tintModel(root,tint,emissive,intensity){
  if(!tint&&!emissive)return;
  root.traverse(o=>{if(o.isMesh&&o.material){
@@ -7543,6 +7576,11 @@ function animate(){
    w.gem.rotation.y=t*2.4;w.gem.position.y=7.65+Math.sin(t*2.2)*0.22;
    const d=Math.hypot(P.x-w.x,P.z-w.z);
    if(d<wd){wd=d;nearWarp=w;}}
+  if(nearWarp&&window.__prefetchWarpTo!==nearWarp.def.to){
+   window.__prefetchWarpTo=nearWarp.def.to;
+   if(typeof prefetchModels==='function')
+    prefetchModels(mapModelNames(nearWarp.def.to));}
+  if(!nearWarp)window.__prefetchWarpTo=null;
   const wb=$('warpBtn');
   if(wb){if(nearWarp&&!mapLoading){wb.style.display='inline-block';
     wb.textContent='🌀 Warp ke '+nearWarp.def.label+
@@ -7983,8 +8021,14 @@ function syncOnlineUI(){
  if(ONLINE.token)onlineStatus('🟢 Terhubung sebagai '+ONLINE.id+(ONLINE.isGM?' 👑 Game Master':'')+
   (ONLINE.hasSave?' · save online tersedia':' · belum ada save online'));
  if(P)updateHUD();}
+function freshNonce(){return Date.now().toString(36)+'-'+
+ Math.random().toString(36).slice(2,10)+'-'+(++window.__nonceSeq||(window.__nonceSeq=1));}
 async function api(path,method,body){
  if(!ONLINE.url)throw new Error('Isi Server URL dulu');
+ /* Anti-replay (patch optimasi, diadaptasi): nonce sekali pakai + timestamp
+    untuk save/position. Tanpa HMAC secret bersama — secret di APK terbaca. */
+ if(body&&(path==='/api/save'||path==='/api/position')&&(method||'GET')==='POST')
+  body=Object.assign({},body,{_nonce:freshNonce(),_ts:Date.now()});
  if(typeof fetch!=='function')throw new Error('Perangkat tidak mendukung fetch');
  const res=await fetch(ONLINE.url.replace(/\/+$/,'')+path,{method:method||'GET',
   headers:Object.assign({'Content-Type':'application/json'},
@@ -8116,7 +8160,7 @@ function saveOnHide(){
  if(!started||!P)return;
  const snap=saveGame(true,{localOnly:true});if(!snap)return;
  if(ONLINE.token&&ONLINE.url&&navigator.sendBeacon){
-  try{const blob=new Blob([JSON.stringify({save:snap})],
+  try{const blob=new Blob([JSON.stringify({save:snap,_nonce:freshNonce(),_ts:Date.now()})],
     {type:'text/plain;charset=UTF-8'});
    navigator.sendBeacon(ONLINE.url.replace(/\/+$/,'')+
     '/api/save?token='+encodeURIComponent(ONLINE.token),blob);}catch(e){}}
@@ -8859,13 +8903,23 @@ function updateEnvironment(dt,t){
 /* ---- GACHA ---- */
 const GACHA_COST1=10,GACHA_COST10=90;
 const GACHA_RATES=[0.55,0.30,0.12,0.03]; // Common Rare Epic Legendary
+const GACHA_SOFT_PITY_START=35,GACHA_SOFT_PITY_STEP=0.04;
+const GACHA_DUP_CONVERT={2:{dust:40,gold:1000},3:{dust:100,gold:3000}};
+function gachaLegendaryRate(pity){
+ /* Soft pity: mulai pull ke-35 rate Legendary naik +4%/pull; hard pity 50 tetap. */
+ if(pity>=GACHA_SOFT_PITY_START-1)
+  return Math.min(1,GACHA_RATES[3]+(pity-(GACHA_SOFT_PITY_START-2))*GACHA_SOFT_PITY_STEP);
+ return GACHA_RATES[3];}
 function ensureGacha(){if(!P.gacha)P.gacha={pity:0,history:[],pulls:0};
  if(!Array.isArray(P.gacha.history))P.gacha.history=[];return P.gacha;}
 function gachaRollRarity(){
  const g=ensureGacha();
- if(g.pity>=49)return 3;                       // pity: pull ke-50 Legendary
+ if(g.pity>=49)return 3;                       // hard pity: pull ke-50 Legendary
+ const leg=gachaLegendaryRate(g.pity),rest=1-leg,base=1-GACHA_RATES[3];
+ const rates=[GACHA_RATES[0]/base*rest,GACHA_RATES[1]/base*rest,
+  GACHA_RATES[2]/base*rest,leg];
  const r=Math.random();let acc=0;
- for(let i=0;i<4;i++){acc+=GACHA_RATES[i];if(r<acc)return i;}
+ for(let i=0;i<4;i++){acc+=rates[i];if(r<acc)return i;}
  return 0;}
 function makeGachaItem(rarity){
  const slot=SLOTS[irnd(0,SLOTS.length-1)];
@@ -8886,11 +8940,16 @@ function gachaPull(count){
    rarity=Math.max(rarity,2);                 // 10x dijamin minimal 1 Epic
   const it=makeGachaItem(rarity);
   g.pity=rarity===3?0:g.pity+1;g.pulls++;
-  let converted=0;
-  if(P.inventory.length<P.invCap)P.inventory.push(it);
+  let converted=0,dupConvert=null;
+  /* Konversi duplikat: Epic/Legendary yang sudah dimiliki -> dust + gold. */
+  const owned=rarity>=2&&(P.inventory.some(x=>x.itemId===it.itemId&&x.rarity===rarity)||
+   Object.values(P.equipment||{}).some(x=>x&&x.itemId===it.itemId&&x.rarity===rarity));
+  if(owned){dupConvert=GACHA_DUP_CONVERT[rarity];
+   P.dust+=dupConvert.dust;P.gold+=dupConvert.gold;converted=dupConvert.dust;}
+  else if(P.inventory.length<P.invCap)P.inventory.push(it);
   else{converted=(rarity+1)*10;P.dust+=converted;}
-  results.push({item:it,rarity,converted});
-  g.history.unshift({name:it.name,rarity,converted,
+  results.push({item:it,rarity,converted,dupConvert});
+  g.history.unshift({name:it.name,rarity,converted,dupConvert,
    when:dateKey()});
  }
  g.history=g.history.slice(0,20);
@@ -8924,7 +8983,9 @@ function playGachaAnimation(results){
     '<b style="color:'+RARITY[r.rarity][2]+'">'+RARITY[r.rarity][0]+'</b>'+
     '<div style="font-size:12px;line-height:1.35">'+r.item.name+'</div>'+
     '<small>ATK '+r.item.atk+' · DEF '+r.item.def+' · HP '+r.item.hp+'</small>'+
-    (r.converted?'<div style="color:#ffd75e;font-size:11px">Inventory penuh → +'+
+    (r.dupConvert?'<div style="color:#ffd75e;font-size:11px">Duplikat → +'+
+     r.dupConvert.dust+'✨ dust +'+r.dupConvert.gold+'🪙</div>':
+     r.converted?'<div style="color:#ffd75e;font-size:11px">Inventory penuh → +'+
      r.converted+'✨ dust</div>':'');
    cards.appendChild(d);
    if(!gachaSkip)break;
@@ -8939,7 +9000,10 @@ function renderGacha(){
  const w=$('gachaWallet');
  if(w)w.innerHTML='💎 <b>'+P.gems+'</b> permata · 🪙 '+P.gold+' gold · 🎒 '+
   P.inventory.length+'/'+P.invCap+' slot<br>🎯 Pity Legendary: <b>'+g.pity+
-  '/50</b> pull (pull ke-50 dijamin Legendary) · Total pull: '+g.pulls;
+  '/50</b> pull (pull ke-50 dijamin Legendary) · Total pull: '+g.pulls+
+  '<br>🌈 Soft pity: rate Legendary sekarang <b>'+
+  Math.round(gachaLegendaryRate(g.pity)*100)+'%</b>'+
+  (g.pity>=34?' (sedang naik +4%/pull)':' (naik mulai pull ke-35)');
  const b1=$('gachaBtn1'),b10=$('gachaBtn10');
  if(b1)b1.disabled=P.gems<GACHA_COST1;
  if(b10)b10.disabled=P.gems<GACHA_COST10;
