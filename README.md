@@ -1,7 +1,7 @@
 # Arcadia RPG — Open World 3D
 
 Game RPG open world 3D untuk Android (APK), dibangun Adi untuk Yahana dengan
-bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v26.0** (18 Des 2026) — lihat `docs/CHANGELOG-v26.md`.
+bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v27.0** (18 Des 2026) — lihat `docs/CHANGELOG-v26.md`.
 
 Cerita: **“Retakan Segel Arcadia”** — 5 Pilar Cahaya, serpihan Aether,
 Miasma, dan Raja Iblis penjaga pintu.
@@ -91,12 +91,16 @@ render.yaml              blueprint deploy server ke Render
 ```
 
 ## Aset 3D
-Mesh karakter, weapon, NPC, bangunan, dan skeleton memakai **KayKit**
-(Kay Lousberg) — Adventurers, Skeletons, dan Medieval Hexagon Pack —
-berlisensi **CC0** (gratis untuk komersial, tanpa kewajiban atribusi).
-Monster khas tiap map (`www/models/mon_*.glb`) memakai **Quaternius**
-Ultimate Monsters dan pack hewan Quaternius, berlisensi **CC0 1.0**
-(quaternius.com; berkas diunduh melalui Poly Pizza).
+Karakter pemain cowok/cewek 2 gaya (`hero_m1/f1/m2/f2.glb`, pakaian dasar
+polos tanpa equipment bawaan) dan monster khas tiap map
+(`www/models/mon_*.glb`) memakai **Quaternius** — Ultimate Animated
+Character Pack, Animated Man/Woman, Ultimate Monsters, Cute Animated
+Monsters, Ultimate Animated Animals — berlisensi **CC0 1.0**
+(quaternius.com, badge CC0 terverifikasi di halaman pack resmi;
+berkas diunduh melalui Poly Pizza). NPC, weapon, bangunan, dan skeleton
+memakai **KayKit** (Kay Lousberg) — Adventurers, Skeletons, dan Medieval
+Hexagon Pack — berlisensi **CC0**. Rincian model v27:
+`docs/CHANGELOG-v27-mesh.md`.
 Model di `www/models/*.glb`, dimuat Three.js GLTFLoader dengan fallback
 primitif bila gagal.
 

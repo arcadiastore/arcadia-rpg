@@ -91,6 +91,11 @@ function validateSaveContent(save) {
     if (x < b.xMin - 6 || x > b.xMax + 6 || P.z < b.zMin - 6 || P.z > b.zMax + 6)
       return 'posisi di luar batas map ' + zone.name;
   }
+  // Gender/gaya karakter (save lama tanpa field ini tetap sah)
+  if (P.gender != null && P.gender !== 'male' && P.gender !== 'female')
+    return 'gender karakter tidak sah';
+  if (P.style != null && P.style !== 1 && P.style !== 2)
+    return 'gaya karakter tidak sah';
   if (P.tutQuestIdx != null &&
       (P.tutQuestIdx < 0 || P.tutQuestIdx > (QUESTS_DB.tutorialQuests || []).length))
     return 'progres quest tutorial tidak sah';

@@ -63,6 +63,10 @@ button{font-family:inherit;cursor:pointer}
 .card{touch-action:pan-y;background:#141b33;border:1px solid #ffffff33;border-radius:16px;padding:18px;max-width:680px;width:100%;max-height:92vh;overflow:auto}
 .card h2{margin:0 0 6px}.card h3{margin:14px 0 6px;color:#ffd75e}
 .jobgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.selrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.selbtn{background:#26315c;border:2px solid #ffffff33;color:#fff;border-radius:12px;
+ padding:11px 16px;font-size:15px;min-height:48px;cursor:pointer}
+.selbtn.active{border-color:#ffd75e;background:#3a2f10}
 .jobcard{background:#1d2749;border:2px solid #ffffff2a;border-radius:14px;padding:14px;text-align:left;color:#fff;font-size:15px}
 .jobcard:hover{border-color:#ffd75e}.jobcard .ic{font-size:38px}
 .bigbtn{background:linear-gradient(180deg,#f5b921,#c47f08);border:0;color:#201400;font-weight:800;border-radius:12px;padding:12px 20px;font-size:16px;margin:6px 4px;min-height:48px}
@@ -212,6 +216,15 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
   </div>
   <div id="onlineStatus">Offline — progres tersimpan di perangkat ini. Login untuk save online; akun Game Master membuka panel 👑 GM.</div>
  </div>
+ <h3>🧑 Karaktermu</h3>
+ <div class="selrow" id="genderRow">
+  <button class="selbtn active" data-gender="male">♂️ Cowok</button>
+  <button class="selbtn" data-gender="female">♀️ Cewek</button>
+  <button class="selbtn active" data-style="1">🧭 Gaya Petualang</button>
+  <button class="selbtn" data-style="2">🏡 Gaya Penduduk</button>
+ </div>
+ <p><small>Karakter baru mulai dengan pakaian dasar polos, tanpa equipment.
+ Equipment yang kamu pasang akan terlihat mengikuti gerakan tubuh.</small></p>
  <div class="jobgrid" id="jobGrid"></div>
  <div style="text-align:center;margin-top:12px"><button class="bigbtn" id="continueBtn" style="display:none">▶ Lanjutkan Permainan Tersimpan</button></div>
 </div></div>
@@ -4514,7 +4527,7 @@ const MAPS=[
    {id:'slime',modelKey:'mon_greenblob',mscale:0.95,name:'Slime',color:0x58d68d,type:'blob',lv:[1,2],area:'Padang dekat desa'},
    {id:'kelinci-liar',modelKey:'mon_bunny',mscale:0.8,name:'Kelinci Liar',color:0xf2f2f2,type:'blob',lv:[1,3],area:'Padang dekat desa'},
    {id:'goblin',modelKey:'mon_orc',mscale:0.85,name:'Goblin',color:0x7fb069,type:'humanoid',lv:[4,6],area:'Padang Latihan'},
-   {id:'babi-hutan',modelKey:'mon_boar',mscale:1.0,name:'Babi Hutan',color:0x9a6a4a,type:'beast',lv:[4,6],area:'Padang Latihan'},
+   {id:'babi-hutan',modelKey:'mon_bull',mscale:0.85,name:'Banteng Liar',color:0x9a6a4a,type:'beast',lv:[4,6],area:'Padang Latihan'},
    {id:'serigala-muda',modelKey:'mon_fox',mscale:0.95,name:'Serigala Muda',color:0x8d99ae,type:'beast',lv:[7,9],area:'Tepi Hutan'},
    {id:'bandit',modelKey:'mon_ninja',mscale:1.0,name:'Bandit',color:0x6d4c41,type:'humanoid',lv:[7,9],area:'Tepi Hutan'},
    {id:'kapten-bandit-rurik',modelKey:'mon_mushroomking',mscale:1.5,name:'Kapten Bandit Rurik',color:0xb5523c,type:'humanoid',lv:[10,10],boss:true,miniBoss:true,area:'Reruntuhan Kecil'}],
@@ -4551,7 +4564,7 @@ const MAPS=[
   warps:[{to:0,x:0,z:116,req:0,label:'Desa Awal Arcadia',arrive:[0,-112]},
          {to:2,x:0,z:-116,req:8,label:'Gurun Pasir',arrive:[0,104]}],
   mobs:[{id:'serigala',modelKey:'mon_wolf',mscale:1.05,name:'Serigala',color:0x8d99ae,type:'beast',lv:[4,8]},
-        {id:'goblin-hutan',modelKey:'mon_mushnub',mscale:0.95,name:'Goblin Hutan',color:0x7fb069,type:'humanoid',lv:[4,8]}],
+        {id:'goblin-hutan',modelKey:'mon_snake',mscale:0.75,name:'Ular Hutan',color:0x7fb069,type:'humanoid',lv:[4,8]}],
   groups:[{mob:'serigala',x:-48,z:30,n:5,r:16},{mob:'serigala',x:52,z:-34,n:5,r:16},
           {mob:'goblin-hutan',x:-44,z:-62,n:5,r:16},{mob:'goblin-hutan',x:46,z:52,n:5,r:16}],
   npcs:[{id:'pemburu-raka',name:'Pemburu Hutan Raka',role:'Pemburu',model:'rogue',x:-16,z:88,rot:1.4,
@@ -4564,7 +4577,7 @@ const MAPS=[
   warps:[{to:1,x:0,z:116,req:0,label:'Hutan Rimbun',arrive:[0,-104]},
          {to:3,x:0,z:-116,req:13,label:'Gunung Es',arrive:[0,104]}],
   mobs:[{id:'kalajengking',modelKey:'mon_scorpion',mscale:1.1,name:'Kalajengking',color:0xd98e4a,type:'beast',lv:[8,13]},
-        {id:'mumi',modelKey:'mon_tribal',mscale:1.05,name:'Mumi',color:0xe8dcc0,type:'humanoid',lv:[8,13]}],
+        {id:'mumi',modelKey:'mon_cactoro',mscale:0.55,name:'Cactoro Gurun',color:0xe8dcc0,type:'humanoid',lv:[8,13]}],
   groups:[{mob:'kalajengking',x:-50,z:26,n:5,r:17},{mob:'kalajengking',x:54,z:-40,n:5,r:17},
           {mob:'mumi',x:-46,z:-66,n:5,r:16},{mob:'mumi',x:48,z:56,n:5,r:16}],
   npcs:[{id:'pandai-besi-gurun',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'warrior',x:16,z:88,rot:-1.2,
@@ -4607,7 +4620,7 @@ const MAPS=[
   mobs:[{id:'bog-slime',modelKey:'mon_pinkblob',mscale:1.0,name:'Bog Slime',color:0x6a994e,type:'blob',lv:[25,35]},
         {id:'swamp-witch',modelKey:'mon_mushnubevolved',mscale:1.15,name:'Swamp Witch',color:0x5e548e,type:'humanoid',lv:[25,35]},
         {id:'plague-toad',modelKey:'mon_frog',mscale:1.1,name:'Plague Toad',color:0x90a955,type:'beast',lv:[25,35]},
-        {id:'ratu-lintah-vespera',modelKey:'mon_squidle',mscale:1.8,name:'Ratu Lintah Vespera',color:0x9d4edd,type:'humanoid',lv:[35,35],boss:true}],
+        {id:'ratu-lintah-vespera',modelKey:'mon_crab',mscale:1.7,name:'Ratu Kepiting Vespera',color:0x9d4edd,type:'humanoid',lv:[35,35],boss:true}],
   groups:[{mob:'bog-slime',x:-52,z:34,n:5,r:17},{mob:'swamp-witch',x:54,z:20,n:5,r:16},
           {mob:'plague-toad',x:-48,z:-36,n:5,r:16},{mob:'bog-slime',x:50,z:-58,n:4,r:15},
           {mob:'ratu-lintah-vespera',x:0,z:-84,n:1,r:2}],
@@ -4620,8 +4633,8 @@ const MAPS=[
   weather:['cerah','cerah','berawan'],music:{mode:'calm',tempo:0.5,base:1.12},
   warps:[{to:5,x:0,z:116,req:0,label:'Rawa Terkutuk',arrive:[0,-104]},
          {to:7,x:0,z:-116,req:45,label:'Kawah Abadi',arrive:[0,104]}],
-  mobs:[{id:'wind-wisp',modelKey:'mon_glub',mscale:1.0,name:'Wind Wisp',color:0xbde0fe,type:'blob',lv:[35,45]},
-        {id:'stone-gargoyle',modelKey:'mon_golelingevolved',mscale:1.3,name:'Stone Gargoyle',color:0x9a938f,type:'golem',lv:[35,45]},
+  mobs:[{id:'wind-wisp',modelKey:'mon_bee',mscale:0.85,name:'Lebah Angin',color:0xbde0fe,type:'blob',lv:[35,45]},
+        {id:'stone-gargoyle',modelKey:'mon_skull',mscale:1.25,name:'Tengkorak Langit',color:0x9a938f,type:'golem',lv:[35,45]},
         {id:'archon-vaelor',modelKey:'mon_dragon',mscale:1.9,name:'Archon Vaelor',color:0xffc300,type:'humanoid',lv:[45,45],boss:true}],
   groups:[{mob:'wind-wisp',x:-52,z:32,n:5,r:17},{mob:'stone-gargoyle',x:54,z:18,n:5,r:16},
           {mob:'wind-wisp',x:-48,z:-40,n:5,r:16},{mob:'stone-gargoyle',x:50,z:-60,n:4,r:15},
@@ -4694,9 +4707,9 @@ const dist2=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 <script>
 /* ================= STATE ================= */
 let P=null, started=false;
-function newPlayer(job){
+function newPlayer(job,gender,style){
  const j=JOBS[job];
- return {job,job2:null,level:1,exp:0,gold:200,gems:5,dust:0,potions:5,
+ return {job,gender:gender==='female'?'female':'male',style:style===2?2:1,job2:null,level:1,exp:0,gold:200,gems:5,dust:0,potions:5,
   hp:j.hp,mp:j.mp,x:MAPS[0].spawn[0],z:MAPS[0].spawn[1],face:Math.PI,zone:0,mapId:0,settings:null,questIdx:0,questProg:0,tutQuestIdx:0,tutQuestProg:0,kills:0,
   inventory:[],invCap:50,invExpansions:0,pet:null,ownedPets:[],tutorialDone:false,
   stats:{kills:0,bossKills:0,goldTotal:0,quests:0,enchants:0,maxLevel:1,dungeonClears:0,salvages:0},
@@ -5216,6 +5229,16 @@ function makeMonsterMesh(type,color,boss){
    (CC0 1.0, quaternius.com, diunduh via Poly Pizza).
    Dimuat dari models/*.glb; fallback primitif bila gagal. */
 const JOB_MODEL={warrior:'warrior',knight:'knight',mage:'mage',cleric:'cleric'};
+/* Karakter pemain cowok/cewek 2 gaya: Quaternius CC0 1.0
+   (Ultimate Animated Character Pack + Animated Man/Woman, quaternius.com,
+   diunduh via Poly Pizza; klip tak terpakai dipangkas).
+   Pakaian dasar polos, tanpa senjata/armor bawaan. */
+const HERO_MODELS={
+ male1:{model:'hero_m1',scale:1.12},female1:{model:'hero_f1',scale:1.12},
+ male2:{model:'hero_m2',scale:0.44},female2:{model:'hero_f2',scale:0.45}};
+function heroModelFor(p){
+ const key=((p&&p.gender)==='female'?'female':'male')+((p&&p.style)===2?'2':'1');
+ return HERO_MODELS[key]||HERO_MODELS.male1;}
 const JOB_WEAPON={warrior:'axe_2handed',knight:'sword_1handed',mage:'staff',cleric:'wand'};
 const modelCache={},animWrappers=new Set();let npcs=[],particles=[],fxList=[];
 let playerModelRoot=null,weaponToken=0,nearNpc=null;
@@ -5256,7 +5279,7 @@ function disposeZoneAssets(keepNames){
    mats.forEach(mt=>{if(mt.map&&mt.map.dispose)mt.map.dispose();
     if(mt.dispose)mt.dispose();});});}).catch(()=>{});});}
 function scheduleMapAssets(mapId){
- const keep=new Set(['warrior','knight','mage','cleric','rogue','skel_minion',
+ const keep=new Set(['warrior','knight','mage','cleric','rogue','hero_m1','hero_f1','hero_m2','hero_f2','skel_minion',
   'skel_warrior','skel_mage','skel_rogue']);
  mapModelNames(mapId).forEach(n=>keep.add(n));
  const targets=(MAPS[mapId].warps||[]).map(w=>w.to);
@@ -5281,6 +5304,23 @@ function attachModel(wrapper,name,scale,tint,onReady){
    o.userData.modelGeo=true;o.userData.modelMat=true;}});
   [...wrapper.children].forEach(c=>{if(!c.userData.keep)wrapper.remove(c);});
   wrapper.add(root);
+  /* Rekam bind pose tiap bone (posisi/rotasi/skala dunia, wrapper di
+     origin) agar equipment bisa ditempel generik ke rig mana pun:
+     KayKit (bone skala 1) maupun Quaternius (bone skala 100). */
+  root.updateMatrixWorld(true);
+  const bindBones={};
+  const wPos=new THREE.Vector3(),wQuat=new THREE.Quaternion();
+  wrapper.getWorldPosition(wPos);wrapper.getWorldQuaternion(wQuat);
+  const wQuatInv=wQuat.clone().invert();
+  root.traverse(o=>{if(o.isBone){const pos=new THREE.Vector3(),
+    quat=new THREE.Quaternion(),scl=new THREE.Vector3();
+    o.getWorldPosition(pos);o.getWorldQuaternion(quat);o.getWorldScale(scl);
+    /* relatif terhadap wrapper pemain (posisi/rotasi dunia wrapper
+       tidak boleh ikut, equipment dihitung di ruang pemain) */
+    pos.sub(wPos).applyQuaternion(wQuatInv);
+    quat.premultiply(wQuatInv);
+    bindBones[o.name]={pos,quat,scale:scl.x||1};}});
+  wrapper.userData.bindBones=bindBones;root.userData.bindBones=bindBones;
   const mixer=new THREE.AnimationMixer(root),actions={};
   (gltf.animations||[]).forEach(clip=>{actions[clip.name]=mixer.clipAction(clip);});
   wrapper.userData.anim={mixer,actions,cur:null,root,tier:0,lockUntil:0,
@@ -5302,15 +5342,32 @@ function playAnim(wrapper,names,opts){
  const tier=opts.tier!=null?opts.tier:(opts.once?TIER.combat:TIER.loco);
  if(a.dead&&tier<TIER.death)return false;
  if(tier<a.tier&&nowT<a.lockUntil&&!opts.force)return false;
- const SYN={Idle:['Idle','Flying_Idle','Idle_2','Frog_Idle','Spider_Idle','Bat_Flying'],
-  Walking_A:['Walk','Spider_Walk','Snake_Walk','Frog_Jump','Jump','Flying_Idle'],
-  Running_A:['Run','Gallop','Fast_Flying','Walk','Jump'],
-  Hit_A:['HitReact','HitRecieve','Idle_HitReact_Left','Frog_Idle'],
-  Death_A:['Death','Frog_Death','Spider_Death','Bat_Death','Dragon_Death'],
-  '1H_Melee_Attack_Chop':['Punch','Headbutt','Bite_Front','Attack','Frog_Attack',
-   'Spider_Attack','Bat_Attack','Snake_Attack','Dragon_Attack'],
-  '2H_Melee_Attack_Chop':['Punch','Headbutt','Attack','Dragon_Attack2','Bat_Attack2'],
-  Taunt:['Yes','Dance','Idle'],Idle_Combat:['Idle','Flying_Idle'],Spellcasting:['Yes','Idle']};
+ const SYN={Idle:['Idle','Man_Idle','Female_Idle','Idle_Neutral','Flying','Flying_Idle',
+   'Idle_2','Snake_Idle','Frog_Idle','Spider_Idle','Bat_Flying'],
+  Walking_A:['Walk','Man_Walk','Female_Walk','Spider_Walk','Snake_Walk','Flying',
+   'Frog_Jump','Jump','Flying_Idle'],
+  Running_A:['Run','Man_Run','Female_Run','Gallop','Fast_Flying','Flying','Walk','Jump'],
+  Hit_A:['HitReact','HitRecieve','Idle_HitReact_Left','Idle_HitReact1','Frog_Idle'],
+  Death_A:['Death','Man_Death','Female_Death','Frog_Death','Spider_Death','Bat_Death','Dragon_Death','Snake_Jump','Jump'],
+  '1H_Melee_Attack_Chop':['Sword_Slash','SwordSlash','Man_SwordSlash','Female_SwordSlash',
+   'Punch_Right','Punch','Man_Punch','Female_Punch','Attack_Headbutt','Headbutt',
+   'Bite_Front','Attack','Frog_Attack','Spider_Attack','Bat_Attack','Snake_Attack','Dragon_Attack'],
+  '2H_Melee_Attack_Chop':['Sword_Slash','Kick_Right','Attack_Kick','Punch_Left','Punch',
+   'Headbutt','Attack','Dragon_Attack2','Bat_Attack2'],
+  Dodge_Forward:['Roll','Jump','Man_Jump','Female_Jump'],
+  Jump_Full_Short:['Jump','Man_Jump','Female_Jump','Roll'],
+  Cheer:['Wave','Clapping','Man_Clapping','Female_Clapping','Yes','Dance'],
+  PickUp:['Interact','Wave'],Interact:['Interact','Wave'],
+  Block_Hit:['HitRecieve','HitReact'],Blocking:['Idle_Sword','Idle','Man_Idle','Female_Idle'],
+  Spellcast_Shoot:['Interact','Punch_Right','Punch','Wave'],
+  Spellcast_Raise:['Wave','Interact'],Spellcast_Long:['Interact','Wave'],
+  '2H_Melee_Attack_Spin':['Kick_Left','Kick_Right','Sword_Slash','Attack_Kick'],
+  Taunt:['Yes','Dance','Idle'],Idle_Combat:['Idle_Sword','Idle','Man_Idle','Female_Idle'],
+  Spellcasting:['Interact','Yes','Idle']};
+ /* klip combo KayKit yang tidak ada di rig Quaternius -> serangan generik */
+ ['1H_Melee_Attack_Slice_Diagonal','1H_Melee_Attack_Slice_Horizontal',
+  '1H_Melee_Attack_Stab','Block_Attack'].forEach(k=>
+  SYN[k]=SYN['1H_Melee_Attack_Chop']);
  const resolve=n=>{
   if(a.actions[n])return n;
   const suf=Object.keys(a.actions).find(k=>k.split('|').pop()===n);
@@ -5413,9 +5470,10 @@ function refreshWeapon(){
    slot.add(w);
   }).catch(()=>{});
  };
- {const slot=eqFindBone(root,'handslot.r');
+ if(wit){const slot=eqFindBone(root,'handslot.r');
   if(slot){const w=buildWeaponVisual(wit);w.name='weaponHolderR';
-   w.scale.setScalar(wScale);
+   applyBoneHolder(w,root,'handslot.r');
+   w.scale.multiplyScalar(wScale*eqXZFac(root));
    if(rarity>=2){const n=rarity===3?26:14,pos=new Float32Array(n*3);
     for(let i=0;i<n;i++){const a=i/n*Math.PI*2;
      pos[i*3]=Math.cos(a)*0.34;pos[i*3+1]=(i%7)/7*1.15-0.1;pos[i*3+2]=Math.sin(a)*0.34;}
@@ -5428,11 +5486,10 @@ function refreshWeapon(){
  const lit=P.equipment.WeaponL;
  if(lit){const slot=eqFindBone(root,'handslot.l');
   if(slot){const w=buildWeaponLVisual(lit);w.name='weaponHolderL';
-   w.scale.setScalar(([1,1.08,1.18,1.3][lit.rarity]+(lit.plus||0)*0.03)*0.9);
+   applyBoneHolder(w,root,'handslot.l');
+   w.scale.multiplyScalar(([1,1.08,1.18,1.3][lit.rarity]+(lit.plus||0)*0.03)*0.9*eqXZFac(root));
    slot.add(w);}}
- else if(P.job==='knight')attach('shield_badge','handslot.l','weaponHolderL');
- else if(P.job==='mage')attach('spellbook_open','handslot.l','weaponHolderL');
- else attach('shield_round','handslot.l','weaponHolderL');
+ /* WeaponL kosong = tangan kiri kosong (karakter baru tanpa equipment) */
 }
 /* ---- visual equipment: Armor / Ring / Relic terlihat di karakter ---- */
 let eqVisualGroup=null,eqFx={};
@@ -6073,41 +6130,56 @@ function eqBoneNameFor(child){
  if(/^(bottom|armorFauld|armorBelt|armorBuckle|armorSkirt|robeSkirt|robeRope|dragonTailArmor|armorLegendRing)/.test(n))return'hips';
  return'chest';
 }
+/* Peta bone kanonis -> nama bone rig KayKit & Quaternius.
+   GLTFLoader menghapus titik: 'handslot.r'->'handslotr', 'UpperArm.R'->'UpperArmR'. */
+const BONE_ALIAS={
+ 'head':['head','Head'],'chest':['chest','Chest','Torso'],
+ 'hips':['hips','Hips'],'spine':['spine','Abdomen','Torso'],
+ 'upperarm.l':['upperarml','UpperArmL'],'upperarm.r':['upperarmr','UpperArmR'],
+ 'lowerarm.l':['lowerarml','LowerArmL'],'lowerarm.r':['lowerarmr','LowerArmR'],
+ 'upperleg.l':['upperlegl','UpperLegL'],'upperleg.r':['upperlegr','UpperLegR'],
+ 'lowerleg.l':['lowerlegl','LowerLegL'],'lowerleg.r':['lowerlegr','LowerLegR'],
+ 'foot.l':['footl','FootL'],'foot.r':['footr','FootR'],
+ 'hand.l':['handl','PalmL','WristL'],'hand.r':['handr','PalmR','WristR'],
+ 'handslot.l':['handslotl','PalmL','WristL','handl'],
+ 'handslot.r':['handslotr','PalmR','WristR','handr']};
+function eqBindOf(root,boneName){
+ const bind=root&&root.userData.bindBones;if(!bind)return null;
+ for(const cand of (BONE_ALIAS[boneName]||[boneName]))
+  if(bind[cand])return bind[cand];
+ return null;}
+/* Holder di bone dengan kompensasi rotasi+skala bind, sehingga ruang
+   lokal holder = ruang pemain (builder equipment) dan isinya mengikuti
+   gerakan bone. Berlaku rig KayKit maupun Quaternius (skala bone 100). */
+function applyBoneHolder(holder,root,boneName){
+ const b=eqBindOf(root,boneName);if(!b)return false;
+ holder.quaternion.copy(b.quat).invert();
+ const inv=1/(b.scale||1);holder.scale.setScalar(inv);
+ return true;}
+function eqXZFac(root){const b=root&&eqBindOf(root,'head');
+ return b&&b.scale>10?0.75:1;} // rig Quaternius tidak chibi seperti KayKit
 function splitToBones(armor,prefix){
- const fit=EQ_FIT[P.job]||EQ_FIT.warrior;
- const as=(armor.scale&&armor.scale.x)||1;
+ const root=playerModelRoot;
+ const headBind=root&&eqBindOf(root,'head');
+ /* skala Y equipment mengikuti tinggi kepala model (KayKit head y~1,465) */
+ const yFac=headBind?clamp(headBind.pos.y/1.65,0.85,1.15):1;
  const parts={};
  const holderFor=bone=>{
   if(!parts[bone]){const h=new THREE.Group();
-   h.name=(prefix||'eqArmor')+'_'+bone;h.userData.eqBone=bone;parts[bone]=h;}
+   h.name=(prefix||'eqArmor')+'_'+bone;h.userData.eqBone=bone;
+   if(root)applyBoneHolder(h,root,bone);
+   parts[bone]=h;}
   return parts[bone];};
  [...armor.children].forEach(child=>{
   const bone=eqBoneNameFor(child),holder=holderFor(bone);
   armor.remove(child);
-  if(bone==='upperarm.l'||bone==='upperarm.r'){
-   /* sumbu Y lokal upperarm = sepanjang lengan ke siku */
-   child.position.set(0,0.1,0);child.rotation.set(0,0,0);
-   child.scale.set(0.92,0.66,0.92);
-  }else if(bone==='lowerarm.l'||bone==='lowerarm.r'){
-   child.position.set(0,0.17,0);child.rotation.set(0,0,0);
-   child.scale.set(0.9,0.6,0.9);
-  }else if(bone==='upperleg.l'||bone==='upperleg.r'){
-   /* sumbu Y lokal upperleg = sepanjang paha ke lutut */
-   child.position.set(0,0.1,0);child.rotation.set(0,0,0);
-   child.scale.set(0.88,0.62,0.88);
-  }else if(bone==='lowerleg.l'||bone==='lowerleg.r'){
-   child.position.set(0,0.12,0.02);child.rotation.set(0,0,0);
-   child.scale.set(0.88,0.66,0.88);
-  }else if(bone==='foot.l'||bone==='foot.r'){
-   child.position.set(0,-0.03,0.05);child.rotation.set(0,0,0);
-   child.scale.set(0.85,0.85,0.85);
-  }else{
-   const bp=EQ_BONE_POS[bone],k=1/EQ_MODEL_SCALE;
-   const w=bone==='head'?fit.head:fit.w;
-   child.position.set(child.position.x*k*w*as,
-    child.position.y*k*as-bp[1],child.position.z*k*w*as);
-   const cs=child.scale;
-   child.scale.set((cs.x||1)*k*w*as,(cs.y||1)*k*as,(cs.z||1)*k*w*as);
+  const b=root&&eqBindOf(root,bone);
+  if(b){const xz=eqXZFac(root);
+   child.position.set(child.position.x*xz-b.pos.x,
+    child.position.y*yFac-b.pos.y,child.position.z*xz-b.pos.z);
+   child.scale.x=(child.scale.x||1)*xz;
+   child.scale.y=(child.scale.y||1)*yFac;
+   child.scale.z=(child.scale.z||1)*xz;
   }
   holder.add(child);
  });
@@ -6115,15 +6187,12 @@ function splitToBones(armor,prefix){
 }
 function splitArmorToBones(armor){return splitToBones(armor,'eqArmor');}
 function eqFindBone(root,name){
- /* GLTFLoader menyanitasi nama node: titik dihapus, jadi bone GLB
-    'upperarm.r'/'handslot.r'/'hand.r' menjadi 'upperarmr' dst.
-    Tanpa ini lookup gagal dan equip jatuh ke root statis. */
- const alt=name.replace(/\./g,'');
+ const cands=BONE_ALIAS[name]||[name,name.replace(/\./g,'')];
  let found=null;
  const walk=o=>{
   if(found||!o)return;
   if(o!==root&&/^weaponHolder[RL]$/.test(o.name||''))return;
-  if(o.name===name||o.name===alt){found=o;return;}
+  if(cands.includes(o.name)){found=o;return;}
   (o.children||[]).forEach(walk);};
  walk(root);return found;
 }
@@ -6176,7 +6245,8 @@ function refreshEquipmentVisual(){
  if(P.equipment.Acc){
   const acc=buildAccVisual(P.equipment.Acc);
   const bone=root&&eqFindBone(root,acc.bone);
-  if(bone)bone.add(acc.holder);
+  if(bone){applyBoneHolder(acc.holder,root,acc.bone);
+   acc.holder.scale.multiplyScalar(eqXZFac(root));bone.add(acc.holder);}
   else if(root)(eqFindBone(root,'chest')||root).add(acc.holder);
   else{acc.holder.position.set(0.88,1.08,0);eqVisualGroup.add(acc.holder);}
   if(acc.aura)eqVisualGroup.add(acc.aura);
@@ -7287,6 +7357,8 @@ function normalizeSave(p){
   if(!out.equipment.Acc)out.equipment.Acc=migrateItem(oldEq.Relic);
   else out.inventory.push(migrateItem(oldEq.Relic));}
  out.gems=p.gems!=null?p.gems:5;
+ out.gender=p.gender==='female'?'female':'male'; // save lama default cowok
+ out.style=p.style===2?2:1;
  /* Migrasi save lama: dulu 8 zona menyambung (x global 0..1540).
     Save baru menyimpan mapId + koordinat lokal map itu. */
  let mapId=(p.mapId!=null?p.mapId:p.zone);
@@ -7337,7 +7409,8 @@ function startGame(player){
  const pShadow=blobShadow(0.95);pShadow.userData.keep=true;playerMesh.add(pShadow);
  playerMesh.position.set(P.x,groundHeightAt(P.mapId,P.x,P.z),P.z);scene.add(playerMesh);
  playerModelRoot=null;eqVisualGroup=null;refreshEquipmentVisual();
- attachModel(playerMesh,JOB_MODEL[P.job],1.18,null,root=>{
+ const hero=heroModelFor(P);
+ attachModel(playerMesh,hero.model,hero.scale,null,root=>{
   playerModelRoot=root;refreshEquipmentVisual();});
  loadMap(P.mapId,{silent:true});curZone=P.mapId;
  const day=new Date().getDay();
@@ -7350,7 +7423,16 @@ function startGame(player){
  else if(dailyClaimable())setTimeout(()=>{renderDaily();openPanel('dailyPanel');},700);
  if(P.level>=10&&!P.job2)setTimeout(openJob2,800);
 }
+let selGender='male',selStyle=1;
 function buildJobSelect(){
+ document.querySelectorAll('#genderRow .selbtn').forEach(btn=>{
+  btn.onclick=()=>{
+   if(btn.dataset.gender)selGender=btn.dataset.gender;
+   if(btn.dataset.style)selStyle=+btn.dataset.style;
+   document.querySelectorAll('#genderRow .selbtn').forEach(b=>
+    b.classList.toggle('active',
+     (b.dataset.gender&&b.dataset.gender===selGender)||
+     (b.dataset.style&&+b.dataset.style===selStyle)));};});
  const grid=$('jobGrid');grid.innerHTML='';
  Object.keys(JOBS).forEach(k=>{const j=JOBS[k];
   const btn=document.createElement('button');btn.className='jobcard';
@@ -7358,7 +7440,7 @@ function buildJobSelect(){
    '<small>HP '+j.hp+' · MP '+j.mp+' · ATK '+j.atk+' · DEF '+j.def+
    '<br>Skill: '+j.skills[0][0]+', '+j.skills[1][0]+
    '<br>Job 2: '+JOB2[k].map(x=>x[0]).join(' / ')+'</small>';
-  btn.onclick=()=>startGame(newPlayer(k));
+  btn.onclick=()=>startGame(newPlayer(k,selGender,selStyle));
   grid.appendChild(btn);});
  const saved=loadSave();
  if(saved){$('continueBtn').style.display='inline-block';
