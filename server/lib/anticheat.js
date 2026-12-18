@@ -74,4 +74,58 @@ function rateLimit(req, route) {
   return rec.count > max;
 }
 
-module.exports = { checkSave, rateLimit, cheatLog, saveStats };
+
+/* ---- Patch optimasi (diadaptasi): nonce anti-replay + timestamp drift ----
+   HMAC secret bersama TIDAK dipakai: secret di client/APK bisa dibaca siapa
+   pun, jadi signature-nya tidak membuktikan apa-apa. Yang dipakai nonce
+   sekali pakai + timestamp + token sesi yang sudah ada. Request lama tanpa
+   nonce (APK lama) tetap diterima agar tidak memutus pemain; request yang
+   membawa nonce wajib segar dan tidak boleh replay. */
+const NONCE_TTL_MS = 10 * 60 * 1000;
+const MAX_CLOCK_DRIFT_MS = 120 * 1000;
+const usedNonces = new Map();
+function checkNonce(u, route, body) {
+  const nonce = body && (body._nonce || body.nonce);
+  const ts = body && (body._ts || body.timestamp);
+  if (!nonce && !ts) return null; // client lama: kompatibilitas
+  if (!nonce || !ts)
+    return { status: 400, error: 'Nonce/timestamp tidak lengkap.' };
+  const now = Date.now();
+  if (!isFinite(+ts) || Math.abs(now - +ts) > MAX_CLOCK_DRIFT_MS)
+    return { status: 409, error: 'Timestamp kedaluwarsa, coba lagi.' };
+  const key = (u && u.key || u && u.id || '?') + ':' + route + ':' + nonce;
+  if (usedNonces.has(key)) {
+    cheatLog(u && u.id, 'replay', route + ' nonce dipakai ulang');
+    return { status: 409, error: 'Request replay ditolak.' };
+  }
+  usedNonces.set(key, now + NONCE_TTL_MS);
+  if (usedNonces.size > 20000) {
+    for (const [k, exp] of usedNonces) if (exp < now) usedNonces.delete(k);
+  }
+  return null;
+}
+/* Rate limit per user (patch), melengkapi rate limit per IP di atas. */
+const userBuckets = new Map();
+function checkRateLimit(userId, maxReq, windowMs) {
+  const max = maxReq || 40, win = windowMs || 10000, now = Date.now();
+  let b = userBuckets.get(userId);
+  if (!b || now - b.start > win) { b = { start: now, count: 0 }; userBuckets.set(userId, b); }
+  b.count++;
+  if (userBuckets.size > 10000) userBuckets.clear();
+  return b.count <= max;
+}
+/* Batas damage masuk akal (patch): dipakai endpoint /api/combat/validate. */
+function validateCombatDamage(o) {
+  o = o || {};
+  const playerAtk = +o.playerAtk || 0, weaponBonus = +o.weaponBonus || 0;
+  const skillMult = Math.min(10, Math.max(0, +o.skillMult || 1));
+  const monsterDef = +o.monsterDef || 0, reported = +o.reportedDamage;
+  const rawMax = Math.max(1, (playerAtk + weaponBonus) * skillMult - monsterDef * 0.5);
+  const maxAllowed = Math.ceil(rawMax * 1.35); // toleransi crit/buff
+  if (!isFinite(reported) || reported < 0 || reported > maxAllowed)
+    return { ok: false, reason: 'damage_out_of_bounds', maxAllowed };
+  return { ok: true, maxAllowed };
+}
+module.exports = { checkSave, rateLimit, cheatLog, saveStats,
+  checkNonce, checkRateLimit, validateCombatDamage };
+

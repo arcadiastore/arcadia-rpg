@@ -105,6 +105,8 @@ async function handle(req, res) {
       const u = auth.authUser(req);
       if (!u) return send(res, 401, { error: 'Token tidak valid / kedaluwarsa' });
       const body = await readBody(req);
+      const replay = anticheat.checkNonce(u, route, body);
+      if (replay) return send(res, replay.status, { error: replay.error });
       if (!body || typeof body.save !== 'object' || body.save === null)
         return send(res, 400, { error: 'Field save (objek) wajib ada' });
       const prev = saves[u.key] || null;
@@ -135,6 +137,8 @@ async function handle(req, res) {
       const u = auth.authUser(req);
       if (!u) return send(res, 401, { error: 'Token tidak valid / kedaluwarsa' });
       const body = await readBody(req);
+      const replay = anticheat.checkNonce(u, route, body);
+      if (replay) return send(res, replay.status, { error: replay.error });
       const invalid = validate.validatePosition(body);
       if (invalid) return send(res, 422, { error: invalid });
       const posSeq = typeof body.posSeq === 'number' ? body.posSeq : null;
@@ -148,6 +152,20 @@ async function handle(req, res) {
         zone: mapId, mapId, posSeq, at: Date.now() };
       store.save('positions');
       return send(res, 200, { ok: true, at: positions[u.key].at });
+    }
+
+    if (route === '/api/combat/validate' && req.method === 'POST') {
+      const u = auth.authUser(req);
+      if (!u) return send(res, 401, { error: 'Token tidak valid / kedaluwarsa' });
+      if (!anticheat.checkRateLimit(u.key, 120, 10000))
+        return send(res, 429, { error: 'Terlalu banyak permintaan combat.' });
+      const body = await readBody(req);
+      const replay = anticheat.checkNonce(u, route, body);
+      if (replay) return send(res, replay.status, { error: replay.error });
+      const v = anticheat.validateCombatDamage(body);
+      if (!v.ok) anticheat.cheatLog(u.id, 'damage', 'reported ' +
+        body.reportedDamage + ' > max ' + v.maxAllowed);
+      return send(res, v.ok ? 200 : 422, v);
     }
 
     if (route === '/api/gm/command' && req.method === 'POST') {
