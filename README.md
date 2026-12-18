@@ -1,7 +1,7 @@
 # Arcadia RPG — Open World 3D
 
 Game RPG open world 3D untuk Android (APK), dibangun Adi untuk Yahana dengan
-bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v24.0** (18 Des 2026).
+bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v25.0** (18 Des 2026).
 
 Cerita: **“Retakan Segel Arcadia”** — 5 Pilar Cahaya, serpihan Aether,
 Miasma, dan Raja Iblis penjaga pintu.
@@ -44,8 +44,9 @@ Miasma, dan Raja Iblis penjaga pintu.
 - HUD mobile RPG: avatar + HP/MP/EXP, joystick analog, quest tracker,
   target frame, minimap, tombol serang besar + skill melengkung dengan
   cooldown radial, safe area notch
-- **Gacha permata dalam game** (rate transparan, pity Legendary maks
-  pull ke-50, permata dari gameplay — bukan uang asli)
+- **Gacha permata dalam game** (rate transparan, soft pity mulai pull
+  ke-35, hard pity Legendary pull ke-50, duplikat Epic/Legendary jadi
+  Aether Dust + gold, permata dari gameplay — bukan uang asli)
 - **Auto-save seperti game online**: perubahan penting tersimpan seketika,
   posisi tercatat terus saat bergerak dan saat disconnect; server menolak
   rollback, item/stat palsu, dan lonjakan tidak masuk akal
