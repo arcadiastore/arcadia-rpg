@@ -18,7 +18,7 @@ Login/buat karakter → Desa Awal ⇄ warp 8 map → combat/quest/dungeon/event 
 Client satu file www/index.html (render, HUD DOM, input, audio prosedural)
 Server Node: auth → validasi database resmi → anti-cheat → simpan atomik
 ```
-State pemain dimiliki client; server adalah wasit database resmi dan anti-rollback, bukan server otoritatif penuh.
+State pemain dimiliki client; server adalah wasit database resmi dan anti-rollback, dan otoritatif untuk mutasi ekonomi sosial v32 (guild/market/craft/season) yang mengembalikan {save,saveSeq} untuk diadopsi client. Presence/party/PvP in-memory di server.
 
 ## 3. Module map
 | Module / folder | Responsibility | Used by features |
@@ -29,9 +29,11 @@ State pemain dimiliki client; server adalah wasit database resmi dan anti-rollba
 | `server/lib/auth.js` | Akun, hash scrypt, token sesi, GM | [gm-panel](features/gm-panel/implementation.md) |
 | `server/lib/validate.js` | Validasi item/stat/slot/pet terhadap database resmi | [equipment](features/equipment-slot/implementation.md) |
 | `server/lib/anticheat.js` | Anti-rollback, nonce anti-replay, validasi damage, rate limit, cheatlog | [save-online](features/save-online-anticheat/implementation.md) |
-| `server/lib/routes.js` | Route API (health, items, auth, save, position, combat validate) | client online |
-| `server/data/*.json` | Database resmi item/monster/quest/gacha/zona | semua fitur data |
-| `server/db/` | Runtime terpisah (accounts/saves/positions/cheatlog), gitignore, tulis atomik + lock | save online |
+| `server/lib/routes.js` | Route API (health, items, auth, save, position, combat validate) + delegasi social | client online |
+| `server/lib/social.js` | Endpoint v32: social/state, presence, guild, market, craft, season, party, pvp (auth, nonce, rate limit, mutasi atomik) | [guild](features/guild/implementation.md), [marketplace](features/marketplace-pemain/implementation.md), [multiplayer](features/multiplayer-party-pvp/implementation.md) |
+| `server/data/social.json` | Database resmi mount/material/resep craft/furnitur housing | [mount](features/mount/implementation.md), [crafting](features/crafting/implementation.md), [housing](features/housing/implementation.md) |
+| `server/data/*.json` | Database resmi item/monster/quest/gacha/zona/social | semua fitur data |
+| `server/db/` | Runtime terpisah (accounts/saves/positions/cheatlog/guilds/market/social), gitignore, tulis atomik + lock | save online + sosial persisten |
 | `android/` | WebView `id.arcadia.rpg`, aset www tersalin, ikon Aether | distribusi APK |
 | `work/` | Patch reproducible + smoke test (gitignore lokal) | pengujian |
 
@@ -54,16 +56,16 @@ scripts/        optimize-models.sh (percobaan Draco, belum produksi)
 ```
 
 ## 6. Performance budget
-Target mulus di POCO F7: draw call props ter-instanced (Desa 679→109), pixel ratio maks 1,5 dan adaptif turun ke 0,7, satu lampu bayangan, dispose aset pindah map, pooling partikel/damage number/loot. APK v31 ±18 MB.
+Target mulus di POCO F7: draw call props ter-instanced (Desa 679→109), pixel ratio maks 1,5 dan adaptif turun ke 0,7, satu lampu bayangan, dispose aset pindah map, pooling partikel/damage number/loot. APK v31 ±18 MB; v32 tanpa model baru (mount memakai model monster CC0 yang sudah ada).
 
 ## 7. Testing and tooling
-Smoke test Node di `work/smoke_*.js` (stub + model asli) dan `server/test/smoke.js` 18/18 (`npm test` di server/); audit `work/balance_audit.js` dan `work/economy_audit.js`. Visual akhir tetap uji Yahana di HP.
+Smoke test Node di `work/smoke_*.js` (stub + model asli, termasuk smoke_v32 integrasi client-server) dan `server/test/smoke.js` 27/27 (`npm test` di server/); audit `work/balance_audit.js` dan `work/economy_audit.js`. Visual akhir tetap uji Yahana di HP.
 
 ## 8. Build and release
 Build APK manual: salin `www/index.html` + model baru ke `android/app/src/main/assets/`, aapt2 compile/link (versionCode naik), zip classes.dex, zipalign, apksigner keystore yang sama (install menimpa), verifikasi md5 aset, upload tautan berlabel. Update repo git pull/push saja; server Codespaces git pull + restart + verifikasi `/api/health` sebelum bilang online.
 
 ## 9. Open questions and tech risks
 - Codespaces tidur saat idle ±1,5 jam; login gagal kemungkinan server tidur.
-- Multiplayer/PvP/guild/marketplace butuh server otoritatif (belum).
+- Presence/party/PvP in-memory: hilang saat server restart (guild/market/season persisten).
 - GitHub Pages belum diaktifkan; versi web raw.githack bekerja.
 - Signing key resmi Play Store belum diputuskan.

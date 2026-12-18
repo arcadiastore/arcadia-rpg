@@ -1,5 +1,7 @@
 'use strict';
-/* Penyimpanan JSON per koleksi: accounts / saves / positions / cheatlog.
+/* Penyimpanan JSON per koleksi: accounts / saves / positions / cheatlog /
+ * guilds / market / social (v32). guilds & market persisten terpisah agar
+ * mutasi atomik marketplace/guild tidak menimpa koleksi save.
  * Tiap koleksi file sendiri agar tidak bentrok & mudah diaudit.
  * Tulis atomik (tmp + rename), debounce, lock sederhana per koleksi. */
 const fs = require('fs');
@@ -11,6 +13,9 @@ const COLLECTIONS = {
   saves: { byUser: {} },
   positions: { byUser: {} },
   cheatlog: { entries: [], gmLog: [] },
+  guilds: { byId: {} },
+  market: { listings: {} },
+  social: { byUser: {} },
 };
 const data = {};
 const timers = {};

@@ -5,6 +5,7 @@
 const ITEMS_DB = require('../data/items.json');
 const ZONES_DB = require('../data/zones.json');
 const QUESTS_DB = require('../data/quests.json');
+const SOCIAL_DB = require('../data/social.json');
 const config = require('../config');
 
 const byId = {}; const bySlotName = {};
@@ -112,6 +113,76 @@ function validateSaveContent(save) {
   // Progres quest sah
   if (P.questIdx != null && (P.questIdx < 0 || P.questIdx > QUESTS_DB.questsPerJob))
     return 'progres quest tidak sah';
+  // ---- Field v32 (save lama tanpa field ini tetap sah) ----
+  const v32 = validateV32(P);
+  if (v32) return v32;
+  return null;
+}
+
+const MATERIAL_IDS = SOCIAL_DB.materials.map(m => m.id);
+const MOUNT_IDS = SOCIAL_DB.mounts.map(m => m.id);
+const FURNITURE_IDS = new Set(SOCIAL_DB.furniture.map(f => f.id));
+const isInt = v => typeof v === 'number' && Number.isInteger(v);
+
+function validateV32(P) {
+  if (P.materials != null) {
+    if (typeof P.materials !== 'object' || Array.isArray(P.materials))
+      return 'materials tidak sah';
+    for (const k of Object.keys(P.materials)) {
+      if (!MATERIAL_IDS.includes(k)) return 'material tidak dikenal: ' + k;
+      if (!isInt(P.materials[k]) || P.materials[k] < 0 || P.materials[k] > 9999)
+        return 'jumlah material ' + k + ' tidak sah (0..9999)';
+    }
+  }
+  if (P.mounts != null) {
+    // Bentuk resmi {owned:[...], active:id|null}; array polos = owned saja.
+    const owned = Array.isArray(P.mounts) ? P.mounts : P.mounts.owned;
+    const active = Array.isArray(P.mounts) ? null : P.mounts.active;
+    if (!Array.isArray(owned)) return 'mounts.owned tidak sah';
+    if (new Set(owned).size !== owned.length) return 'mount kembar tidak sah';
+    for (const id of owned)
+      if (!MOUNT_IDS.includes(id)) return 'mount tidak dikenal: ' + id;
+    if (active != null && !owned.includes(active))
+      return 'mount aktif tidak dimiliki';
+  }
+  if (P.housing != null) {
+    const h = P.housing;
+    if (typeof h !== 'object' || Array.isArray(h)) return 'housing tidak sah';
+    if (h.owned != null && typeof h.owned !== 'boolean')
+      return 'housing.owned tidak sah';
+    if (h.furniture != null) {
+      if (!Array.isArray(h.furniture) || h.furniture.length > 40)
+        return 'furniture melebihi batas (maks 40)';
+      const cells = new Set();
+      for (const f of h.furniture) {
+        if (!f || typeof f !== 'object') return 'furniture tidak sah';
+        const fid = f.id || f.type || f.furnitureId;
+        if (!FURNITURE_IDS.has(fid)) return 'furniture tidak dikenal: ' + fid;
+        const gx = f.x != null ? f.x : f.gx;
+        const gz = f.z != null ? f.z : (f.gz != null ? f.gz : f.y);
+        if (!isInt(gx) || !isInt(gz) || gx < 0 || gx > 5 || gz < 0 || gz > 5)
+          return 'posisi furniture di luar grid 0..5';
+        const cell = gx + ',' + gz;
+        if (cells.has(cell)) return 'grid furniture kembar: ' + cell;
+        cells.add(cell);
+      }
+    }
+  }
+  if (P.season != null) {
+    const s = P.season;
+    if (typeof s !== 'object' || Array.isArray(s)) return 'season tidak sah';
+    if (s.month != null && !/^\d{4}-(0[1-9]|1[0-2])$/.test(s.month))
+      return 'season.month tidak sah (YYYY-MM)';
+    if (s.points != null && (!isInt(s.points) || s.points < 0 || s.points > 3000))
+      return 'season.points tidak sah (0..3000)';
+    if (s.claimed != null) {
+      if (!Array.isArray(s.claimed)) return 'season.claimed tidak sah';
+      if (new Set(s.claimed).size !== s.claimed.length)
+        return 'season.claimed kembar tidak sah';
+      for (const t of s.claimed)
+        if (!isInt(t) || t < 1 || t > 30) return 'tier season tidak sah: ' + t;
+    }
+  }
   return null;
 }
 
@@ -128,4 +199,4 @@ function validatePosition(body) {
 }
 
 module.exports = { validateItem, validateSaveContent, validatePosition,
-  ITEMS_DB, byId };
+  validateV32, ITEMS_DB, SOCIAL_DB, byId };

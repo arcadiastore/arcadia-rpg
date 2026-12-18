@@ -5,6 +5,7 @@ const store = require('../db/store');
 const auth = require('./auth');
 const validate = require('./validate');
 const anticheat = require('./anticheat');
+const social = require('./social');
 
 const GM_COMMANDS = ['item', 'gold', 'gems', 'dust', 'potion', 'level', 'heal',
   'killall', 'spawnboss', 'tp', 'unlock', 'god', 'speed', 'cooldown'];
@@ -184,6 +185,9 @@ async function handle(req, res) {
       console.log('[gm]', u.id, command);
       return send(res, 200, { ok: true, command, execute: 'client' });
     }
+
+    /* v32: guild/market/craft/season/presence/party/pvp (lib/social.js) */
+    if (await social.handle(req, res, route, send, readBody)) return;
 
     return send(res, 404, { error: 'Endpoint tidak ditemukan' });
   } catch (e) {

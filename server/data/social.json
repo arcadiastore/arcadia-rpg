@@ -1,0 +1,231 @@
+{
+ "furniture": [
+  {
+   "icon": "🛏️",
+   "id": "tempat-tidur",
+   "name": "Tempat Tidur",
+   "price": 1000
+  },
+  {
+   "icon": "🪑",
+   "id": "meja",
+   "name": "Meja Kayu",
+   "price": 400
+  },
+  {
+   "icon": "💺",
+   "id": "kursi",
+   "name": "Kursi",
+   "price": 250
+  },
+  {
+   "icon": "🗄️",
+   "id": "lemari",
+   "name": "Lemari",
+   "price": 800
+  },
+  {
+   "icon": "📚",
+   "id": "rak-buku",
+   "name": "Rak Buku",
+   "price": 700
+  },
+  {
+   "icon": "💡",
+   "id": "lampu",
+   "name": "Lampu Kristal",
+   "price": 350
+  },
+  {
+   "icon": "🪴",
+   "id": "tanaman",
+   "name": "Tanaman Hias",
+   "price": 300
+  },
+  {
+   "icon": "🧵",
+   "id": "karpet",
+   "name": "Karpet Aether",
+   "price": 500
+  },
+  {
+   "icon": "🔥",
+   "id": "perapian",
+   "name": "Perapian",
+   "price": 1200
+  },
+  {
+   "icon": "🧰",
+   "id": "peti",
+   "name": "Peti Harta",
+   "price": 900
+  }
+ ],
+ "materials": [
+  {
+   "icon": "🧶",
+   "id": "kulit",
+   "name": "Kulit Monster"
+  },
+  {
+   "icon": "⛏️",
+   "id": "besi",
+   "name": "Biji Besi"
+  },
+  {
+   "icon": "💠",
+   "id": "kristal",
+   "name": "Kristal Aether"
+  }
+ ],
+ "mounts": [
+  {
+   "icon": "🐺",
+   "id": "serigala",
+   "name": "Serigala Aether",
+   "price": 8000,
+   "speedBonus": 0.35
+  },
+  {
+   "icon": "🐂",
+   "id": "banteng",
+   "name": "Banteng Liar",
+   "price": 15000,
+   "speedBonus": 0.45
+  },
+  {
+   "icon": "🐉",
+   "id": "naga",
+   "name": "Naga Langit",
+   "price": 50000,
+   "speedBonus": 0.7
+  }
+ ],
+ "recipes": [
+  {
+   "gold": 50,
+   "icon": "🧪",
+   "id": "potion",
+   "materials": {
+    "besi": 1,
+    "kulit": 2
+   },
+   "name": "Potion ×3",
+   "result": {
+    "amount": 3,
+    "key": "potions",
+    "type": "consumable"
+   }
+  },
+  {
+   "gold": 150,
+   "icon": "⭐",
+   "id": "elixir",
+   "materials": {
+    "kristal": 2,
+    "kulit": 2
+   },
+   "name": "Elixir EXP",
+   "result": {
+    "amount": 1,
+    "key": "elixir",
+    "type": "consumable"
+   }
+  },
+  {
+   "gold": 100,
+   "icon": "🌀",
+   "id": "scroll",
+   "materials": {
+    "kristal": 1,
+    "kulit": 3
+   },
+   "name": "Scroll Teleport",
+   "result": {
+    "amount": 1,
+    "key": "scroll",
+    "type": "consumable"
+   }
+  },
+  {
+   "gold": 300,
+   "icon": "🗡️",
+   "id": "weapon-besi",
+   "materials": {
+    "besi": 6,
+    "kulit": 2
+   },
+   "name": "Pedang Besi",
+   "result": {
+    "itemId": "weaponr-pedang-besi",
+    "name": "Pedang Besi",
+    "slot": "WeaponR",
+    "type": "item"
+   }
+  },
+  {
+   "gold": 300,
+   "icon": "🛡️",
+   "id": "armor-baja",
+   "materials": {
+    "besi": 5,
+    "kulit": 4
+   },
+   "name": "Plat Baja",
+   "result": {
+    "itemId": "tshirt-plat-baja",
+    "name": "Plat Baja",
+    "slot": "Tshirt",
+    "type": "item"
+   }
+  },
+  {
+   "gold": 200,
+   "icon": "⛑️",
+   "id": "helm-besi",
+   "materials": {
+    "besi": 3,
+    "kristal": 1
+   },
+   "name": "Helm Besi",
+   "result": {
+    "itemId": "hat-helm-besi",
+    "name": "Helm Besi",
+    "slot": "Hat",
+    "type": "item"
+   }
+  },
+  {
+   "gold": 180,
+   "icon": "🥾",
+   "id": "sepatu-kulit",
+   "materials": {
+    "besi": 2,
+    "kulit": 5
+   },
+   "name": "Sepatu Bot Kulit",
+   "result": {
+    "itemId": "shoes-sepatu-bot-kulit",
+    "name": "Sepatu Bot Kulit",
+    "slot": "Shoes",
+    "type": "item"
+   }
+  },
+  {
+   "gold": 250,
+   "icon": "💍",
+   "id": "cincin-kristal",
+   "materials": {
+    "kristal": 4
+   },
+   "name": "Cincin Kristal",
+   "result": {
+    "itemId": "acc-cincin-kristal",
+    "name": "Cincin Kristal",
+    "slot": "Acc",
+    "type": "item"
+   }
+  }
+ ],
+ "version": 32
+}

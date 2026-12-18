@@ -1,7 +1,7 @@
 # Arcadia RPG — Open World 3D
 
 Game RPG open world 3D untuk Android (APK), dibangun Adi untuk Yahana dengan
-bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v31.0** — dialog NPC bercabang + lore Retakan Segel, mode grafis Toon + shader portal/sungai, event dunia procedural, auto-salvage + consumable stacking, audit ekonomi, GDD; lihat `docs/CHANGELOG-v31.md`.
+bantuan desain Gemini (akun Arcadia Store). Versi terakhir: **v32.0** — semua fitur roadmap sekaligus: mount, crafting Pandai Besi, season pass 30 tier, guild, marketplace pemain, housing, multiplayer presence/party/PvP (panel 🌐 Sosial); lihat `docs/CHANGELOG-v32.md`.
 
 Cerita: **“Retakan Segel Arcadia”** — 5 Pilar Cahaya, serpihan Aether,
 Miasma, dan Raja Iblis penjaga pintu.
@@ -51,6 +51,7 @@ Miasma, dan Raja Iblis penjaga pintu.
   posisi tercatat terus saat bergerak dan saat disconnect; server menolak
   rollback, item/stat palsu, dan lonjakan tidak masuk akal
 - Install APK baru menimpa versi lama tanpa menghapus save
+- **v32 Sosial & roadmap tuntas** (panel 🌐 Sosial): mount serigala/banteng/naga (kecepatan ×1,6), crafting material monster, season pass 30 tier, guild + chat + bonus EXP, marketplace pemain fee 5% anti-duplikasi, housing plot Desa Awal grid 6×6, multiplayer presence/party EXP share/PvP duel sukarela
 
 ## Cara main di browser
 Buka `www/index.html` lewat server lokal (model 3D di `www/models/`

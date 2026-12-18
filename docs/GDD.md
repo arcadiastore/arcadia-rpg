@@ -1,6 +1,6 @@
 # Arcadia RPG: Retakan Segel Arcadia — Game Design Document
 
-**Version:** 31.0 · **Updated:** 2026-12-18 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log) · [Architecture](ARCHITECTURE.md)
+**Version:** 32.0 · **Updated:** 2026-12-18 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log) · [Architecture](ARCHITECTURE.md)
 
 ## Summary
 RPG open-world 3D mobile Bahasa Indonesia. Pemain adalah Penjaga Segel:
@@ -58,19 +58,20 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 | HUD Mobile | implemented | MVP | HUD landscape kontekstual dengan target sentuh besar dan floating joystick. | [design](features/hud-mobile/design.md) |
 | Hadiah AFK Offline | implemented | later | Hadiah kembali bermain yang tidak menggantikan main aktif. | [design](features/afk-offline/design.md) |
 | Daily, Achievement & Enchant | implemented | later | Alasan harian kembali dan progresi item jangka panjang. | [design](features/daily-achievement-enchant/design.md) |
-| Multiplayer Party/PvP | idea | later | Party co-op dan PvP; butuh server otoritatif, belum ada. | — |
-| Guild | idea | later | Guild pemain dengan chat dan donasi; menunggu multiplayer. | — |
-| Marketplace Pemain | idea | later | Jual-beli item antar pemain; butuh ekonomi server otoritatif anti-duplikasi. | — |
-| Housing | idea | later | Rumah pemain yang bisa didekorasi. | — |
-| Mount | idea | later | Tunggangan untuk perjalanan antar map lebih cepat. | — |
-| Crafting | idea | later | Racik equipment dari material monster. | — |
-| Season Pass | idea | later | Trek hadiah musiman dari misi harian/mingguan. | — |
+| Multiplayer: Presence, Party & PvP | implemented | later | Pemain lain di map sama (polling 1,5 dtk), party maks 4 EXP share 30%, duel PvP sukarela HP terpisah tanpa kehilangan item. | [design](features/multiplayer-party-pvp/design.md) |
+| Guild | implemented | later | Buat/gabung guild emblem emoji+warna, anggota, chat, donasi, bonus EXP level guild. | [design](features/guild/design.md) |
+| Marketplace Pemain | implemented | later | Pasang/beli item antar pemain, server atomik anti-duplikasi, fee 5%. | [design](features/marketplace-pemain/design.md) |
+| Housing | implemented | later | Plot rumah Desa Awal 20.000 gold, furnitur grid 6×6, kunjungi rumah. | [design](features/housing/design.md) |
+| Mount | implemented | later | Serigala/banteng/naga, naik-turun, kecepatan ×1,6. | [design](features/mount/design.md) |
+| Crafting (Pandai Besi) | implemented | later | Material kulit/besi/kristal, 8 resep, kualitas 60/30/9/1, server validasi. | [design](features/crafting/design.md) |
+| Season Pass | implemented | later | Trek 30 tier poin aktivitas, klaim gratis, reset bulanan, cap server. | [design](features/season-pass/design.md) |
 
 ## Milestones
 1. **M1, core loop 3D:** karakter, combat, equipment, map tutorial · done v20–v24.
 2. **M2, online adil:** save seketika, anti-cheat, GM, database resmi · done v16–v25.
 3. **M3, hidup dan seimbang:** mesh cowok/cewek, balance audit, boss berpola, event, toon · done v27–v31.
 4. **M4, uji rasa di HP:** joystick, toon, event, NPC dinilai Yahana di POCO F7 · done when: keluhan visual berikutnya tertutup satu versi.
+5. **M5, sosial & roadmap tuntas:** mount, crafting, season pass, guild, marketplace, housing, multiplayer party/PvP · done v32 (menunggu uji HP + deploy server).
 
 ## Decisions
 | ID | Date | Decision | Alternatives considered | Why | Affects |
@@ -81,11 +82,13 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 | D-004 | 2026-12-18 | Damage ratio K=100, HP monster linear | damage subtractive, HP eksponensial | audit: imun Lv1–10, monster Lv50 HP 97 juta | [combat](features/combat/design.md) |
 | D-005 | 2026-12-18 | Gacha tetap 10/90💎 hard pity 50 + soft pity | patch 100💎 pity 70 | patch lebih buruk untuk pemain | [gacha](features/gacha/design.md) |
 | D-006 | 2026-12-18 | Update repo git pull/push saja | upload file per folder via browser | lebih cepat (perintah Yahana) | [save-online-anticheat](features/save-online-anticheat/design.md) |
+| D-007 | 2026-12-18 | Semua 7 fitur roadmap sekaligus v32; mutasi ekonomi sosial otoritatif di server, offline degradasi anggun | rilis satu-satu | perintah Yahana "Buat semua sekaligus" | [multiplayer](features/multiplayer-party-pvp/design.md) |
 
 ## Open questions
-- **Assumptions to confirm:** rasa floating joystick, mode Toon, event dunia, dan NPC baru di HP belum dinilai Yahana.
-- **Risks:** server Codespaces tidur saat idle ±1,5 jam (bangunkan + verifikasi health); anti-cheat client tidak penuh tanpa server otoritatif; Play Store belum diputuskan (signing key resmi).
+- **Assumptions to confirm:** rasa floating joystick, mode Toon, event dunia, NPC baru, posisi duduk mount, ukuran housing, dan panel Sosial di HP belum dinilai Yahana.
+- **Risks:** server Codespaces tidur saat idle ±1,5 jam (bangunkan + verifikasi health); presence/party/PvP in-memory hilang saat server restart; anti-cheat client tidak penuh tanpa server otoritatif penuh; Play Store belum diputuskan (signing key resmi).
 
 ## Change log
+**32.0 (2026-12-18):** semua fitur roadmap sekaligus — mount, crafting, season pass, guild, marketplace pemain, housing, multiplayer presence/party/PvP; panel 🌐 Sosial; server endpoint social + database social.json; GDD 7 fitur idea → implemented. Detail [CHANGELOG-v32](CHANGELOG-v32.md).
 **31.0 (2026-12-18):** dialog bercabang, mode Toon, event dunia, ekonomi seimbang, GDD ringkas.
 **Docs (2026-12-18):** GDD lengkap dimigrasikan ke layout skill game-docs (GDD + features/ + ARCHITECTURE), angka dari kode v31.

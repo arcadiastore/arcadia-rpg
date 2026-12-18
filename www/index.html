@@ -144,6 +144,36 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
 #invTools button{min-height:48px;min-width:48px;border-radius:10px;border:1px solid #ffffff33;background:#26315c;color:#fff;padding:8px 12px;font-weight:700}
 #invTools button.on{background:#b8860b;border-color:#ffd75e}
 .cmpUp{color:#8aff9a;font-weight:800}.cmpDown{color:#ff8a8a;font-weight:800}.cmpSame{color:#9fc6e8}
+/* v32 sosial: tab, baris, tombol sentuh >=48px, grid rumah, overlay PvP */
+.v32tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.v32tabs button{min-height:48px;min-width:48px;flex:1;border-radius:11px;border:1px solid #ffffff33;background:#26315c;color:#fff;padding:8px 6px;font-weight:700;font-size:14px}
+.v32tabs button.on{background:#b8860b;border-color:#ffd75e}
+.v32wallet{color:#ffd75e;font-weight:700;line-height:1.6;margin-bottom:6px}
+.v32desc{color:#cfe0ff;font-size:13.5px;line-height:1.55}
+.v32note{background:#141d3d;border:1px solid #ffffff2a;border-radius:11px;padding:10px;margin:8px 0;color:#cfe0ff;font-size:13.5px;line-height:1.55}
+.v32row{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #ffffff1c}
+.v32row small{display:block;color:#9fb6d8;line-height:1.45}
+.v32btn{min-height:48px;min-width:48px;border-radius:11px;border:1px solid #ffd75e66;background:#1d2749;color:#fff;padding:9px 13px;font-weight:700;font-size:14px}
+.v32btn.on{background:#b8860b;border-color:#ffd75e}
+.v32btn:disabled{opacity:.45}
+.v32form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.v32in{min-height:48px;flex:1;min-width:130px;padding:10px;border-radius:10px;border:1px solid #ffffff44;background:#0b1020;color:#fff;font-size:15px}
+.v32bar{height:14px;background:#0b1020;border:1px solid #ffffff33;border-radius:999px;overflow:hidden;margin:8px 0}
+.v32bar i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd75e)}
+.v32season{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;max-height:46vh;overflow:auto}
+.v32tier{background:#141d3d;border:1px solid #ffffff2a;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px}
+.v32tier.open{border-color:#ffd75e}
+.v32tier.done{opacity:.65;border-color:#37c978}
+.v32tier small{color:#9fb6d8;line-height:1.4;flex:1}
+.v32chat{max-height:24vh;overflow:auto;background:#0b1020;border:1px solid #ffffff2a;border-radius:11px;padding:9px;line-height:1.6;font-size:14px}
+.v32catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.v32grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:430px}
+.v32cell{min-height:52px;border-radius:10px;border:1px solid #ffffff33;background:#1d3a24;color:#fff;font-size:24px}
+.v32cell.on{border-color:#ffd75e;background:#b8860b}
+#pvpOverlay{position:fixed;top:calc(170px + var(--sat,0px));left:50%;transform:translateX(-50%);z-index:85;background:rgba(20,10,30,.92);border:2px solid #ff7043;border-radius:16px;padding:12px 16px;width:min(430px,92vw);text-align:center;box-shadow:0 8px 30px #000a}
+#pvpOverlay .v32bar{margin:4px 0}
+#pvpMyFill{background:linear-gradient(90deg,#2e9e4f,#8aff9a)}
+#pvpOppFill{background:linear-gradient(90deg,#c62828,#ff8a8a)}
 </style></head><body>
 <div id="game"></div>
 <div id="loading"><div style="font-size:54px">⚔️</div><h1>Arcadia RPG 3D</h1>
@@ -182,6 +212,7 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
   <button class="ibtn" id="dailyBtn" title="Hadiah Harian"><span>🎁</span><span class="lbl">Harian</span></button>
   <button class="ibtn" id="achBtn" title="Pencapaian"><span>🏆</span><span class="lbl">Trofi</span></button>
   <button class="ibtn" id="gachaBtn" title="Gacha"><span>🎰</span><span class="lbl">Gacha</span></button>
+  <button class="ibtn" id="socialBtn" title="Sosial: Mount, Craft, Season, Guild, Pasar, Rumah, Online"><span>🌐</span><span class="lbl">Sosial</span></button>
   <button class="ibtn" id="settingsBtn" title="Pengaturan"><span>⚙️</span><span class="lbl">Atur</span></button>
    <button class="ibtn" id="gmBtn" title="Panel Game Master"><span>👑</span><span class="lbl">GM</span></button>
  </div>
@@ -192,6 +223,7 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
  <button class="hbtn" id="autoQuestBtn">🤖 Auto Quest</button>
  <button class="hbtn" id="autoHuntBtn">🏹 Auto Hunt</button>
  <button class="hbtn" id="dungeonBtn" style="display:none;background:rgba(74,20,140,.92)">🌀 Dungeon Wave</button>
+ <button class="hbtn" id="mountBtn">🐎 Mount</button>
 </div>
 <div class="hud" id="joy"><div id="stick"></div></div>
 <div class="hud" id="actions">
@@ -379,6 +411,30 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
  <p>Pilih zona tujuan:</p><div id="teleList"></div>
  <div style="text-align:center"><button class="ghostbtn" onclick="closePanel('telePanel')">Batal</button></div>
 </div></div>
+<div class="panel" id="socialPanel"><div class="card" style="max-width:780px">
+ <h2>🌐 Sosial &amp; Fitur</h2>
+ <div class="v32tabs" id="socialTabs">
+  <button data-tab="mount">🐎 Mount</button><button data-tab="craft">⚒️ Craft</button>
+  <button data-tab="season">🏆 Season</button><button data-tab="guild">🛡️ Guild</button>
+  <button data-tab="market">🏪 Pasar</button><button data-tab="housing">🏠 Rumah</button>
+  <button data-tab="online">👥 Online</button>
+ </div>
+ <div id="socialBody"></div>
+ <div style="text-align:center"><button class="ghostbtn" onclick="closePanel('socialPanel')">Tutup</button></div>
+</div></div>
+<div id="pvpOverlay" style="display:none">
+ <div id="pvpTitle" style="font-weight:900;font-size:18px;color:#ffb59d">⚔️ Duel PvP</div>
+ <div id="pvpMyText" style="font-size:13px"></div>
+ <div class="v32bar"><i id="pvpMyFill" style="width:100%"></i></div>
+ <div id="pvpOppText" style="font-size:13px"></div>
+ <div class="v32bar"><i id="pvpOppFill" style="width:100%"></i></div>
+ <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+  <button class="v32btn" id="pvpAttackBtn">⚔️ Serang</button>
+  <button class="v32btn" id="pvpSurrenderBtn">🏳️ Menyerah</button>
+ </div>
+ <div style="font-size:12px;color:#cbb;margin-top:6px">Menang/kalah tidak menghilangkan item.</div>
+</div>
+
 
 <script>/**
  * @license
@@ -4725,6 +4781,10 @@ function newPlayer(job,gender,style){
   hp:j.hp,mp:j.mp,x:MAPS[0].spawn[0],z:MAPS[0].spawn[1],face:Math.PI,zone:0,mapId:0,settings:null,questIdx:0,questProg:0,tutQuestIdx:0,tutQuestProg:0,kills:0,
   inventory:[],invCap:50,invExpansions:0,pet:null,ownedPets:[],petLevels:{},tutorialDone:false,
   consumables:{elixir:0,scroll:0},dialogueFlags:{},
+  materials:{kulit:0,besi:0,kristal:0},mounts:{owned:[],active:null,riding:false},
+  housing:{owned:false,furniture:[]},
+  season:{month:(typeof seasonMonthKey==='function'?seasonMonthKey():''),points:0,claimed:[]},
+  guildCache:null,
   stats:{kills:0,bossKills:0,goldTotal:0,quests:0,enchants:0,maxLevel:1,dungeonClears:0,salvages:0},
   achClaimed:[],achNotified:[],daily:{last:'',streak:0},gacha:{pity:0,history:[],pulls:0},lastSeen:Date.now(),
   equipment:{Hat:null,Tshirt:null,Bottom:null,Shoes:null,WeaponR:null,WeaponL:null,Acc:null,Wings:null}};
@@ -5143,6 +5203,8 @@ function disposeMapGroup(){
 /* Muat SATU map aktif: terrain+bangunan+props+NPC+monster+warp map itu saja. */
 function loadMap(mapId,opts){
  opts=opts||{};mapId=clamp(mapId|0,0,MAPS.length-1);
+ if(!opts.keepMount&&typeof dismount==='function')dismount(); // v32 turun saat warp
+ if(typeof clearRemotePlayers==='function')clearRemotePlayers(); // v32 presence per map
  currentMap=mapId;curZone=mapId;
  if(P){P.mapId=mapId;P.zone=mapId;}
  disposeMapGroup();
@@ -5298,7 +5360,7 @@ function disposeZoneAssets(keepNames){
     if(mt.dispose)mt.dispose();});});}).catch(()=>{});});}
 function scheduleMapAssets(mapId){
  const keep=new Set(['warrior','knight','mage','cleric','rogue','hero_m1','hero_f1','hero_m2','hero_f2','skel_minion',
-  'skel_warrior','skel_mage','skel_rogue']);
+  'skel_warrior','skel_mage','skel_rogue','mon_wolf','mon_bull','mon_dragon']); // v32 mount
  mapModelNames(mapId).forEach(n=>keep.add(n));
  const targets=(MAPS[mapId].warps||[]).map(w=>w.to);
  targets.forEach(t=>mapModelNames(t).forEach(n=>keep.add(n)));
@@ -6364,6 +6426,7 @@ function placeBuildings(mapId){
   board.add(box(3.2,1.65,0.08,0xf3e2c7,0,2.5,0.16));
   const bl=nameSprite('📜 Papan Quest');bl.position.y=4.3;board.add(bl);
   mapColliders.push({x:-8,z:70,r:1.7});
+  if(typeof buildHousing==='function')buildHousing(); // v32 plot rumah (72,96)
   return;
  }
  const tint={1:0xcbbfa5,2:0xe8d9b0,3:0xdceeff,4:0x8a8aa8,5:0xa8c69a,6:0xfff3d6,7:0xb08a7a}[mapId];
@@ -6528,7 +6591,7 @@ function makeItem(lv,minRarity){
  if(minRarity!=null)ri=Math.max(ri,minRarity);
  const mult=RARITY[ri][3];
  const baseName=ITEM_NAMES[slot][irnd(0,ITEM_NAMES[slot].length-1)];
- const it=Object.assign({id:uid++,itemId:itemIdOf(slot,baseName),slot,rarity:ri,lv,
+ const it=Object.assign({id:uid++,uid:itemUid(),itemId:itemIdOf(slot,baseName),slot,rarity:ri,lv,
   jobReq:itemJobReq(slot,baseName),name:RARITY[ri][0]+' '+baseName+' Lv'+lv,plus:0},
   itemStatsFor(slot,lv,ri,true));
  it.price=Math.round((8+lv*3)*mult);
@@ -6709,6 +6772,7 @@ function killMonster(m){
  dropLoot(m);
  if(P.job2==='Necromancer')P.hp=Math.min(stats().maxhp,P.hp+stats().maxhp*0.03);
  gainExp(Math.round(exp));
+ if(typeof v32OnKill==='function')v32OnKill(m,Math.round(exp)); // v32 material/season/party
  tutQuestEvent('kill',{mobId:m.mobId});
  questProgress(m);
  dungeonMonsterKilled(m);checkAchievements();
@@ -6719,6 +6783,7 @@ function killMonster(m){
  monsters=monsters.filter(x=>x!==m);
 }
 function gainExp(n){
+ if(typeof guildExpBonus==='function')n=Math.round(n*(1+guildExpBonus())); // v32 bonus guild
  P.exp+=n;
  while(P.exp>=expNeed()){P.exp-=expNeed();P.level++;
   P.stats.maxLevel=Math.max(P.stats.maxLevel,P.level);checkAchievements();
@@ -6749,6 +6814,7 @@ function tutQuestEvent(kind,data){
 function completeTutQuest(){
  const q=curTutQuest();if(!q)return;
  P.tutQuestIdx++;P.tutQuestProg=0;P.stats.quests++;
+ if(typeof seasonActivity==='function')seasonActivity('quest',40); // v32 season
  const r=q.reward||{};
  if(r.gold){P.gold+=r.gold;P.stats.goldTotal+=r.gold;}
  if(r.gems)P.gems+=r.gems;if(r.dust)P.dust+=r.dust;
@@ -6779,6 +6845,7 @@ function completeQuest(){
  const q=curQuest();if(!q)return;
  const rewardGold=120+P.questIdx*90,rewardExp=90+P.questIdx*70;
  P.gold+=rewardGold;P.stats.goldTotal+=rewardGold;P.gems+=2;P.stats.quests++;checkAchievements();
+ if(typeof seasonActivity==='function')seasonActivity('quest',40); // v32 season
  showMsg('📜 Quest selesai: '+q.t+' (+'+rewardGold+' gold, +2💎)');SFX.quest();
  playAnim(playerMesh,['Cheer'],{once:true,tier:TIER.combat});
  P.questIdx++;P.questProg=0;gainExp(rewardExp);updateQuestBox();saveGame(true);
@@ -6799,7 +6866,8 @@ function hurtPlayer(raw,src){
    playAnim(playerMesh,['Hit_A','Hit_B'],{once:true,tier:TIER.react,random:true,fade:0.05});}}
  if(P.job2==='Paladin'&&src&&!src.dead)src.hp-=dmg*0.25,
   (src.hp<=0&&!src.dead)&&killMonster(src);
- if(P.hp<=0){if(playerMesh.userData.anim)playerMesh.userData.anim.dead=true;
+ if(P.hp<=0){if(typeof dismount==='function')dismount(); // v32 turun saat gugur
+  if(playerMesh.userData.anim)playerMesh.userData.anim.dead=true;
   playAnim(playerMesh,['Death_A','Death_B'],
    {once:true,tier:TIER.death,random:true,force:true});
   setTimeout(()=>{if(playerMesh.userData.anim){playerMesh.userData.anim.dead=false;
@@ -6818,7 +6886,9 @@ const COMBOS={warrior:['1H_Melee_Attack_Slice_Diagonal','2H_Melee_Attack_Chop','
  knight:['1H_Melee_Attack_Chop','1H_Melee_Attack_Slice_Horizontal','Block_Attack'],
  mage:['Spellcast_Shoot'],cleric:['Spellcast_Shoot']};
 function playerAttack(){
- if(atkTimer>0||dodgeT>0||castT>0)return;const st=stats();
+ if(atkTimer>0||dodgeT>0||castT>0)return;
+ if(typeof dismount==='function')dismount(); // v32 turun saat menyerang
+ const st=stats();
  const m=nearestMonster(st.range+2.4);
  if(m)faceTowards(m.x,m.z);
  const ranged=st.range>6;
@@ -6834,6 +6904,7 @@ function playerAttack(){
 }
 function doDodge(){
  if(dodgeCd>0||dodgeT>0||castT>0)return;
+ if(typeof dismount==='function')dismount(); // v32 turun saat dodge
  dodgeT=0.34;iframeT=0.38;dodgeCd=1.15;SFX.dodge();
  let dx=Math.sin(faceAngle),dz=Math.cos(faceAngle);
  if(Math.hypot(joyVec.x,joyVec.y)>0.25){
@@ -6889,6 +6960,7 @@ function useSkill(i){
  if(cds[i]>0)return;const st=stats();
  if(P.mp<SKILL_MP[i]){showMsg('🔵 MP tidak cukup');return;}
  if(i===2&&!P.job2){showMsg('🔒 Skill signature terbuka di job kedua (level 10)');return;}
+ if(typeof dismount==='function')dismount(); // v32 turun saat skill
  P.mp-=SKILL_MP[i];cds[i]=SKILL_CD[i];swingT=0.4;
  const caster=P.job==='mage'||P.job==='cleric';
  if(i===2&&caster){castT=castDur=0.85;
@@ -6953,7 +7025,8 @@ let joyVec={x:0,y:0},keys={},autoQuest=false,autoHunt=false,curZone=-1,faceAngle
 function faceTowards(x,z){faceAngle=Math.atan2(x-P.x,z-P.z);}
 function movePlayer(dx,dz,dt,speed){
  const len=Math.hypot(dx,dz);if(len<0.01)return false;
- dx/=len;dz/=len;const sp=(speed||13)*(window.__gmSpeed||1)*(P?stats().speedMul:1);
+ dx/=len;dz/=len;const sp=(speed||13)*(window.__gmSpeed||1)*(P?stats().speedMul:1)*
+  (typeof mountSpeedMul==='function'?mountSpeedMul():1); // v32 mount x1,6
  faceAngle=Math.atan2(dx,dz);
  // kemiringan memperlambat tanjakan landai; tebing curam diblokir tryMoveEntity
  const h0=groundHeightAt(currentMap,P.x,P.z);
@@ -7474,6 +7547,8 @@ function normalizeSave(p){
   if(mm)it.itemId=itemIdOf(it.slot,mm[1]);
   if(it.speed==null)it.speed=0;if(it.regen==null)it.regen=0;
   if(it.plus==null)it.plus=0;
+  if(!it.uid)it.uid='it-'+(typeof uid!=='undefined'?uid++:0)+'-'+
+   Math.random().toString(36).slice(2,9); // v32 uid string unik, dipertahankan
   return it;};
  out.inventory.forEach(migrateItem);
  const oldEq=p.equipment||{};
@@ -7542,7 +7617,7 @@ function startGame(player){
  const hero=heroModelFor(P);
  attachModel(playerMesh,hero.model,hero.scale,null,root=>{
   playerModelRoot=root;refreshEquipmentVisual();});
- loadMap(P.mapId,{silent:true});curZone=P.mapId;
+ loadMap(P.mapId,{silent:true,keepMount:true});curZone=P.mapId;
  const day=new Date().getDay();
  $('eventbar').innerHTML='📅 Event hari ini: <b>'+EVENTS[day][0]+'</b><br><small>'+EVENTS[day][1]+'</small>';
  spawnPet();updateHUD();updateQuestBox();if(typeof syncOnlineUI==='function')syncOnlineUI();
@@ -8039,11 +8114,13 @@ function worldEventTick(dt){
   const gold=300+lv*60,dust=20+lv,gems=3;
   P.gold+=gold;P.stats.goldTotal+=gold;P.dust+=dust;P.gems+=gems;
   burst(worldEvent.x,1.6,worldEvent.z,0xffeb3b,60,8,9,1,0.45);
+  if(typeof seasonActivity==='function')seasonActivity('event',30); // v32 season
   showMsg('☄️ Kristal Meteor: +'+gold+' gold, +'+dust+'✨, +'+gems+'💎');
   SFX.levelup();updateHUD();saveGame(true);endWorldEvent(false);return;}
  if(worldEvent.type==='pack'&&
     !monsters.some(m=>m.eventMob&&!m.dead)){
   const gold=200+P.level*40;P.gold+=gold;P.stats.goldTotal+=gold;
+  if(typeof seasonActivity==='function')seasonActivity('event',30); // v32 season
   showMsg('★ Gerombolan Langka bersih! Bonus +'+gold+' gold');
   updateHUD();saveGame(true);endWorldEvent(false);return;}
  if(worldEvent.t<=0)endWorldEvent(true);}
@@ -8128,10 +8205,12 @@ function animate(){
   const moving=playerSpeedNow>0.6;
   const groundY=groundHeightAt(currentMap,P.x,P.z);
   playerMesh.position.set(P.x,groundY+(playerMesh.userData.anim?0:
-   Math.abs(Math.sin(t*7))*(moving?0.12:0.03))+jumpY,P.z);
+   Math.abs(Math.sin(t*7))*(moving?0.12:0.03))+jumpY+
+   (typeof mountLift==='function'?mountLift():0),P.z); // v32 terangkat di mount
   playerMesh.rotation.y=faceAngle;
   if(typeof xrayTick==='function')xrayTick(dt);
-  if(!blocking&&dodgeT<=0&&jumpT<=0)setLocomotion(playerMesh,playerSpeedNow,7.5);
+  if(!blocking&&dodgeT<=0&&jumpT<=0)setLocomotion(playerMesh,
+   (typeof isRiding==='function'&&isRiding())?0:playerSpeedNow,7.5); // v32 duduk di mount
   if(window._sun){window._sun.position.set(P.x+30,groundY+46,P.z+22);
    window._sun.target.position.set(P.x,groundY,P.z);}
   if(window._ambient){window._ambient.position.set(P.x,groundY+Math.sin(t*0.7)*0.4,P.z);
@@ -8181,6 +8260,7 @@ function animate(){
   if(portalMesh){portalMesh.rotation.y=t*0.8;}
   updatePet(dt,t);updateEqVisual(dt,t);bgmTick(dt);updateDungeonBtn();
   if(typeof v31Tick==='function')v31Tick(dt,t); // dialog/toon shader/event dunia
+  if(typeof v32Tick==='function')v32Tick(dt,t); // v32 mount + pemain lain
   if(typeof updateEnvironment==='function')updateEnvironment(dt,t);
   updateCooldownUI();updateTargetFrame();
   if(window.__isGM&&$('gmPanel')&&$('gmPanel').classList.contains('open')&&
@@ -8236,7 +8316,7 @@ function ensureV6(p){
  p.tutQuestProg=Math.max(0,p.tutQuestProg|0);
  p.gacha=Object.assign({pity:0,history:[],pulls:0},p.gacha||{});
  if(!Array.isArray(p.gacha.history))p.gacha.history=[];
- return p;}
+ return (typeof ensureV32==='function')?ensureV32(p):p;}
 const ACHIEVEMENTS=[
  {id:'k100',icon:'⚔️',name:'Pemburu Pemula',desc:'Kalahkan 100 monster',stat:'kills',n:100,reward:{gold:500}},
  {id:'k500',icon:'🗡️',name:'Pemburu Tangguh',desc:'Kalahkan 500 monster',stat:'kills',n:500,reward:{gold:2500,gems:5}},
@@ -8299,6 +8379,7 @@ function claimDaily(){
  P.daily.last=dateKey();
  const r=DAILY_REWARDS[(P.daily.streak-1)%7];
  grantReward(r);SFX.levelup();
+ if(typeof seasonActivity==='function')seasonActivity('daily',50); // v32 season
  showMsg('🎁 Daily Login hari ke-'+P.daily.streak+': +'+rewardText(r));
  renderDaily();updateHUD();saveGame(true);checkAchievements();return true;}
 function renderDaily(){
@@ -8532,6 +8613,7 @@ function dungeonWaveReward(wave){ // hadiah bertahap tiap gelombang bersih
   potions:wave===1?1:0};}
 function startDungeon(){
  if(dungeon.active)return;
+ if(typeof dismount==='function')dismount(); // v32 turun saat masuk dungeon
  dungeon.active=true;dungeon.wave=0;dungeon.choice=false;dungeon.banked=null;
  dungeon.returnX=P.x;dungeon.returnZ=P.z;
  P.x=DUNGEON_CENTER.x;P.z=DUNGEON_CENTER.z;
@@ -8574,6 +8656,7 @@ function dungeonMonsterKilled(m){
  else completeDungeon();}
 function completeDungeon(){
  dungeon.active=false;dungeon.choice=false;P.stats.dungeonClears++;
+ if(typeof seasonActivity==='function')seasonActivity('dungeon',60); // v32 season
  const mul=dungeon.riskMul||1;dungeon.riskMul=1;
  const it=makeItem(Math.max(P.level,20),2);
  let rewardTxt;
@@ -8671,8 +8754,8 @@ async function api(path,method,body){
  if(!ONLINE.url)throw new Error('Isi Server URL dulu');
  /* Anti-replay (patch optimasi, diadaptasi): nonce sekali pakai + timestamp
     untuk save/position. Tanpa HMAC secret bersama — secret di APK terbaca. */
- if(body&&(path==='/api/save'||path==='/api/position')&&(method||'GET')==='POST')
-  body=Object.assign({},body,{_nonce:freshNonce(),_ts:Date.now()});
+ if((method||'GET')==='POST') // v32 nonce+ts untuk SEMUA POST
+  body=Object.assign({},body||{},{_nonce:freshNonce(),_ts:Date.now()});
  if(typeof fetch!=='function')throw new Error('Perangkat tidak mendukung fetch');
  const res=await fetch(ONLINE.url.replace(/\/+$/,'')+path,{method:method||'GET',
   headers:Object.assign({'Content-Type':'application/json'},
@@ -8697,6 +8780,7 @@ async function onlineAuth(mode){
    '. Memuat progres tersimpan…');
   showMsg(ONLINE.isGM?'👑 Selamat datang, Game Master!':'🌐 Terhubung sebagai '+ONLINE.id);
   await autoLoadOnLogin();
+  if(typeof fetchSocialState==='function')fetchSocialState(); // v32 guild/party/pvp
  }catch(e){onlineStatus('🔴 Gagal: '+e.message);}}
 /* ---- auto-save online: debounce, antre retry, indikator HUD ---- */
 let autoSaveTimer=null,autoSavePending=null,autoSaveBusy=false,autoSaveRetry=0;
@@ -8870,7 +8954,7 @@ function canEquip(it){
  return it.jobReq===P.job;}
 function makeGmItem(slot,name,rarity){
  const lv=Math.max(P?P.level:1,10),mult=RARITY[rarity][3],base=2+lv*0.9;
- const it=Object.assign({id:uid++,itemId:itemIdOf(slot,name),slot,rarity,lv,
+ const it=Object.assign({id:uid++,uid:itemUid(),itemId:itemIdOf(slot,name),slot,rarity,lv,
   jobReq:itemJobReq(slot,name),name:RARITY[rarity][0]+' '+name+' Lv'+lv,plus:0},
   itemStatsFor(slot,lv,rarity,false));
  it.price=Math.round((8+lv*3)*mult);
@@ -9687,8 +9771,1057 @@ function bindGacha(){
   renderGacha();};
 }
 
+
+/* ================= v32: MOUNT / CRAFTING / SEASON PASS / GUILD /
+   MARKETPLACE / HOUSING / MULTIPLAYER (presence, party, PvP) =================
+   Kontrak server: GET /api/social/state, POST /api/presence, /api/guild,
+   /api/market, /api/craft, /api/season, /api/party, /api/pvp.
+   Mutasi server-save mengembalikan {save,saveSeq} -> applyServerSave(). */
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,
+ c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function isOnline(){return !!(typeof ONLINE!=='undefined'&&ONLINE.token&&ONLINE.url);}
+function itemUid(){return 'it-'+Date.now().toString(36)+'-'+
+ Math.random().toString(36).slice(2,9)+'-'+(typeof uid!=='undefined'?uid++:0);}
+function seasonMonthKey(d){d=d||new Date();return d.getFullYear()+'-'+
+ String(d.getMonth()+1).padStart(2,'0');}
+
+const MOUNT_DEFS=[
+ {id:'serigala',name:'Serigala Arcadia',icon:'🐺',model:'mon_wolf',scale:1.15,
+  lift:1.05,price:8000,cur:'gold',desc:'Serigala setia, kecepatan gerak ×1,6 saat ditunggangi.'},
+ {id:'banteng',name:'Banteng Perkasa',icon:'🐂',model:'mon_bull',scale:1.25,
+  lift:1.3,price:15000,cur:'gold',desc:'Banteng besar yang gagah, kecepatan gerak ×1,6.'},
+ {id:'naga',name:'Naga Langit',icon:'🐉',model:'mon_dragon',scale:1.45,
+  lift:1.75,price:60,cur:'gems',desc:'Naga legendaris, kecepatan gerak ×1,6 dan tampak megah.'}];
+const MAT_LABEL={kulit:'🟤 Kulit',besi:'⚙️ Besi',kristal:'🔷 Kristal'};
+const CRAFT_RECIPES=[
+ {id:'potion',name:'Potion ×3',icon:'🧪',desc:'+3 Potion HP',
+  cost:{kulit:2,besi:1,gold:50}},
+ {id:'elixir',name:'Elixir EXP',icon:'⭐',desc:'+1 Elixir EXP (stok consumable)',
+  cost:{kulit:2,kristal:2,gold:150}},
+ {id:'scroll',name:'Scroll Teleport',icon:'🌀',
+  desc:'+1 Scroll Teleport (stok consumable)',
+  cost:{kulit:3,kristal:1,gold:100}},
+ {id:'weapon-besi',name:'Pedang Besi',icon:'🗡️',slot:'WeaponR',base:'Pedang Besi',
+  desc:'Equipment Weapon Kanan, kualitas acak',cost:{kulit:2,besi:6,gold:300}},
+ {id:'armor-baja',name:'Plat Baja',icon:'🛡️',slot:'Tshirt',base:'Plat Baja',
+  desc:'Equipment Tshirt, kualitas acak',cost:{kulit:4,besi:5,gold:300}},
+ {id:'helm-besi',name:'Helm Besi',icon:'⛑️',slot:'Hat',base:'Helm Besi',
+  desc:'Equipment Hat, kualitas acak',cost:{besi:3,kristal:1,gold:200}},
+ {id:'sepatu-kulit',name:'Sepatu Bot Kulit',icon:'🥾',slot:'Shoes',
+  base:'Sepatu Bot Kulit',desc:'Equipment Shoes, kualitas acak',
+  cost:{kulit:5,besi:2,gold:180}},
+ {id:'cincin-kristal',name:'Cincin Kristal',icon:'💍',slot:'Acc',
+  base:'Cincin Kristal',desc:'Equipment Acc, kualitas acak',
+  cost:{kristal:4,gold:250}}];
+const HOUSING_PLOT={x:72,z:96,price:20000};
+const FURNITURE_DEFS=[
+ {id:'tempat-tidur',name:'Tempat Tidur',icon:'🛏️',price:1000},
+ {id:'meja',name:'Meja Kayu',icon:'🪑',price:400},
+ {id:'kursi',name:'Kursi',icon:'💺',price:250},
+ {id:'lemari',name:'Lemari',icon:'🗄️',price:800},
+ {id:'rak-buku',name:'Rak Buku',icon:'📚',price:700},
+ {id:'lampu',name:'Lampu Kristal',icon:'💡',price:350},
+ {id:'tanaman',name:'Tanaman Hias',icon:'🪴',price:300},
+ {id:'karpet',name:'Karpet Aether',icon:'🧵',price:500},
+ {id:'perapian',name:'Perapian',icon:'🔥',price:1200},
+ {id:'peti',name:'Peti Harta',icon:'🧰',price:900}];
+const GUILD_EMBLEMS=['🐉','🦁','🐺','🦅','🔥','❄️','⚔️','🛡️','🌙','⭐'];
+const GUILD_COLORS=['#ffd75e','#ff7043','#4da3ff','#69f0ae','#c05cff','#ff6b9d'];
+
+function ensureV32(p){
+ if(!p)return p;
+ p.materials=Object.assign({kulit:0,besi:0,kristal:0},p.materials||{});
+ ['kulit','besi','kristal'].forEach(k=>
+  p.materials[k]=Math.max(0,Math.floor(+p.materials[k]||0)));
+ p.mounts=(p.mounts&&typeof p.mounts==='object')?p.mounts:{};
+ p.mounts.owned=Array.isArray(p.mounts.owned)
+  ?p.mounts.owned.filter(id=>MOUNT_DEFS.some(m=>m.id===id)):[];
+ p.mounts.active=p.mounts.owned.includes(p.mounts.active)
+  ?p.mounts.active:(p.mounts.owned[0]||null);
+ p.mounts.riding=!!p.mounts.riding&&!!p.mounts.active;
+ p.housing=(p.housing&&typeof p.housing==='object')?p.housing:{};
+ p.housing.owned=!!p.housing.owned;
+ p.housing.furniture=Array.isArray(p.housing.furniture)
+  ?p.housing.furniture.filter(f=>f&&FURNITURE_DEFS.some(d=>d.id===f.id)&&
+    f.x>=0&&f.x<6&&f.z>=0&&f.z<6):[];
+ const mk=seasonMonthKey();
+ p.season=(p.season&&typeof p.season==='object')?p.season:{};
+ if(p.season.month!==mk)p.season={month:mk,points:0,claimed:[]};
+ p.season.points=Math.max(0,Math.floor(+p.season.points||0));
+ p.season.claimed=Array.isArray(p.season.claimed)
+  ?[...new Set(p.season.claimed.map(Number).filter(n=>n>=1&&n<=30))]:[];
+ if(p.guildCache===undefined)p.guildCache=null;
+ return p;}
+
+/* ---- sinkronisasi save dari server (market/craft/season/guild/dll) ---- */
+async function flushSaveOnline(){
+ if(!isOnline()||!P)return false;
+ let guard=0;
+ while(typeof autoSaveBusy!=='undefined'&&autoSaveBusy&&guard++<40)
+  await new Promise(r=>setTimeout(r,100));
+ const snap=saveGame(true,{localOnly:true});
+ if(!snap)return false;
+ autoSavePending=snap;clearTimeout(autoSaveTimer);autoSaveTimer=null;
+ await flushAutoSave();
+ guard=0;
+ while(typeof autoSaveBusy!=='undefined'&&autoSaveBusy&&guard++<40)
+  await new Promise(r=>setTimeout(r,100));
+ return true;}
+function applyServerSave(resp){
+ if(!resp||typeof resp!=='object')return false;
+ const sv=resp.save||resp;
+ const p=sv&&sv.P?sv.P:sv;
+ if(!p||typeof p!=='object'||!p.job)return false;
+ /* batalkan autosave pending agar state lama tidak menimpa state server */
+ clearTimeout(autoSaveTimer);autoSaveTimer=null;autoSavePending=null;
+ const wasRiding=isRiding(),prevMap=currentMap;
+ const prevHero=P?heroModelFor(P).model:null;
+ const seq=resp.saveSeq!=null?resp.saveSeq:
+  (sv.saveSeq!=null?sv.saveSeq:p.saveSeq);
+ P=normalizeSave(JSON.parse(JSON.stringify(p)));
+ if(seq!=null){saveSeqCounter=Math.max(saveSeqCounter,+seq||0);
+  P.saveSeq=saveSeqCounter;}
+ else saveSeqCounter=Math.max(saveSeqCounter,P.saveSeq||0);
+ if(wasRiding&&P.mounts.active)P.mounts.riding=true;
+ if(typeof faceAngle!=='undefined'&&isFinite(P.face))faceAngle=P.face;
+ if(started){
+  if(P.mapId!==prevMap)loadMap(P.mapId,{silent:true,keepMount:true});
+  if(playerMesh){
+   playerMesh.position.set(P.x,
+    groundHeightAt(currentMap,P.x,P.z)+mountLift(),P.z);
+   const hero=heroModelFor(P);
+   if(prevHero&&hero.model!==prevHero)
+    attachModel(playerMesh,hero.model,hero.scale,null,root=>{
+     playerModelRoot=root;refreshEquipmentVisual();});}
+  refreshEquipmentVisual();spawnPet();refreshMountVisual();
+  if(currentMap===0)buildHousing();
+  selItem=null;updateHUD();updateQuestBox();}
+ saveGame(true,{localOnly:true});
+ return true;}
+
+/* ================= 1. MOUNT ================= */
+let mountMesh=null,mountModelId=null;
+function mountDef(id){return MOUNT_DEFS.find(m=>m.id===id)||null;}
+function isRiding(){return !!(P&&P.mounts&&P.mounts.riding&&P.mounts.active);}
+function mountSpeedMul(){return isRiding()?1.6:1;}
+function mountLift(){const d=isRiding()?mountDef(P.mounts.active):null;
+ return d?d.lift:0;}
+function syncMountBtn(){const b=$('mountBtn');if(!b)return;
+ const d=P&&P.mounts?mountDef(P.mounts.active):null;
+ b.textContent=isRiding()?'🐎 Turun dari '+(d?d.name:'Mount')
+  :'🐎 '+(d?'Naik '+d.name:'Mount');
+ b.classList.toggle('on',isRiding());}
+function refreshMountVisual(){
+ syncMountBtn();
+ if(typeof scene==='undefined'||!scene||typeof THREE==='undefined')return;
+ const d=P&&P.mounts?mountDef(P.mounts.active):null;
+ if(!d||!isRiding()){if(mountMesh)mountMesh.visible=false;return;}
+ if(!mountMesh){mountMesh=new THREE.Group();mountMesh.name='mountWrap';
+  scene.add(mountMesh);}
+ mountMesh.visible=true;
+ if(mountModelId!==d.id){mountModelId=d.id;
+  [...mountMesh.children].forEach(c=>mountMesh.remove(c));
+  const sh=blobShadow(1.35);sh.userData.keep=true;mountMesh.add(sh);
+  mountMesh.add(makeMonsterMesh('beast',0x8a6d3b,false)); // fallback primitif
+  attachModel(mountMesh,d.model,d.scale,null);}
+ mountMesh.position.set(P.x,groundHeightAt(currentMap,P.x,P.z),P.z);
+ mountMesh.rotation.y=faceAngle;}
+function dismount(){
+ if(!isRiding())return false;
+ P.mounts.riding=false;refreshMountVisual();saveGame(true);return true;}
+function toggleMount(){
+ if(!P){showMsg('🐎 Mulai permainan dulu');return false;}
+ ensureV32(P);
+ if(isRiding()){dismount();showMsg('🐎 Turun dari mount');return true;}
+ if(!P.mounts.active){showMsg('🐎 Belum punya mount — beli di panel 🌐 Sosial tab Mount');
+  openSocial('mount');return false;}
+ if(typeof dungeon!=='undefined'&&dungeon.active){
+  showMsg('🐎 Tidak bisa naik mount di dalam dungeon');return false;}
+ P.mounts.riding=true;refreshMountVisual();saveGame(true);
+ const d=mountDef(P.mounts.active);
+ showMsg(d.icon+' Naik '+d.name+'! Kecepatan ×1,6 — menyerang/skill/dodge membuatmu turun');
+ return true;}
+function buyMount(id){
+ const d=mountDef(id);if(!d||!P)return false;ensureV32(P);
+ if(P.mounts.owned.includes(id)){P.mounts.active=id;
+  showMsg(d.icon+' Mount aktif: '+d.name);}
+ else{
+  if(d.cur==='gold'&&P.gold<d.price){
+   showMsg('🪙 Gold tidak cukup untuk '+d.name+' ('+d.price+' gold)');return false;}
+  if(d.cur==='gems'&&P.gems<d.price){
+   showMsg('💎 Permata tidak cukup untuk '+d.name+' ('+d.price+'💎)');return false;}
+  if(d.cur==='gold')P.gold-=d.price;else P.gems-=d.price;
+  P.mounts.owned.push(id);P.mounts.active=id;
+  showMsg(d.icon+' Mount '+d.name+' dibeli! Tekan tombol 🐎 untuk naik');}
+ refreshMountVisual();updateHUD();saveGame(true);renderSocialTab();return true;}
+
+/* ================= 2. CRAFTING (Pandai Besi) ================= */
+function craftCostText(cost){
+ const parts=[];
+ for(const k of['kulit','besi','kristal'])
+  if(cost[k])parts.push(MAT_LABEL[k]+' ×'+cost[k]);
+ if(cost.gold)parts.push('🪙 '+cost.gold+' gold');
+ return parts.join(' + ');}
+function canAffordCraft(r){
+ return P.gold>=(r.cost.gold||0)&&
+  ['kulit','besi','kristal'].every(k=>P.materials[k]>=(r.cost[k]||0));}
+function rollCraftRarity(){const r=Math.random();
+ return r<0.60?0:r<0.90?1:r<0.99?2:3;} // kualitas 60/30/9/1
+function craftLocal(r){
+ ensureV32(P);
+ if(!canAffordCraft(r)){showMsg('⚒️ Material/gold tidak cukup untuk '+r.name);
+  return false;}
+ if(r.slot&&P.inventory.length>=P.invCap){
+  showMsg('🎒 Inventory penuh — kosongkan slot dulu');return false;}
+ P.gold-=r.cost.gold||0;
+ ['kulit','besi','kristal'].forEach(k=>P.materials[k]-=r.cost[k]||0);
+ if(r.id==='potion'){P.potions+=3;showMsg('🧪 Crafting berhasil: +3 Potion HP');}
+ else if(r.id==='elixir'){addConsumable('elixir',1);
+  showMsg('⭐ Crafting berhasil: +1 Elixir EXP (stok '+P.consumables.elixir+')');}
+ else if(r.id==='scroll'){addConsumable('scroll',1);
+  showMsg('🌀 Crafting berhasil: +1 Scroll Teleport (stok '+P.consumables.scroll+')');}
+ else{const rarity=rollCraftRarity(),lv=Math.max(1,P.level);
+  const it=Object.assign({id:uid++,uid:itemUid(),
+   itemId:itemIdOf(r.slot,r.base),slot:r.slot,rarity,lv,
+   jobReq:itemJobReq(r.slot,r.base),
+   name:RARITY[rarity][0]+' '+r.base+' Lv'+lv,plus:0},
+   itemStatsFor(r.slot,lv,rarity,true));
+  it.price=Math.round((8+lv*3)*RARITY[rarity][3]);
+  it.power=it.atk*2+it.def*1.6+it.hp*0.15+it.crit*300+it.speed*400+it.regen*4;
+  P.inventory.push(it);
+  showMsg('⚒️ Crafting berhasil: '+it.name+' ('+RARITY[rarity][0]+') masuk tas!');
+  if(typeof SFX!=='undefined')SFX.levelup();}
+ updateHUD();saveGame(true);renderSocialTab();return true;}
+async function craftItem(recipeId){
+ const r=CRAFT_RECIPES.find(x=>x.id===recipeId);
+ if(!r||!P)return false;
+ if(isOnline()){
+  try{await flushSaveOnline();
+   const d=await api('/api/craft','POST',{recipeId});
+   applyServerSave(d);mergeSocial(d);
+   showMsg('⚒️ '+(d.message||('Crafting '+r.name+' berhasil!')));
+   if(typeof SFX!=='undefined')SFX.levelup();
+   renderSocialTab();return true;}
+  catch(e){showMsg('⚠️ Crafting gagal: '+e.message);renderSocialTab();return false;}}
+ return craftLocal(r);}
+
+/* ================= 3. SEASON PASS ================= */
+let pendingSeason={points:0,byType:{}},seasonSyncTimer=null,seasonSyncBusy=false;
+function seasonReward(tier){return{gold:200*tier,dust:5*tier,
+ gems:tier%5===0?5:0,potions:tier%3===0?2:0};}
+function seasonTier(points){return Math.min(30,Math.floor((points||0)/100));}
+function seasonActivity(type,points){
+ if(!P||!points)return;ensureV32(P);
+ if(isOnline()){
+  pendingSeason.points+=points;
+  pendingSeason.byType[type]=(pendingSeason.byType[type]||0)+points;
+  clearTimeout(seasonSyncTimer);
+  seasonSyncTimer=setTimeout(()=>{flushSeason();},8000);}
+ else P.season.points+=points;}
+async function flushSeason(){
+ if(!isOnline()||seasonSyncBusy||pendingSeason.points<=0)return false;
+ seasonSyncBusy=true;
+ const batch=pendingSeason;pendingSeason={points:0,byType:{}};
+ try{let last=null;
+  for(const type of Object.keys(batch.byType)){
+   last=await api('/api/season','POST',
+    {action:'activity',type,points:batch.byType[type]});
+   if(last){applyServerSave(last);mergeSocial(last);}}
+  seasonSyncBusy=false;return true;}
+ catch(e){ // kembalikan antrean agar tidak hilang
+  pendingSeason.points+=batch.points;
+  for(const type of Object.keys(batch.byType))
+   pendingSeason.byType[type]=(pendingSeason.byType[type]||0)+batch.byType[type];
+  seasonSyncBusy=false;return false;}}
+async function claimSeasonTier(tier){
+ if(!P)return false;ensureV32(P);
+ if(isOnline()){
+  try{await flushSeason();
+   const d=await api('/api/season','POST',{action:'claim',tier});
+   applyServerSave(d);mergeSocial(d);
+   showMsg('🏆 '+(d.message||('Hadiah Season tier '+tier+' diklaim!')));
+   if(typeof SFX!=='undefined')SFX.levelup();
+   renderSocialTab();return true;}
+  catch(e){showMsg('⚠️ Klaim season gagal: '+e.message);
+   renderSocialTab();return false;}}
+ if(tier>seasonTier(P.season.points)){
+  showMsg('🏆 Tier '+tier+' belum terbuka (butuh '+(tier*100)+' poin)');return false;}
+ if(P.season.claimed.includes(tier)){
+  showMsg('🏆 Hadiah tier '+tier+' sudah diklaim');return false;}
+ P.season.claimed.push(tier);
+ const r=seasonReward(tier);grantReward(r);
+ showMsg('🏆 Season tier '+tier+': +'+rewardText(r));
+ if(typeof SFX!=='undefined')SFX.levelup();
+ updateHUD();saveGame(true);renderSocialTab();return true;}
+
+/* ---- material drop + hook kill (season & party EXP share) ---- */
+function v32OnKill(m,exp){
+ if(!P)return;ensureV32(P);
+ try{const def=(typeof mobDef==='function')?mobDef(currentMap,m.mobId):null;
+  const type=m.type||(def&&def.type);
+  let mat=null,chance=0;
+  if(m.boss){mat='kristal';chance=1;}
+  else if(type==='beast'){mat='kulit';chance=0.45;}
+  else if(type==='humanoid'||type==='golem'){mat='besi';chance=0.40;}
+  else if(type==='blob'){mat='kristal';chance=0.30;}
+  if(mat&&Math.random()<chance){
+   const n=m.boss?irnd(2,4):(Math.random()<0.25?2:1);
+   P.materials[mat]+=n;
+   floater(P,'+'+n+' '+MAT_LABEL[mat],'#ffd9a0',15);}}catch(e){}
+ seasonActivity('kill',2);
+ if(isOnline()&&partyMembers().length>1&&exp>0)
+  api('/api/party','POST',{action:'exp',amount:Math.round(exp)})
+   .then(d=>mergeSocial(d)).catch(()=>{});}
+
+/* ================= state sosial bersama ================= */
+let socialState={players:[],party:null,invites:[],pvp:null,guild:null,
+ guilds:[],market:[],chat:[]};
+let socialTab='mount';
+const _seenEventIds=new Set(),_seenInviteIds=new Set();
+function guildEmblemOf(g){if(!g)return{emoji:'🛡️',color:'#ffd75e'};
+ const e=g.emblem;
+ if(e&&typeof e==='object')return{emoji:e.emoji||'🛡️',color:e.color||g.color||'#ffd75e'};
+ if(typeof e==='string'&&/^#[0-9a-fA-F]{6}$/.test(e))
+  return{emoji:'🛡️',color:e};
+ return{emoji:e||'🛡️',color:g.color||'#ffd75e'};}
+function guildCacheOf(g){if(!g)return null;
+ const em=guildEmblemOf(g);
+ return{id:g.id||null,name:g.name||'',emblem:em.emoji,
+  color:em.color,level:g.level||1,
+  expBonus:g.expBonus!=null?g.expBonus:
+   (g.bonusExp!=null?g.bonusExp:(g.expBonusPct!=null?g.expBonusPct:0))};}
+function guildExpBonus(){
+ const g=P&&P.guildCache;if(!g)return 0;
+ let v=+(g.expBonus!=null?g.expBonus:g.bonusExp)||0;
+ if(v>1)v=v/100; // persen (mis. 10 = +10%)
+ return clamp(v,0,1);}
+function partyMembers(){
+ const p=socialState.party;if(!p)return[];
+ if(Array.isArray(p))return p;
+ return Array.isArray(p.members)?p.members:[];}
+function mergeSocial(d){
+ if(!d||typeof d!=='object')return;
+ if(Array.isArray(d.players))socialState.players=d.players;
+ if('party' in d)socialState.party=d.party;
+ if(Array.isArray(d.invites)){
+  socialState.invites=d.invites;
+  for(const inv of d.invites){
+   const key=String(inv.id||inv.inviteId||((inv.type||'')+':'+(inv.from||inv.fromName||'')));
+   if(!_seenInviteIds.has(key)){_seenInviteIds.add(key);
+    if(started)showMsg('✉️ Undangan '+
+     ((inv.type==='pvp'||inv.kind==='pvp')?'duel PvP':'party')+' dari '+
+     (inv.fromName||inv.from||'pemain lain')+' — buka 🌐 Sosial tab Online');}}}
+ if('pvp' in d)socialState.pvp=d.pvp;
+ if(Array.isArray(d.events))handleSocialEvents(d.events);
+ if('guild' in d){
+  const g=d.guild;
+  if(g&&(g.mine!==undefined||Array.isArray(g.list))){
+   socialState.guild=g.mine||null;
+   if(Array.isArray(g.list))socialState.guilds=g.list;}
+  else socialState.guild=g||null;
+  if(P)P.guildCache=socialState.guild?guildCacheOf(socialState.guild):null;}
+ if('mine' in d&&d.guild===undefined)socialState.guild=d.mine||null;
+ if(Array.isArray(d.list))socialState.guilds=d.list;
+ if(Array.isArray(d.guilds))socialState.guilds=d.guilds;
+ if(Array.isArray(d.market))socialState.market=d.market;
+ else if(d.market&&Array.isArray(d.market.listings))
+  socialState.market=d.market.listings;
+ if(Array.isArray(d.listings))socialState.market=d.listings;
+ if(d.season&&P){P.season={month:d.season.month||P.season.month,
+   points:+d.season.points||0,
+   claimed:Array.isArray(d.season.claimed)?d.season.claimed.slice():[]};}
+ if(Array.isArray(d.chat))socialState.chat=d.chat;
+ if(d.save)applyServerSave(d);
+ updatePvpOverlay();
+ const panel=$('socialPanel');
+ const ae=(typeof document!=='undefined')?document.activeElement:null;
+ const typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName||'');
+ if(panel&&panel.classList&&panel.classList.contains('open')&&!typing)
+  renderSocialTab();}
+function handleSocialEvents(events){
+ for(const ev of events||[]){
+  if(!ev)continue;
+  const key=ev.id!=null?String(ev.id):
+   (ev.ts!=null?(ev.type+':'+ev.ts+':'+(ev.from||'')):null);
+  if(key){if(_seenEventIds.has(key))continue;
+   _seenEventIds.add(key);
+   if(_seenEventIds.size>300)_seenEventIds.clear();}
+  const type=ev.type||ev.kind||'';
+  if((type==='party-exp'||type==='exp'||type==='partyExp')&&ev.amount){
+   const share=Math.max(1,Math.round(ev.amount*0.3));
+   showMsg('👥 EXP share party dari '+(ev.fromName||ev.from||'rekan')+
+    ': +'+share+' EXP');
+   gainExp(share);}
+  else if(type==='market-sold'){
+   showMsg('🏪 Itemmu terjual: '+(ev.itemName||'item')+' (+'+
+    (ev.proceeds||0)+' gold setelah fee 5%)');
+   if(isOnline())api('/api/save','GET')
+    .then(dd=>applyServerSave(dd)).catch(()=>{});}
+  else if(type==='market-expired'){
+   showMsg('🏪 Listing kedaluwarsa, item kembali ke tas: '+
+    (ev.itemName||'item'));
+   if(isOnline())api('/api/save','GET')
+    .then(dd=>applyServerSave(dd)).catch(()=>{});}
+  else if(type==='guild-chat')
+   showMsg('🛡️ ['+(ev.guild||'Guild')+'] '+(ev.from||'')+': '+(ev.text||''));
+  else if(type==='guild-join')
+   showMsg('🛡️ '+(ev.from||'Pemain')+' bergabung ke guild '+(ev.guild||''));
+  else if(type==='party-invite')
+   showMsg('👥 Undangan party dari '+(ev.from||'pemain')+
+    ' — buka 🌐 Sosial tab Online');
+  else if(type==='pvp-challenge')
+   showMsg('⚔️ Tantangan duel dari '+(ev.from||'pemain')+
+    ' — buka 🌐 Sosial tab Online untuk menerima');
+  else if(type==='pvp-finished'||type==='pvp-result'||type==='pvpResult'){
+   showMsg(ev.won||String(ev.winner)===String(ONLINE.id)
+    ?'⚔️ Kamu MENANG duel PvP! Tidak ada item yang hilang.'
+    :'⚔️ Kamu kalah duel PvP. Tidak ada item yang hilang, tetap semangat!');}
+  else if(ev.message)showMsg(String(ev.message));}}
+async function fetchSocialState(){
+ if(!isOnline())return null;
+ try{const d=await api('/api/social/state','GET');
+  mergeSocial(d);return d;}
+ catch(e){return null;}}
+
+/* ================= 4. GUILD ================= */
+async function guildAction(body,okMsg){
+ if(!isOnline()){showMsg('🛡️ Guild adalah fitur online — login dulu');return false;}
+ try{await flushSaveOnline();
+  const d=await api('/api/guild','POST',body);
+  mergeSocial(d);
+  if(okMsg)showMsg(okMsg);
+  await fetchSocialState();renderSocialTab();return true;}
+ catch(e){showMsg('⚠️ Guild: '+e.message);renderSocialTab();return false;}}
+
+/* ================= 5. MARKETPLACE ================= */
+async function marketAction(body,okMsg){
+ if(!isOnline()){showMsg('🏪 Marketplace adalah fitur online — login dulu');
+  return false;}
+ try{await flushSaveOnline(); // state lokal harus sampai server dulu
+  const d=await api('/api/market','POST',body);
+  applyServerSave(d);mergeSocial(d);
+  if(okMsg)showMsg(okMsg);
+  await fetchSocialState();renderSocialTab();return true;}
+ catch(e){showMsg('⚠️ Pasar: '+e.message);renderSocialTab();return false;}}
+
+/* ================= 6. HOUSING ================= */
+let housingGroup=null,housingHouseMap=null,selFurniture='meja',housingMode='place',movingFrom=null;
+function furnitureDef(id){return FURNITURE_DEFS.find(f=>f.id===id)||null;}
+function buildFurnitureMesh(id){
+ const g=new THREE.Group();
+ if(id==='meja'){g.add(box(1.5,0.14,1.0,0x8a6238,0,0.78,0));
+  [[-0.62,-0.38],[0.62,-0.38],[-0.62,0.38],[0.62,0.38]]
+   .forEach(p=>g.add(cyl(0.07,0.07,0.78,0x6b4423,p[0],0.39,p[1])));}
+ else if(id==='kursi'){g.add(box(0.72,0.12,0.72,0xa67c4a,0,0.52,0));
+  g.add(box(0.72,0.95,0.12,0x8a6238,0,1.05,-0.32));
+  [[-0.28,-0.28],[0.28,-0.28],[-0.28,0.28],[0.28,0.28]]
+   .forEach(p=>g.add(cyl(0.06,0.06,0.52,0x6b4423,p[0],0.26,p[1])));}
+ else if(id==='tempat-tidur'){g.add(box(1.35,0.42,2.3,0x5d4037,0,0.32,0));
+  g.add(box(1.22,0.24,2.14,0x4a7fd6,0,0.62,0));
+  g.add(box(0.95,0.2,0.55,0xffffff,0,0.78,-0.72));
+  g.add(box(1.35,0.95,0.14,0x5d4037,0,0.72,-1.16));}
+ else if(id==='lampu'){g.add(cyl(0.3,0.38,0.14,0x333a4d,0,0.07,0));
+  g.add(cyl(0.06,0.06,1.35,0x333a4d,0,0.8,0));
+  const bulb=sph(0.34,0xffd75e,0,1.68,0);
+  bulb.material=new THREE.MeshBasicMaterial({color:0xffd75e});g.add(bulb);
+  g.add(cone(0.55,0.5,0xb5523c,0,2.05,0));}
+ else if(id==='tanaman'){g.add(cyl(0.42,0.3,0.62,0xb5523c,0,0.31,0));
+  g.add(cyl(0.07,0.1,0.7,0x2e7d32,0,0.9,0));
+  g.add(sph(0.62,0x3da35d,0,1.55,0));
+  g.add(sph(0.42,0x57a773,0.42,1.28,0.2));
+  g.add(sph(0.38,0x2e8b57,-0.4,1.32,-0.15));}
+ else if(id==='karpet'){const c=box(1.7,0.07,1.7,0xb71c1c,0,0.05,0);g.add(c);
+  g.add(box(1.34,0.09,1.34,0xffd75e,0,0.06,0));
+  g.add(box(0.95,0.11,0.95,0x7b1fa2,0,0.07,0));}
+ else if(id==='rak-buku'){g.add(box(1.45,2.0,0.42,0x6b4423,0,1.0,0));
+  const cols=[0xd64545,0x4a7fd6,0x3da35d,0xffb300,0x9b5de5];
+  for(let s=0;s<3;s++)for(let i=0;i<5;i++)
+   g.add(box(0.2,0.46,0.3,cols[(s+i)%cols.length],
+    -0.52+i*0.26,0.45+s*0.62,0.1));}
+ else if(id==='patung'){g.add(cyl(0.55,0.7,0.5,0x8a8a9a,0,0.25,0));
+  g.add(cyl(0.3,0.45,1.25,0xbdbdbd,0,1.12,0));
+  g.add(sph(0.36,0xd6d6d6,0,2.05,0));
+  g.add(cone(0.2,0.55,0xffd75e,0,2.5,0));}
+ else if(id==='lemari'){g.add(box(1.25,2.05,0.62,0x7a5230,0,1.03,0));
+  g.add(box(0.06,1.7,0.06,0xffd75e,-0.08,1.05,0.34));
+  g.add(box(0.06,1.7,0.06,0xffd75e,0.08,1.05,0.34));}
+ else if(id==='perapian'){g.add(box(1.45,1.25,0.72,0x6d6d7a,0,0.63,0));
+  g.add(box(0.92,0.72,0.1,0x1a1a22,0,0.48,0.37));
+  const fl=cone(0.34,0.78,0xff7043,0,0.52,0.43);
+  fl.material=new THREE.MeshBasicMaterial({color:0xff7043});g.add(fl);
+  g.add(cyl(0.34,0.34,0.9,0x8a8a9a,0,1.68,-0.08));}
+ else if(id==='peti'){g.add(box(1.15,0.62,0.78,0x8a6238,0,0.31,0));
+  g.add(box(1.22,0.3,0.84,0x6b4423,0,0.74,0));
+  g.add(box(0.24,0.34,0.08,0xffd75e,0,0.58,0.43));}
+ else g.add(box(0.9,0.9,0.9,0xa67c4a,0,0.45,0));
+ g.add(blobShadow(0.85));return g;}
+function buildHousing(){
+ if(currentMap!==0||typeof mapGroup==='undefined'||!mapGroup)return;
+ if(housingGroup&&housingGroup.parent)housingGroup.parent.remove(housingGroup);
+ housingGroup=new THREE.Group();housingGroup.name='housing-plot';
+ const px=HOUSING_PLOT.x,pz=HOUSING_PLOT.z;
+ const gy=groundHeightAt(0,px,pz);
+ const pad=box(13,0.3,15,0xcbb98a,px,gy+0.02,pz);housingGroup.add(pad);
+ const owned=!!(P&&P.housing&&P.housing.owned);
+ if(owned){
+  /* rumah + papan nama di tepi utara plot, halaman grid di selatan */
+  if(housingHouseMap!==mapGroup){housingHouseMap=mapGroup;
+   placeBuilding('building_home_B_blue',px,pz+8,9,Math.PI,null,
+    '🏠 Rumah '+(isOnline()?ONLINE.id:'Penjaga Arcadia'),4.4);}
+  const furn=(P.housing.furniture||[]);
+  for(const f of furn){
+   const wx=px+(f.x-2.5)*1.9,wz=pz-2.5+(f.z-2.5)*1.9;
+   const mesh=buildFurnitureMesh(f.id);
+   mesh.position.set(wx,groundHeightAt(0,wx,wz)+0.16,wz);
+   housingGroup.add(mesh);}}
+ else{
+  const sign=new THREE.Group();
+  sign.position.set(px,gy,pz+4);
+  sign.add(cyl(0.14,0.18,2.8,0x6b4423,-1.2,1.4,0));
+  sign.add(cyl(0.14,0.18,2.8,0x6b4423,1.2,1.4,0));
+  sign.add(box(3.4,1.5,0.18,0xa67c4a,0,2.3,0));
+  const label=nameSprite('🏡 Plot Rumah · 20.000 gold');
+  label.position.y=3.9;sign.add(label);
+  housingGroup.add(sign);
+  mapColliders.push({x:px,z:pz+4,r:1.4});}
+ mapGroup.add(housingGroup);}
+function buyHousingPlot(){
+ if(!P)return false;ensureV32(P);
+ if(P.housing.owned){showMsg('🏠 Plot rumah sudah milikmu');return false;}
+ if(P.gold<HOUSING_PLOT.price){
+  showMsg('🪙 Butuh '+HOUSING_PLOT.price+' gold untuk membeli plot rumah');
+  return false;}
+ P.gold-=HOUSING_PLOT.price;P.housing.owned=true;
+ showMsg('🏠 Plot rumah di Desa Awal sekarang milikmu! Tata furnitur di tab Rumah.');
+ if(typeof SFX!=='undefined')SFX.levelup();
+ if(currentMap===0)buildHousing();
+ updateHUD();saveGame(true);renderSocialTab();return true;}
+function visitHousing(){
+ if(!P)return false;dismount();
+ const px=HOUSING_PLOT.x,pz=HOUSING_PLOT.z-9;
+ if(currentMap!==0)loadMap(0,{silent:true});
+ P.x=px;P.z=pz;faceAngle=0;
+ if(playerMesh)playerMesh.position.set(P.x,groundHeightAt(0,P.x,P.z),P.z);
+ closePanel('socialPanel');
+ showMsg(P.housing&&P.housing.owned?'🏠 Selamat datang di rumahmu!'
+  :'🏡 Ini plot rumah di Desa Awal — beli seharga 20.000 gold di tab Rumah');
+ saveGame(true);sendPosition(true);updateHUD();return true;}
+function housingCellTap(cx,cz){
+ if(!P)return;ensureV32(P);
+ if(!P.housing.owned){showMsg('🏠 Beli plot rumah dulu (20.000 gold)');return;}
+ const furn=P.housing.furniture;
+ const idx=furn.findIndex(f=>f.x===cx&&f.z===cz);
+ if(housingMode==='remove'){
+  if(idx<0){showMsg('🏠 Sel kosong, tidak ada yang dihapus');return;}
+  const gone=furn.splice(idx,1)[0];
+  showMsg('🏠 '+(furnitureDef(gone.id)||{}).name+' dihapus dari halaman');
+  movingFrom=null;}
+ else if(housingMode==='move'){
+  if(movingFrom==null){
+   if(idx<0){showMsg('🏠 Ketuk furnitur yang mau dipindah dulu');return;}
+   movingFrom={x:cx,z:cz};
+   showMsg('🏠 '+(furnitureDef(furn[idx].id)||{}).name+
+    ' dipilih — ketuk sel tujuan');renderSocialTab();return;}
+  if(idx>=0&&!(movingFrom.x===cx&&movingFrom.z===cz)){
+   showMsg('🏠 Sel tujuan sudah terisi');return;}
+  const item=furn.find(f=>f.x===movingFrom.x&&f.z===movingFrom.z);
+  if(item){item.x=cx;item.z=cz;showMsg('🏠 Furnitur dipindah');}
+  movingFrom=null;}
+ else{ // pasang
+  if(idx>=0){showMsg('🏠 Sel sudah terisi — pakai mode Pindah/Hapus');return;}
+  const d=furnitureDef(selFurniture);if(!d)return;
+  if(P.gold<d.price){showMsg('🪙 Gold tidak cukup untuk '+d.name+
+   ' ('+d.price+' gold)');return;}
+  P.gold-=d.price;furn.push({id:d.id,x:cx,z:cz});
+  showMsg(d.icon+' '+d.name+' dipasang (-'+d.price+' gold)');}
+ if(currentMap===0)buildHousing();
+ updateHUD();saveGame(true);renderSocialTab();}
+
+/* ================= 7. MULTIPLAYER presence/party/PvP ================= */
+const remotePlayers=new Map();
+let presenceBusy=false;
+function remoteLabel(pl){
+ const guild=pl.guildName||(pl.guild&&pl.guild.name)||pl.guild||'';
+ return (pl.name||pl.id||'Pemain')+' Lv'+(pl.level||1)+
+  (guild?' · 🛡️ '+guild:'');}
+function clearRemotePlayers(){
+ for(const r of remotePlayers.values())
+  if(r.mesh&&r.mesh.parent)r.mesh.parent.remove(r.mesh);
+ remotePlayers.clear();}
+function syncRemotePlayers(list){
+ if(typeof scene==='undefined'||!scene)return;
+ const seen=new Set();
+ for(const pl of list||[]){
+  const id=String(pl.id||pl.name||'');
+  if(!id||id===String(ONLINE.id))continue;
+  if(pl.mapId!=null&&+pl.mapId!==currentMap)continue;
+  seen.add(id);
+  let r=remotePlayers.get(id);
+  if(!r){
+   const mesh=new THREE.Group();mesh.name='remote-'+id;
+   mesh.add(makeHumanoid(0x4a7fd6,1.08,0xcccccc));
+   const sh=blobShadow(0.95);sh.userData.keep=true;mesh.add(sh);
+   const label=remoteLabel(pl);
+   const sp=nameSprite(label);sp.name='remoteLabel';mesh.add(sp);
+   mesh.position.set(pl.x||0,groundHeightAt(currentMap,pl.x||0,pl.z||0),pl.z||0);
+   scene.add(mesh);
+   const hero=heroModelFor({gender:pl.gender,style:pl.style});
+   attachModel(mesh,hero.model,hero.scale,null);
+   r={mesh,tx:pl.x||0,tz:pl.z||0,tface:pl.face||0,
+    lastSeen:Date.now(),label,data:pl};
+   remotePlayers.set(id,r);}
+  r.tx=+pl.x||0;r.tz=+pl.z||0;r.tface=+pl.face||0;
+  r.lastSeen=Date.now();r.data=pl;
+  const label=remoteLabel(pl);
+  if(label!==r.label){r.label=label;
+   const old=r.mesh.getObjectByName('remoteLabel');
+   if(old)r.mesh.remove(old);
+   const sp=nameSprite(label);sp.name='remoteLabel';r.mesh.add(sp);}}
+ for(const [id,r] of [...remotePlayers])
+  if(!seen.has(id)){if(r.mesh.parent)r.mesh.parent.remove(r.mesh);
+   remotePlayers.delete(id);}}
+async function presenceTick(){
+ if(!started||!P||!isOnline()||presenceBusy)return;
+ presenceBusy=true;
+ try{const d=await api('/api/presence','POST',
+   {x:P.x,z:P.z,face:faceAngle,mapId:currentMap,level:P.level,
+    job:P.job,gender:P.gender,style:P.style});
+  mergeSocial(d);
+  syncRemotePlayers(d.players||socialState.players||[]);}
+ catch(e){/* server tidur/offline: diam, coba lagi poll berikutnya */}
+ presenceBusy=false;}
+async function partyAction(body,okMsg){
+ if(!isOnline()){showMsg('👥 Party adalah fitur online — login dulu');return false;}
+ try{const d=await api('/api/party','POST',body);
+  mergeSocial(d);if(okMsg)showMsg(okMsg);
+  await fetchSocialState();renderSocialTab();return true;}
+ catch(e){showMsg('⚠️ Party: '+e.message);renderSocialTab();return false;}}
+async function pvpAction(body,okMsg){
+ if(!isOnline()){showMsg('⚔️ PvP adalah fitur online — login dulu');return false;}
+ try{const d=await api('/api/pvp','POST',body);
+  mergeSocial(d);if(okMsg)showMsg(okMsg);
+  updatePvpOverlay();renderSocialTab();return true;}
+ catch(e){showMsg('⚠️ PvP: '+e.message);renderSocialTab();return false;}}
+function updatePvpOverlay(){
+ const ov=$('pvpOverlay');if(!ov)return;
+ const pvp=socialState.pvp;
+ const active=pvp&&(pvp.active||pvp.status==='active'||pvp.status==='fighting');
+ if(!active){ov.style.display='none';return;}
+ const opp=pvp.opponentName||pvp.targetName||pvp.opponent||pvp.target||'Lawan';
+ const myHp=pvp.myHp!=null?pvp.myHp:(pvp.hp!=null?pvp.hp:P?P.hp:0);
+ const myMax=pvp.myMaxHp||pvp.maxHp||(P?stats().maxhp:100);
+ const oppHp=pvp.oppHp!=null?pvp.oppHp:(pvp.opponentHp!=null?pvp.opponentHp:0);
+ const oppMax=pvp.oppMaxHp||pvp.opponentMaxHp||Math.max(oppHp,1);
+ ov.style.display='block';
+ const t=$('pvpTitle');if(t)t.textContent='⚔️ Duel PvP vs '+opp;
+ const mf=$('pvpMyFill'),of=$('pvpOppFill');
+ if(mf)mf.style.width=clamp(myHp/myMax*100,0,100)+'%';
+ if(of)of.style.width=clamp(oppHp/oppMax*100,0,100)+'%';
+ const mt=$('pvpMyText'),ot=$('pvpOppText');
+ if(mt)mt.textContent='Kamu: '+Math.ceil(Math.max(0,myHp))+' / '+myMax+' HP';
+ if(ot)ot.textContent=opp+': '+Math.ceil(Math.max(0,oppHp))+' / '+oppMax+' HP';}
+
+/* ================= UI panel Sosial bertab ================= */
+function openSocial(tab){
+ if(tab)socialTab=tab;
+ if(!P){showMsg('🌐 Mulai permainan dulu');return;}
+ ensureV32(P);renderSocialTab();openPanel('socialPanel');
+ if(isOnline()){flushSeason();fetchSocialState().then(()=>renderSocialTab());}}
+function offlineNote(fitur){
+ return '<div class="v32note">📴 '+fitur+' adalah fitur <b>online</b>. '+
+  'Login dulu lewat menu awal / pengaturan agar terhubung ke server. '+
+  'Mode offline tetap bisa: mount, crafting, season, dan rumah.</div>';}
+function renderSocialTab(){
+ const body=$('socialBody');if(!body||!P)return;
+ ensureV32(P);
+ document.querySelectorAll('#socialTabs [data-tab]').forEach(b=>
+  b.classList.toggle('on',b.dataset.tab===socialTab));
+ const wallet='<div class="v32wallet">🪙 '+P.gold+' gold · 💎 '+P.gems+
+  ' permata · ✨ '+P.dust+' dust · '+MAT_LABEL.kulit+' '+P.materials.kulit+
+  ' · '+MAT_LABEL.besi+' '+P.materials.besi+' · '+MAT_LABEL.kristal+' '+
+  P.materials.kristal+'</div>';
+ let html=wallet;
+ if(socialTab==='mount'){
+  html+='<h3>🐎 Mount</h3><p class="v32desc">Naik mount: kecepatan gerak '+
+   '×1,6. Menyerang, memakai skill, dodge, warp, masuk dungeon, atau '+
+   'gugur membuatmu turun otomatis.</p>';
+  for(const d of MOUNT_DEFS){
+   const owned=P.mounts.owned.includes(d.id);
+   const active=P.mounts.active===d.id;
+   html+='<div class="v32row"><div style="font-size:30px">'+d.icon+'</div>'+
+    '<div style="flex:1"><b>'+d.name+'</b>'+(active?' ✅ aktif':'')+
+    '<small>'+d.desc+'</small></div>'+
+    '<button class="v32btn" data-mount="'+d.id+'">'+
+    (owned?(active?(isRiding()?'Turun':'Naik'):'Pakai')
+     :'Beli · '+(d.cur==='gold'?d.price+' gold':d.price+' 💎'))+
+    '</button></div>';}}
+ else if(socialTab==='craft'){
+  html+='<h3>⚒️ Pandai Besi — Crafting</h3><p class="v32desc">Material '+
+   'jatuh dari monster: beast → kulit, humanoid/golem → besi, '+
+   'blob/boss → kristal. Kualitas equipment hasil craft: Common 60%, '+
+   'Rare 30%, Epic 9%, Legendary 1%.</p>';
+  for(const r of CRAFT_RECIPES){
+   html+='<div class="v32row"><div style="font-size:28px">'+r.icon+'</div>'+
+    '<div style="flex:1"><b>'+r.name+'</b><small>'+r.desc+
+    '<br>Biaya: '+craftCostText(r.cost)+'</small></div>'+
+    '<button class="v32btn" data-craft="'+r.id+'"'+
+    (canAffordCraft(r)?'':' disabled')+'>Craft</button></div>';}}
+ else if(socialTab==='season'){
+  const pts=P.season.points,tier=seasonTier(pts);
+  const nextAt=Math.min(3000,(tier+1)*100);
+  html+='<h3>🏆 Season Pass — '+escHtml(P.season.month)+'</h3>'+
+   '<p class="v32desc">Poin: <b>'+pts+'</b> · Tier terbuka: <b>'+tier+
+   '/30</b>'+(tier<30?' · tier berikutnya di '+nextAt+' poin':' · MAX!')+
+   '<br>Cara dapat poin: kill +2, quest +40, dungeon +60, event dunia '+
+   '+30, daily login +50. Reset tiap bulan.</p>'+
+   '<div class="v32bar"><i style="width:'+
+   clamp((pts%100),0,100)+'%"></i></div>';
+  if(pendingSeason.points>0)
+   html+='<div class="v32note">⏳ '+pendingSeason.points+
+    ' poin aktivitas menunggu terkirim ke server…</div>';
+  html+='<div class="v32season">';
+  for(let t=1;t<=30;t++){
+   const r=seasonReward(t),claimed=P.season.claimed.includes(t);
+   const open=t<=tier;
+   html+='<div class="v32tier'+(claimed?' done':open?' open':'')+'">'+
+    '<b>Tier '+t+'</b><small>'+rewardText(r)+'</small>'+
+    '<button class="v32btn" data-season="'+t+'"'+
+    (open&&!claimed?'':' disabled')+'>'+
+    (claimed?'✅ Terkirim':open?'Klaim':'🔒 '+(t*100))+'</button></div>';}
+  html+='</div>';}
+ else if(socialTab==='guild'){
+  html+='<h3>🛡️ Guild</h3>';
+  if(!isOnline())html+=offlineNote('Guild')+
+   (P.guildCache?'<div class="v32note">Guild terakhir: '+
+    escHtml(P.guildCache.emblem||'')+' <b>'+escHtml(P.guildCache.name)+
+    '</b> (bonus EXP +'+Math.round(guildExpBonus()*100)+'%)</div>':'');
+  else if(socialState.guild){
+   const g=socialState.guild;
+   const gem=guildEmblemOf(g);
+   html+='<div class="v32row"><div style="font-size:34px;color:'+
+    escHtml(gem.color)+'">'+escHtml(gem.emoji)+'</div>'+
+    '<div style="flex:1"><b>'+escHtml(g.name)+'</b>'+
+    '<small>Level guild '+(g.level||1)+' · Bonus EXP anggota +'+
+    Math.round(guildExpBonus()*100)+'%'+
+    ((g.totalDonation!=null||g.treasury!=null)?' · Donasi 🪙 '+
+     (g.totalDonation!=null?g.totalDonation:g.treasury):'')+'</small></div>'+
+    '<button class="v32btn" id="guildLeaveBtn">Keluar</button></div>';
+   const members=Array.isArray(g.members)?g.members:[];
+   html+='<h4>👥 Anggota ('+members.length+')</h4>'+
+    (members.length?members.map(m=>{
+      const nm=typeof m==='string'?m:(m.name||m.id||'Anggota');
+      const extra=typeof m==='object'
+       ?((m.role?' · '+escHtml(m.role):'')+
+         (m.level?' · Lv'+m.level:'')+
+         (m.contribution!=null?' · kontribusi 🪙 '+m.contribution:'')):'';
+      return '<div class="v32row"><div style="flex:1">🧍 <b>'+
+       escHtml(nm)+'</b><small>'+extra+'</small></div></div>';}).join('')
+     :'<div class="v32note">Belum ada data anggota.</div>');
+   const chat=Array.isArray(g.chat)?g.chat:socialState.chat;
+   html+='<h4>💬 Chat Guild</h4><div class="v32chat">'+
+    (chat&&chat.length?chat.slice(-30).map(c=>
+      '<div><b>'+escHtml(c.fromName||c.from||c.name||'Anggota')+':</b> '+
+      escHtml(c.text||c.message||'')+'</div>').join('')
+     :'<div style="color:#9ab">Belum ada pesan.</div>')+'</div>'+
+    '<div class="v32form"><input class="v32in" id="guildChatIn" '+
+    'placeholder="Tulis pesan guild…" maxlength="200">'+
+    '<button class="v32btn" id="guildChatBtn">Kirim</button></div>'+
+    '<h4>🪙 Donasi Kas Guild</h4><div class="v32form">'+
+    '<input class="v32in" id="guildDonateIn" type="number" min="1" '+
+    'placeholder="Jumlah gold">'+
+    '<button class="v32btn" id="guildDonateBtn">Donasi</button></div>';}
+  else{
+   html+='<h4>✨ Buat Guild Baru</h4>'+
+    '<div class="v32form"><input class="v32in" id="guildNameIn" '+
+    'placeholder="Nama guild" maxlength="24"></div>'+
+    '<div class="v32form"><label>Emblem <select class="v32in" id="guildEmblemIn">'+
+    GUILD_EMBLEMS.map(e=>'<option value="'+e+'">'+e+'</option>').join('')+
+    '</select></label><label>Warna <select class="v32in" id="guildColorIn">'+
+    GUILD_COLORS.map(c=>'<option value="'+c+'" style="color:'+c+'">⬤ '+c+
+     '</option>').join('')+'</select></label>'+
+    '<button class="v32btn" id="guildCreateBtn">Buat Guild</button></div>'+
+    '<h4>📜 Daftar Guild</h4>'+
+    (socialState.guilds.length?socialState.guilds.map(g=>
+      '<div class="v32row"><div style="font-size:28px;color:'+
+      escHtml(guildEmblemOf(g).color)+'">'+
+      escHtml(guildEmblemOf(g).emoji)+'</div>'+
+      '<div style="flex:1"><b>'+escHtml(g.name)+'</b><small>Level '+
+      (g.level||1)+' · Anggota '+(g.memberCount!=null?g.memberCount:
+       (Array.isArray(g.members)?g.members.length:'?'))+'</small></div>'+
+      '<button class="v32btn" data-guildjoin="'+escHtml(g.id||g.name)+
+      '">Gabung</button></div>').join('')
+     :'<div class="v32note">Belum ada guild lain. Jadilah yang pertama!</div>');}}
+ else if(socialTab==='market'){
+  html+='<h3>🏪 Marketplace</h3><p class="v32desc">Jual-beli item antar '+
+   'pemain. Biaya pasar <b>5%</b>: penjual menerima 95% harga jual.</p>';
+  if(!isOnline())html+=offlineNote('Marketplace');
+  else{
+   html+='<h4>💰 Jual Item dari Tas</h4><div class="v32form">'+
+    '<select class="v32in" id="marketSellItem">'+
+    (P.inventory.length?P.inventory.map(it=>
+      '<option value="'+escHtml(it.uid||'')+'">'+
+      escHtml(SLOT_ICON[it.slot]+' '+it.name+plusLabel(it))+'</option>').join('')
+     :'<option value="">Tas kosong</option>')+'</select>'+
+    '<input class="v32in" id="marketSellPrice" type="number" min="1" '+
+    'placeholder="Harga gold">'+
+    '<button class="v32btn" id="marketSellBtn">Jual (fee 5%)</button></div>'+
+    '<h4>📋 Listing Pasar <button class="v32btn" id="marketRefreshBtn">'+
+    '🔄 Muat Ulang</button></h4>';
+   const listings=socialState.market||[];
+   html+=listings.length?listings.map(l=>{
+     const it=l.item||l;
+     const mine=l.mine||l.isMine||l.sellerId===ONLINE.id||l.seller===ONLINE.id;
+     const lid=l.id!=null?l.id:l.listingId;
+     return '<div class="v32row"><div style="font-size:26px">'+
+      escHtml(SLOT_ICON[it.slot]||'🎒')+'</div><div style="flex:1"><b style="color:'+
+      (RARITY[it.rarity||0]?RARITY[it.rarity||0][2]:'#fff')+'">'+
+      escHtml(it.name||'Item')+(it.plus?' +'+it.plus:'')+'</b>'+
+      '<small>Penjual: '+escHtml(l.sellerName||l.seller||l.sellerId||'?')+
+      ' · Harga 🪙 '+l.price+' gold'+
+      (mine?' · kamu terima 🪙 '+Math.floor(l.price*0.95)+' (fee 5%)':'')+
+      '</small></div>'+
+      (mine?'<button class="v32btn" data-market-cancel="'+escHtml(lid)+
+        '">Batalkan</button>'
+       :'<button class="v32btn" data-market-buy="'+escHtml(lid)+
+        '">Beli · 🪙 '+l.price+'</button>')+'</div>';}).join('')
+    :'<div class="v32note">Belum ada listing. Jual item pertamamu!</div>';}}
+ else if(socialTab==='housing'){
+  html+='<h3>🏠 Rumah di Desa Awal</h3>';
+  if(!P.housing.owned)
+   html+='<p class="v32desc">Plot tanah di timur Desa Awal (dekat rumah '+
+    'warga) seharga <b>20.000 gold</b>. Setelah dibeli, rumah + papan '+
+    'nama muncul dan halaman bisa ditata furnitur.</p>'+
+    '<div class="v32form"><button class="v32btn" id="housingBuyBtn">'+
+    '🏡 Beli Plot · 20.000 gold</button>'+
+    '<button class="v32btn" id="housingVisitBtn">📍 Lihat Plot</button></div>';
+  else{
+   html+='<p class="v32desc">Plot milikmu! Pilih furnitur dari katalog, '+
+    'lalu ketuk sel halaman 6×6 untuk memasang (harga dibayar saat '+
+    'pasang). Mode Pindah/Hapus untuk menata ulang.</p>'+
+    '<div class="v32form"><button class="v32btn" id="housingVisitBtn">'+
+    '🏠 Kunjungi Rumah</button></div><h4>🛋️ Katalog Furnitur</h4>'+
+    '<div class="v32catalog">'+FURNITURE_DEFS.map(d=>
+      '<button class="v32btn'+(selFurniture===d.id?' on':'')+
+      '" data-furniture="'+d.id+'">'+d.icon+' '+d.name+'<br><small>🪙 '+
+      d.price+'</small></button>').join('')+'</div>'+
+    '<div class="v32form">'+
+    ['place','move','remove'].map(m=>
+      '<button class="v32btn'+(housingMode===m?' on':'')+
+      '" data-housingmode="'+m+'">'+
+      (m==='place'?'📌 Pasang':m==='move'?'↔️ Pindah':'🗑️ Hapus')+
+      '</button>').join('')+'</div>'+
+    '<h4>🌿 Halaman (6×6)</h4><div class="v32grid6">';
+   for(let z=0;z<6;z++)for(let x=0;x<6;x++){
+    const f=P.housing.furniture.find(f2=>f2.x===x&&f2.z===z);
+    const d=f?furnitureDef(f.id):null;
+    const sel=movingFrom&&movingFrom.x===x&&movingFrom.z===z;
+    html+='<button class="v32cell'+(sel?' on':'')+'" data-cell="'+x+','+z+
+     '" title="'+(d?escHtml(d.name):'Sel kosong')+'">'+
+     (d?d.icon:'·')+'</button>';}
+   html+='</div>';}}
+ else if(socialTab==='online'){
+  html+='<h3>👥 Pemain Online, Party & PvP</h3>';
+  if(!isOnline())html+=offlineNote('Multiplayer (presence, party, PvP)');
+  else{
+   const invites=socialState.invites||[];
+   if(invites.length){
+    html+='<h4>✉️ Undangan Masuk</h4>'+invites.map((inv,i)=>{
+     const isPvp=inv.type==='pvp'||inv.kind==='pvp';
+     return '<div class="v32row"><div style="flex:1">'+
+      (isPvp?'⚔️ Tantangan duel PvP':'👥 Undangan party')+' dari <b>'+
+      escHtml(inv.fromName||inv.from||'Pemain')+'</b></div>'+
+      '<button class="v32btn" data-invite-accept="'+i+'">Terima</button>'+
+      '<button class="v32btn" data-invite-decline="'+i+'">Tolak</button></div>';}).join('');}
+   const pvpCh=socialState.pvp&&socialState.pvp.status==='challenge'
+    ?socialState.pvp:null;
+   if(pvpCh&&pvpCh.incoming)
+    html+='<h4>⚔️ Tantangan Duel Masuk</h4><div class="v32row">'+
+     '<div style="flex:1">Tantangan duel PvP dari <b>'+
+     escHtml(pvpCh.from||pvpCh.opponent||'Pemain')+'</b>'+
+     '<small>HP duel terpisah, menang/kalah tanpa kehilangan item</small></div>'+
+     '<button class="v32btn" id="pvpAcceptBtn">Terima</button>'+
+     '<button class="v32btn" id="pvpDeclineBtn">Tolak</button></div>';
+   else if(pvpCh)
+    html+='<div class="v32note">⚔️ Menunggu jawaban tantangan duel ke '+
+     escHtml(pvpCh.to||pvpCh.opponent||'pemain')+'…</div>';
+   const members=partyMembers();
+   html+='<h4>👥 Party</h4>'+
+    (members.length?members.map(m=>{
+      const nm=typeof m==='string'?m:(m.name||m.id||'Anggota');
+      return '<div class="v32row"><div style="flex:1">🧍 <b>'+escHtml(nm)+
+       '</b>'+(typeof m==='object'&&m.level?'<small>Lv'+m.level+'</small>':'')+
+       '</div></div>';}).join('')+
+     '<div class="v32form"><button class="v32btn" id="partyLeaveBtn">'+
+     'Keluar Party</button></div>'+
+     '<div class="v32note">EXP share: rekan party menerima 30% EXP '+
+     'dari kill anggota lain.</div>'
+     :'<div class="v32note">Belum di party. Undang pemain di dekatmu di bawah.</div>');
+   const players=(socialState.players||[]).filter(pl=>
+    String(pl.id||pl.name)!==String(ONLINE.id));
+   html+='<h4>🌐 Pemain di Sekitar ('+players.length+')</h4>'+
+    (players.length?players.map(pl=>{
+      const target=pl.id||pl.name;
+      const guild=pl.guildName||(pl.guild&&pl.guild.name)||pl.guild||'';
+      const dist=(pl.x!=null&&pl.mapId===currentMap)
+       ?Math.round(Math.hypot(pl.x-P.x,pl.z-P.z))+'m'
+       :(pl.mapId!=null?MAPS[clamp(pl.mapId|0,0,MAPS.length-1)].name:'');
+      return '<div class="v32row"><div style="flex:1">🧍 <b>'+
+       escHtml(pl.name||pl.id)+'</b> Lv'+(pl.level||1)+
+       '<small>'+escHtml(pl.job||'')+(guild?' · 🛡️ '+escHtml(guild):'')+
+       (dist?' · '+escHtml(dist):'')+'</small></div>'+
+       '<button class="v32btn" data-party-invite="'+escHtml(target)+
+       '">👥 Party</button>'+
+       '<button class="v32btn" data-pvp-challenge="'+escHtml(target)+
+       '">⚔️ PvP</button></div>';}).join('')
+     :'<div class="v32note">Tidak ada pemain lain yang terlihat. '+
+      'Presence diperbarui tiap 1,5 detik saat online.</div>');
+   if(socialState.pvp)
+    html+='<div class="v32note">⚔️ Status PvP: '+
+     escHtml(socialState.pvp.status||'aktif')+
+     ' — panel duel tampil di layar saat pertarungan berjalan. '+
+     'Menang/kalah tidak menghilangkan item.</div>';}}
+ body.innerHTML=html;
+ bindSocialBody();}
+function bindSocialBody(){
+ const body=$('socialBody');if(!body)return;
+ const q=s=>body.querySelectorAll(s);
+ q('[data-mount]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.mount;
+  if(P.mounts.owned.includes(id)&&P.mounts.active===id)toggleMount();
+  else buyMount(id);renderSocialTab();});
+ q('[data-craft]').forEach(b=>b.onclick=()=>craftItem(b.dataset.craft));
+ q('[data-season]').forEach(b=>b.onclick=()=>claimSeasonTier(+b.dataset.season));
+ const gc=$('guildCreateBtn');
+ if(gc)gc.onclick=()=>{
+  const name=($('guildNameIn').value||'').trim();
+  if(!name){showMsg('🛡️ Isi nama guild dulu');return;}
+  guildAction({action:'create',name,
+   emblem:{emoji:$('guildEmblemIn').value,color:$('guildColorIn').value}},
+   '🛡️ Guild '+name+' dibuat!');};
+ q('[data-guildjoin]').forEach(b=>b.onclick=()=>
+  guildAction({action:'join',guildId:b.dataset.guildjoin},
+   '🛡️ Berhasil gabung guild!'));
+ const gl=$('guildLeaveBtn');
+ if(gl)gl.onclick=()=>guildAction({action:'leave'},'🛡️ Keluar dari guild');
+ const gchat=$('guildChatBtn');
+ if(gchat)gchat.onclick=()=>{
+  const text=($('guildChatIn').value||'').trim();if(!text)return;
+  guildAction({action:'chat',text,message:text});};
+ const gdon=$('guildDonateBtn');
+ if(gdon)gdon.onclick=()=>{
+  const amount=Math.floor(+$('guildDonateIn').value||0);
+  if(amount<=0){showMsg('🪙 Isi jumlah donasi yang valid');return;}
+  guildAction({action:'donate',amount,gold:amount},
+   '🪙 Donasi '+amount+' gold ke kas guild terkirim');};
+ const msell=$('marketSellBtn');
+ if(msell)msell.onclick=()=>{
+  const itemUid2=$('marketSellItem').value;
+  const price=Math.floor(+$('marketSellPrice').value||0);
+  if(!itemUid2){showMsg('🏪 Pilih item dari tas dulu');return;}
+  if(price<=0){showMsg('🏪 Isi harga jual yang valid');return;}
+  marketAction({action:'list',itemUid:itemUid2,price},
+   '🏪 Item terpasang di pasar seharga '+price+' gold (fee 5% saat terjual)');};
+ const mref=$('marketRefreshBtn');
+ if(mref)mref.onclick=()=>fetchSocialState().then(()=>renderSocialTab());
+ q('[data-market-buy]').forEach(b=>b.onclick=()=>
+  marketAction({action:'buy',listingId:b.dataset.marketBuy},
+   '🏪 Pembelian berhasil! Item masuk tasmu'));
+ q('[data-market-cancel]').forEach(b=>b.onclick=()=>
+  marketAction({action:'cancel',listingId:b.dataset.marketCancel},
+   '🏪 Listing dibatalkan, item kembali ke tas'));
+ const hb=$('housingBuyBtn');if(hb)hb.onclick=buyHousingPlot;
+ const hv=$('housingVisitBtn');if(hv)hv.onclick=visitHousing;
+ q('[data-furniture]').forEach(b=>b.onclick=()=>{
+  selFurniture=b.dataset.furniture;housingMode='place';renderSocialTab();});
+ q('[data-housingmode]').forEach(b=>b.onclick=()=>{
+  housingMode=b.dataset.housingmode;movingFrom=null;renderSocialTab();});
+ q('[data-cell]').forEach(b=>b.onclick=()=>{
+  const [x,z]=b.dataset.cell.split(',').map(Number);housingCellTap(x,z);});
+ q('[data-party-invite]').forEach(b=>b.onclick=()=>
+  partyAction({action:'invite',target:b.dataset.partyInvite},
+   '👥 Undangan party terkirim'));
+ q('[data-pvp-challenge]').forEach(b=>b.onclick=()=>
+  pvpAction({action:'challenge',target:b.dataset.pvpChallenge},
+   '⚔️ Tantangan duel terkirim'));
+ q('[data-invite-accept]').forEach(b=>b.onclick=()=>{
+  const inv=socialState.invites[+b.dataset.inviteAccept];if(!inv)return;
+  const target=inv.from||inv.fromId||inv.fromName;
+  if(inv.type==='pvp'||inv.kind==='pvp')
+   pvpAction({action:'accept',target,inviteId:inv.id},'⚔️ Duel dimulai!');
+  else partyAction({action:'accept',target,inviteId:inv.id},
+   '👥 Kamu bergabung ke party');});
+ q('[data-invite-decline]').forEach(b=>b.onclick=()=>{
+  const inv=socialState.invites[+b.dataset.inviteDecline];if(!inv)return;
+  const target=inv.from||inv.fromId||inv.fromName;
+  if(inv.type==='pvp'||inv.kind==='pvp')
+   pvpAction({action:'decline',target,inviteId:inv.id},'⚔️ Tantangan ditolak');
+  else partyAction({action:'decline',target,inviteId:inv.id},
+   '👥 Undangan party ditolak');});
+ const pa=$('pvpAcceptBtn');
+ if(pa)pa.onclick=()=>pvpAction({action:'accept',
+  target:socialState.pvp&&(socialState.pvp.from||socialState.pvp.opponent)},
+  '⚔️ Duel dimulai!');
+ const pd=$('pvpDeclineBtn');
+ if(pd)pd.onclick=()=>pvpAction({action:'decline',
+  target:socialState.pvp&&(socialState.pvp.from||socialState.pvp.opponent)},
+  '⚔️ Tantangan ditolak');
+ const pl=$('partyLeaveBtn');
+ if(pl)pl.onclick=()=>partyAction({action:'leave'},'👥 Keluar dari party');}
+
+/* ---- tick v32 dari animate(): mount mengikuti pemain, interpolasi
+   pemain lain, bersihkan presence basi ---- */
+function v32Tick(dt,t){
+ if(!started||!P)return;
+ if(isRiding()){
+  if(!mountMesh||!mountMesh.visible||mountModelId!==P.mounts.active)
+   refreshMountVisual();
+  if(mountMesh){mountMesh.position.set(P.x,
+    groundHeightAt(currentMap,P.x,P.z),P.z);
+   mountMesh.rotation.y=faceAngle;
+   setLocomotion(mountMesh,playerSpeedNow,10);}}
+ const now=Date.now();
+ for(const [id,r] of [...remotePlayers]){
+  if(now-r.lastSeen>6000){if(r.mesh.parent)r.mesh.parent.remove(r.mesh);
+   remotePlayers.delete(id);continue;}
+  const k=1-Math.exp(-dt*8);
+  const ox=r.mesh.position.x,oz=r.mesh.position.z;
+  const nx=ox+(r.tx-ox)*k,nz=oz+(r.tz-oz)*k;
+  r.mesh.position.set(nx,groundHeightAt(currentMap,nx,nz),nz);
+  let da=r.tface-r.mesh.rotation.y;
+  while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;
+  r.mesh.rotation.y+=da*k;
+  const spd=dt>0?Math.hypot(nx-ox,nz-oz)/dt:0;
+  setLocomotion(r.mesh,spd,7.5);}}
+function bindV32(){
+ const sb=$('socialBtn');if(sb)sb.onclick=()=>openSocial();
+ const mb=$('mountBtn');if(mb)mb.onclick=()=>toggleMount();
+ document.querySelectorAll('#socialTabs [data-tab]').forEach(b=>
+  b.onclick=()=>{socialTab=b.dataset.tab;renderSocialTab();
+   if(isOnline()&&(socialTab==='guild'||socialTab==='market'||
+     socialTab==='online'||socialTab==='season'))
+    fetchSocialState().then(()=>renderSocialTab());});
+ const atk=$('pvpAttackBtn');
+ if(atk)atk.onclick=()=>pvpAction({action:'attack',
+  target:socialState.pvp&&(socialState.pvp.opponent||socialState.pvp.target)});
+ const sur=$('pvpSurrenderBtn');
+ if(sur)sur.onclick=()=>pvpAction({action:'surrender',
+  target:socialState.pvp&&(socialState.pvp.opponent||socialState.pvp.target)},
+  '⚔️ Kamu menyerah. Tidak ada item yang hilang.');
+ setInterval(()=>{presenceTick();},1500);
+ syncMountBtn();}
+window.__v32={version:'v32',MOUNT_DEFS,CRAFT_RECIPES,FURNITURE_DEFS,
+ HOUSING_PLOT,ensureV32,applyServerSave,flushSaveOnline,flushSeason,
+ seasonReward,seasonTier,seasonActivity,claimSeasonTier,craftItem,
+ craftLocal,rollCraftRarity,toggleMount,dismount,buyMount,isRiding,
+ mountSpeedMul,buildHousing,buyHousingPlot,visitHousing,housingCellTap,
+ presenceTick,syncRemotePlayers,clearRemotePlayers,mergeSocial,
+ fetchSocialState,openSocial,renderSocialTab,escHtml,guildExpBonus,
+ partyMembers,remotePlayers:()=>remotePlayers,
+ socialState:()=>socialState,pendingSeason:()=>pendingSeason};
+
+
 buildWorld();clock=new THREE.Clock();
-buildJobSelect();bindInput();bindV6();bindOnline();bindGacha();applyPreset();updateLoading();updateWeatherHud();
+buildJobSelect();bindInput();bindV6();bindOnline();bindGacha();bindV32();applyPreset();updateLoading();updateWeatherHud();
 ['warrior','knight','mage','cleric','skel_minion','skel_warrior','skel_mage','skel_rogue']
  .forEach(n=>loadModel(n));
 setTimeout(hideLoading,9000);
