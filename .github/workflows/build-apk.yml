@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Gradle wrapper tidak ada di repo, jadi versi Gradle dipasang eksplisit
+      # (AGP 8.5.2 butuh Gradle >= 8.7).
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Salin game (www) ke assets Android
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp -r www/. android/app/src/main/assets/
+
+      - name: Build APK debug
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arcadia-rpg-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
