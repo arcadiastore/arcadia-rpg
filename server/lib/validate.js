@@ -96,6 +96,16 @@ function validateSaveContent(save) {
     return 'gender karakter tidak sah';
   if (P.style != null && P.style !== 1 && P.style !== 2)
     return 'gaya karakter tidak sah';
+  // Level pet v30: cap 20, exp wajar (save lama tanpa field tetap sah)
+  if (P.petLevels != null) {
+    if (typeof P.petLevels !== 'object' || Array.isArray(P.petLevels))
+      return 'level pet tidak sah';
+    for (const id of Object.keys(P.petLevels)) {
+      const st = P.petLevels[id] || {};
+      if (!(st.lv >= 1 && st.lv <= 20) || !(st.exp >= 0 && st.exp < 100000))
+        return 'level pet tidak sah';
+    }
+  }
   if (P.tutQuestIdx != null &&
       (P.tutQuestIdx < 0 || P.tutQuestIdx > (QUESTS_DB.tutorialQuests || []).length))
     return 'progres quest tutorial tidak sah';

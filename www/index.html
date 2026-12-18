@@ -320,6 +320,8 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
  <div style="display:flex;flex-direction:column;gap:10px;margin:12px 0">
  <button class="ghostbtn" id="soundBtn">🔊 SFX: NYALA</button>
  <button class="ghostbtn" id="bgmBtn">🎵 BGM: NYALA</button>
+ <label id="volLabel" style="color:#dfe8ff;font-weight:600">🔊 Volume 80%</label>
+ <input type="range" id="volSlider" min="0" max="100" value="80" style="width:100%;height:36px">
  <button class="ghostbtn" id="gfxBtn">🎚️ Grafis: Medium</button>
  <button class="ghostbtn" id="tutorialBtn">📖 Tutorial</button>
  <button class="ghostbtn" id="shakeBtn">📳 Screen Shake: NYALA</button>
@@ -4546,23 +4548,23 @@ const MAPS=[
    {mob:'bandit',x:44,z:-88,n:2,r:10},{mob:'bandit',x:-30,z:-80,n:2,r:10},
    {mob:'kapten-bandit-rurik',x:-58,z:-98,n:1,r:2}],
   npcs:[
-   {id:'pemandu-lyra',name:'Pemandu Lyra',role:'Pemandu Tutorial',model:'cleric',x:4,z:56,rot:3.1,
+   {id:'pemandu-lyra',name:'Pemandu Lyra',role:'Pemandu Tutorial',model:'hero_f1',x:4,z:56,rot:3.1,
     text:'Selamat datang di Desa Awal Arcadia, Penjaga! Ikuti quest tutorial di kiri layar: bicara denganku, berlatih di padang, menyeberangi sungai, lalu warp pertamamu ke Hutan Rimbun. Jalan tanah selalu aman — tebing curam tidak bisa didaki.'},
-   {id:'mentor-warrior',name:'Mentor Warrior Bram',role:'Mentor Warrior',model:'knight',x:-24,z:44,rot:1.2,
+   {id:'mentor-warrior',name:'Mentor Warrior Bram',role:'Mentor Warrior',model:'hero_m1',x:-24,z:44,rot:1.2,
     text:'Warrior bertarung jarak dekat dengan combo dan Putaran Pedang. Dekati Slime di padang barat, serang beruntun, dan jangan lupa Dodge saat monster menyiapkan serangan.'},
-   {id:'mentor-knight',name:'Mentor Knight Seren',role:'Mentor Knight',model:'knight',x:-30,z:76,rot:0.7,
+   {id:'mentor-knight',name:'Mentor Knight Seren',role:'Mentor Knight',model:'hero_f1',x:-30,z:76,rot:0.7,
     text:'Knight adalah tembok tim: HP dan DEF besar, Block mengurangi damage. Berdiri di depan, tahan serangan, lalu balas dengan Hantaman Perisai.'},
-   {id:'mentor-mage',name:'Mentor Mage Elion',role:'Mentor Mage',model:'mage',x:30,z:76,rot:-0.7,
+   {id:'mentor-mage',name:'Mentor Mage Elion',role:'Mentor Mage',model:'hero_m1',x:30,z:76,rot:-0.7,
     text:'Mage menyerang dari jauh. Jaga jarak, pakai Nova Es untuk kelompok monster dan Bola Api untuk target tunggal. MP pulih perlahan — jangan boros.'},
-   {id:'mentor-cleric',name:'Mentor Cleric Mira',role:'Mentor Cleric',model:'cleric',x:24,z:44,rot:-1.2,
+   {id:'mentor-cleric',name:'Mentor Cleric Mira',role:'Mentor Cleric',model:'hero_f1',x:24,z:44,rot:-1.2,
     text:'Cleric menyembuhkan diri dan menghukum musuh dengan Sinar Suci. Bila HP rendah, mundur sebentar, sembuhkan, lalu kembali bertarung.'},
-   {id:'pedagang-sella',name:'Pedagang Sella',role:'Pedagang',model:'rogue',x:18,z:64,rot:-1.6,
+   {id:'pedagang-sella',name:'Pedagang Sella',role:'Pedagang',model:'hero_f2',x:18,z:64,rot:-1.6,
     text:'Item drop masuk Inventory 50 slot. Equip yang lebih kuat, jual sisanya, dan beli Potion di Item Mall. Scroll Teleport juga ada — tapi Warp portal gratis, lho!'},
-   {id:'pandai-besi-durgan',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'warrior',x:-18,z:64,rot:1.6,
+   {id:'pandai-besi-durgan',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'hero_m2',x:-18,z:64,rot:1.6,
     text:'Enchant menaikkan stat equipment sampai +5 memakai gold dan Aether Dust. Salvage item tak terpakai untuk mendapat dust. Coba enchant pertamamu di sini!'},
-   {id:'penyembuh-ana',name:'Penyembuh Ana',role:'Penyembuh',model:'cleric',x:12,z:84,rot:3.0,
+   {id:'penyembuh-ana',name:'Penyembuh Ana',role:'Penyembuh',model:'hero_f2',x:12,z:84,rot:3.0,
     text:'Duduklah sebentar, Penjaga. Kuil desa memulihkan HP dan MP-mu. Sebelum ke tepi hutan, pastikan potion cukup dan equipment terbaik sudah dipakai.'},
-   {id:'penjaga-warp-tomas',name:'Penjaga Warp Tomas',role:'Penjaga Warp',model:'knight',x:7,z:-116,rot:3.1,
+   {id:'penjaga-warp-tomas',name:'Penjaga Warp Tomas',role:'Penjaga Warp',model:'hero_m1',x:7,z:-116,rot:3.1,
     text:'Portal ini Warp ke Hutan Rimbun (level 4+). Tiap map terpisah — monster dan NPC-nya berbeda. Dekati portal lalu tekan tombol Warp, atau ketuk portalnya langsung.'}]},
  {id:1,key:'hutan-rimbun',name:'Hutan Rimbun',sub:'Hutan Serigala & Goblin',lv:[4,8],size:[220,260],
   spawn:[0,104],ground:0x3e7d3a,sky:0x7fb8d8,fog:0x9fc8b8,decor:'forest',
@@ -4573,9 +4575,9 @@ const MAPS=[
         {id:'goblin-hutan',modelKey:'mon_snake',mscale:0.75,name:'Ular Hutan',color:0x7fb069,type:'humanoid',lv:[4,8]}],
   groups:[{mob:'serigala',x:-48,z:30,n:5,r:16},{mob:'serigala',x:52,z:-34,n:5,r:16},
           {mob:'goblin-hutan',x:-44,z:-62,n:5,r:16},{mob:'goblin-hutan',x:46,z:52,n:5,r:16}],
-  npcs:[{id:'pemburu-raka',name:'Pemburu Hutan Raka',role:'Pemburu',model:'rogue',x:-16,z:88,rot:1.4,
+  npcs:[{id:'pemburu-raka',name:'Pemburu Hutan Raka',role:'Pemburu',model:'hero_m2',x:-16,z:88,rot:1.4,
     text:'Serigala dan Goblin berkeliaran di Hutan Rimbun. Aktifkan Auto Hunt kalau mau berburu sambil santai, tapi awasi HP-mu. Warp utara menuju Gurun Pasir (level 8+).'},
-        {id:'penjaga-warp-hutan',name:'Penjaga Warp Nia',role:'Penjaga Warp',model:'rogue',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-hutan',name:'Penjaga Warp Nia',role:'Penjaga Warp',model:'hero_f2',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Gurun Pasir, warp selatan kembali ke Desa Awal. Tiap map berdiri sendiri — jangan cari jalan kaki menyeberang.'}]},
  {id:2,key:'gurun-pasir',name:'Gurun Pasir',sub:'Bukit Pasir & Reruntuhan',lv:[8,13],size:[220,260],
   spawn:[0,104],ground:0xe0c078,sky:0xf2d38a,fog:0xecd9a8,decor:'desert',
@@ -4586,9 +4588,9 @@ const MAPS=[
         {id:'mumi',modelKey:'mon_cactoro',mscale:0.55,name:'Cactoro Gurun',color:0xe8dcc0,type:'humanoid',lv:[8,13]}],
   groups:[{mob:'kalajengking',x:-50,z:26,n:5,r:17},{mob:'kalajengking',x:54,z:-40,n:5,r:17},
           {mob:'mumi',x:-46,z:-66,n:5,r:16},{mob:'mumi',x:48,z:56,n:5,r:16}],
-  npcs:[{id:'pandai-besi-gurun',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'warrior',x:16,z:88,rot:-1.2,
+  npcs:[{id:'pandai-besi-gurun',name:'Pandai Besi Durgan',role:'Pandai Besi',model:'hero_m2',x:16,z:88,rot:-1.2,
     text:'Equipment Epic dan Legendary memberi bonus Crit. Boss selalu menjatuhkan Epic ke atas — buru mereka bila sudah kuat!'},
-        {id:'penjaga-warp-gurun',name:'Penjaga Warp Sari',role:'Penjaga Warp',model:'rogue',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-gurun',name:'Penjaga Warp Sari',role:'Penjaga Warp',model:'hero_f2',x:7,z:-110,rot:3.1,
     text:'Warp utara menuju Gunung Es (level 13+). Bawa potion — Golem Es keras kepala.'}]},
  {id:3,key:'gunung-es',name:'Gunung Es',sub:'Puncak Beku',lv:[13,19],size:[220,260],
   spawn:[0,104],ground:0xdff2fb,sky:0xbfe0f5,fog:0xd8ecfa,decor:'ice',
@@ -4599,9 +4601,9 @@ const MAPS=[
         {id:'golem-es',modelKey:'mon_yeti',mscale:1.35,name:'Golem Es',color:0x9fd4ef,type:'golem',lv:[13,19]}],
   groups:[{mob:'serigala-es',x:-50,z:28,n:5,r:17},{mob:'serigala-es',x:54,z:-38,n:5,r:17},
           {mob:'golem-es',x:-46,z:-64,n:5,r:16},{mob:'golem-es',x:48,z:54,n:5,r:16}],
-  npcs:[{id:'pendeta-mira',name:'Pendeta Salju Mira',role:'Pendeta',model:'cleric',x:-16,z:88,rot:2.0,
+  npcs:[{id:'pendeta-mira',name:'Pendeta Salju Mira',role:'Pendeta',model:'hero_f1',x:-16,z:88,rot:2.0,
     text:'Gunung Es dingin dan Golem Es keras. Bawa potion cukup, dan jangan ragu mundur untuk menyembuhkan diri.'},
-        {id:'penjaga-warp-es',name:'Penjaga Warp Bimo',role:'Penjaga Warp',model:'knight',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-es',name:'Penjaga Warp Bimo',role:'Penjaga Warp',model:'hero_m1',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Kastil Gelap (level 19+). Raja Iblis menunggu di sana.'}]},
  {id:4,key:'kastil-gelap',name:'Kastil Gelap',sub:'Makam & Dungeon Wave',lv:[19,25],size:[220,260],
   spawn:[0,104],ground:0x4a4458,sky:0x3a3f5c,fog:0x55506e,decor:'castle',
@@ -4614,9 +4616,9 @@ const MAPS=[
   groups:[{mob:'skeleton',x:-52,z:30,n:5,r:17},{mob:'skeleton',x:54,z:44,n:5,r:17},
           {mob:'ksatria-gelap',x:-48,z:-30,n:5,r:16},{mob:'ksatria-gelap',x:52,z:-14,n:5,r:16},
           {mob:'raja-iblis',x:0,z:-72,n:1,r:2}],
-  npcs:[{id:'ksatria-vex',name:'Ksatria Bayangan Vex',role:'Penjaga Kastil',model:'knight',x:18,z:88,rot:-2.6,
+  npcs:[{id:'ksatria-vex',name:'Ksatria Bayangan Vex',role:'Penjaga Kastil',model:'hero_m1',x:18,z:88,rot:-2.6,
     text:'Di map ini Raja Iblis menunggu, dan portal ungu di timur adalah Dungeon Wave. Ia penjaga pintu, bukan dalang sebenarnya… bersiaplah.'},
-        {id:'penjaga-warp-kastil',name:'Penjaga Warp Vex',role:'Penjaga Warp',model:'knight',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-kastil',name:'Penjaga Warp Vex',role:'Penjaga Warp',model:'hero_m1',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Rawa Terkutuk terbuka untuk level 25+. Kalahkan Raja Iblis dulu bila berani.'}]},
  {id:5,key:'rawa-terkutuk',name:'Rawa Terkutuk',sub:'Genangan Racun Vespera',lv:[25,35],size:[220,260],
   spawn:[0,104],ground:0x4d6b3a,sky:0x6d8a6a,fog:0x7d9a7a,decor:'swamp',
@@ -4630,9 +4632,9 @@ const MAPS=[
   groups:[{mob:'bog-slime',x:-52,z:34,n:5,r:17},{mob:'swamp-witch',x:54,z:20,n:5,r:16},
           {mob:'plague-toad',x:-48,z:-36,n:5,r:16},{mob:'bog-slime',x:50,z:-58,n:4,r:15},
           {mob:'ratu-lintah-vespera',x:0,z:-84,n:1,r:2}],
-  npcs:[{id:'peramal-sinta',name:'Peramal Rawa Nyai Sinta',role:'Peramal',model:'cleric',x:-16,z:88,rot:1.0,
+  npcs:[{id:'peramal-sinta',name:'Peramal Rawa Nyai Sinta',role:'Peramal',model:'hero_f1',x:-16,z:88,rot:1.0,
     text:'Ratu Lintah Vespera menyemburkan genangan racun. Saat lingkaran merah muncul di kakimu, segera menghindar!'},
-        {id:'penjaga-warp-rawa',name:'Penjaga Warp Sinta',role:'Penjaga Warp',model:'cleric',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-rawa',name:'Penjaga Warp Sinta',role:'Penjaga Warp',model:'hero_f1',x:7,z:-110,rot:3.1,
     text:'Warp utara menuju Reruntuhan Langit (level 35+).'}]},
  {id:6,key:'reruntuhan-langit',name:'Reruntuhan Langit',sub:'Pilar & Kristal Aether',lv:[35,45],size:[220,260],
   spawn:[0,104],ground:0xe9e2cf,sky:0xaedcff,fog:0xcfe8ff,decor:'sky',
@@ -4645,9 +4647,9 @@ const MAPS=[
   groups:[{mob:'wind-wisp',x:-52,z:32,n:5,r:17},{mob:'stone-gargoyle',x:54,z:18,n:5,r:16},
           {mob:'wind-wisp',x:-48,z:-40,n:5,r:16},{mob:'stone-gargoyle',x:50,z:-60,n:4,r:15},
           {mob:'archon-vaelor',x:0,z:-84,n:1,r:2}],
-  npcs:[{id:'penjaga-langit-aurel',name:'Penjaga Langit Aurel',role:'Penjaga Langit',model:'mage',x:16,z:88,rot:-0.8,
+  npcs:[{id:'penjaga-langit-aurel',name:'Penjaga Langit Aurel',role:'Penjaga Langit',model:'hero_f1',x:16,z:88,rot:-0.8,
     text:'Archon Vaelor menguasai Reruntuhan Langit. Equipment terbaik jatuh dari monster level tinggi di sini.'},
-        {id:'penjaga-warp-langit',name:'Penjaga Warp Aurel',role:'Penjaga Warp',model:'mage',x:7,z:-110,rot:3.1,
+        {id:'penjaga-warp-langit',name:'Penjaga Warp Aurel',role:'Penjaga Warp',model:'hero_f1',x:7,z:-110,rot:3.1,
     text:'Warp utara ke Kawah Abadi (level 45+). Malakor menanti di ujung kawah.'}]},
  {id:7,key:'kawah-abadi',name:'Kawah Abadi',sub:'Sarang Malakor',lv:[45,60],size:[220,260],
   spawn:[0,104],ground:0x3d2b2b,sky:0x5c2e2e,fog:0x6e4038,decor:'lava',
@@ -4660,7 +4662,7 @@ const MAPS=[
   groups:[{mob:'magma-imp',x:-52,z:34,n:5,r:17},{mob:'obsidian-golem',x:54,z:16,n:5,r:16},
           {mob:'void-stalker',x:-48,z:-38,n:5,r:16},{mob:'magma-imp',x:50,z:-58,n:4,r:15},
           {mob:'malakor',x:0,z:-86,n:1,r:2}],
-  npcs:[{id:'jiwa-malphas',name:'Jiwa Terkutuk Malphas',role:'Jiwa Terkutuk',model:'rogue',x:-18,z:88,rot:2.4,
+  npcs:[{id:'jiwa-malphas',name:'Jiwa Terkutuk Malphas',role:'Jiwa Terkutuk',model:'hero_m2',x:-18,z:88,rot:2.4,
     text:'Malakor sang Arsitek Miasma ada di ujung kawah. Di bawah separuh nyawanya ia mengamuk — simpan skill signature-mu untuk fase itu!'}]}
 ];
 const ZONES=MAPS; // alias kompatibilitas kode lama
@@ -4717,7 +4719,7 @@ function newPlayer(job,gender,style){
  const j=JOBS[job];
  return {job,gender:gender==='female'?'female':'male',style:style===2?2:1,job2:null,level:1,exp:0,gold:200,gems:5,dust:0,potions:5,
   hp:j.hp,mp:j.mp,x:MAPS[0].spawn[0],z:MAPS[0].spawn[1],face:Math.PI,zone:0,mapId:0,settings:null,questIdx:0,questProg:0,tutQuestIdx:0,tutQuestProg:0,kills:0,
-  inventory:[],invCap:50,invExpansions:0,pet:null,ownedPets:[],tutorialDone:false,
+  inventory:[],invCap:50,invExpansions:0,pet:null,ownedPets:[],petLevels:{},tutorialDone:false,
   stats:{kills:0,bossKills:0,goldTotal:0,quests:0,enchants:0,maxLevel:1,dungeonClears:0,salvages:0},
   achClaimed:[],achNotified:[],daily:{last:'',streak:0},gacha:{pity:0,history:[],pulls:0},lastSeen:Date.now(),
   equipment:{Hat:null,Tshirt:null,Bottom:null,Shoes:null,WeaponR:null,WeaponL:null,Acc:null,Wings:null}};
@@ -4731,14 +4733,14 @@ function eqBonus(){const b={atk:0,def:0,hp:0,crit:0,speed:0,regen:0};
  return b;}
 function stats(){const j=JOBS[P.job],b=eqBonus(),lv=P.level-1;
  let atk=j.atk+lv*4+b.atk,def=j.def+lv*1.6+b.def,maxhp=j.hp+lv*45+b.hp,maxmp=j.mp+lv*14;
- const pd=typeof petDef==='function'&&P.pet?petDef():null;
- if(pd){atk*=1+(pd.atk||0);maxhp*=1+(pd.hp||0);}
+ const pd=typeof petBonus==='function'&&P.pet?petBonus():null;
+ if(pd){atk*=1+pd.atk;maxhp*=1+pd.hp;}
  if(P.job2){atk*=1.35;def*=1.2;maxhp*=1.2;}
  if(P.job2==='Berserker')atk*=1+(1-P.hp/maxhp)*0.6;
  if(P.job2==='Gladiator'){def*=1.15;}
  return {atk,def,maxhp:Math.round(maxhp),maxmp:Math.round(maxmp),
-  speedMul:1+Math.min(0.35,b.speed),regen:b.regen,
-  crit:0.08+b.crit+(P.job2==='Gladiator'?0.08:0)+(P.job2==='Archmage'?0.12:0),range:j.range};}
+  speedMul:1+Math.min(0.35,b.speed+(pd?pd.speed:0)),regen:b.regen+(pd?pd.regen:0),
+  crit:0.08+b.crit+(pd?pd.crit:0)+(P.job2==='Gladiator'?0.08:0)+(P.job2==='Archmage'?0.12:0),range:j.range};}
 function expNeed(){return Math.round(80*Math.pow(P.level,1.55));}
 /* Map aktif: koordinat lokal, zona = map yang sedang dimuat (bukan dari x). */
 let currentMap=0,mapGroup=null,mapColliders=[],warpPortals=[],nearWarp=null,mapLoading=false;
@@ -6301,7 +6303,7 @@ function spawnNPCs(){
   const mark=q&&q.type==='talk'&&q.npc===d.id?'❗ ':'';
   g.add(nameSprite(mark+d.name));
   mapGroup.add(g);
-  attachModel(g,d.model,1.12,null);
+  attachModel(g,d.model,(d.model==='hero_m2'||d.model==='hero_f2')?0.45:1.12,null); // v30 NPC Quaternius selaras hero
   npcs.push({def:d,mesh:g,x:d.x,z:d.z,y});
   mapColliders.push({x:d.x,z:d.z,r:0.55});
  }
@@ -6385,30 +6387,42 @@ function placeBuildings(mapId){
  }
 }
 /* ---- efek 3D: partikel, cincin, pilar cahaya ---- */
+/* v30 pooling: geometri/material/vel partikel dipakai ulang (maks 96 titik),
+   tanpa alokasi BufferGeometry/PointsMaterial baru tiap burst. */
+const _particlePool=[];
 function burst(x,y,z,color,n,speed,up,life,size){
- if(particles.length>48){const o=particles.shift();scene.remove(o.pts);o.pts.geometry.dispose();o.pts.material.dispose();}
+ n=Math.min(n||24,96);
+ if(particles.length>48){const o=particles.shift();scene.remove(o.pts);_particlePool.push(o);}
  y=(y||0)+groundHeightAt(currentMap,x,z);
- const geo=new THREE.BufferGeometry();
- const pos=new Float32Array(n*3),vel=[];
- for(let i=0;i<n;i++){pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;
+ let p=_particlePool.pop();
+ if(!p){
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(96*3),3));
+  const pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,
+   size:0.42,transparent:true,opacity:1,depthWrite:false}));
+  p={pts,vel:new Float32Array(96*3),t:0,life:0.75,n:0};}
+ const pos=p.pts.geometry.attributes.position.array,vel=p.vel;
+ for(let i=0;i<n;i++){const o=i*3;pos[o]=x;pos[o+1]=y;pos[o+2]=z;
   const a=Math.random()*6.28,r=(0.3+Math.random()*0.7)*(speed||7);
-  vel.push([Math.cos(a)*r,Math.random()*(up||6),Math.sin(a)*r]);}
- geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
- const pts=new THREE.Points(geo,new THREE.PointsMaterial({color,
-  size:size||0.42,transparent:true,opacity:1,depthWrite:false}));
- scene.add(pts);
- particles.push({pts,vel,t:0,life:life||0.75});
+  vel[o]=Math.cos(a)*r;vel[o+1]=Math.random()*(up||6);vel[o+2]=Math.sin(a)*r;}
+ p.n=n;p.t=0;p.life=life||0.75;
+ p.pts.geometry.setDrawRange(0,n);
+ p.pts.geometry.attributes.position.needsUpdate=true;
+ if(p.pts.material.color&&p.pts.material.color.setHex)p.pts.material.color.setHex(color);
+ else if(p.pts.material.color!=null)p.pts.material.color=color;
+ p.pts.material.size=size||0.42;p.pts.material.opacity=1;
+ scene.add(p.pts);particles.push(p);
 }
-function updateFx(dt){
+function updateFx(dt){updateFloaters(dt);
  for(let pi=particles.length-1;pi>=0;pi--){const p=particles[pi];p.t+=dt;
   const pos=p.pts.geometry.attributes.position,arr=pos.array,vel=p.vel;
-  for(let i=0;i<vel.length;i++){const v=vel[i],o=i*3;
-   arr[o]+=v[0]*dt;arr[o+1]+=v[1]*dt;arr[o+2]+=v[2]*dt;v[1]-=13*dt;
+  for(let i=0;i<p.n;i++){const o=i*3;
+   arr[o]+=vel[o]*dt;arr[o+1]+=vel[o+1]*dt;arr[o+2]+=vel[o+2]*dt;vel[o+1]-=13*dt;
    const gy=groundHeightAt(currentMap,arr[o],arr[o+2])+0.08;
    if(arr[o+1]<gy)arr[o+1]=gy;}
   pos.needsUpdate=true;
   p.pts.material.opacity=Math.max(0,1-p.t/p.life);
-  if(p.t>=p.life){scene.remove(p.pts);p.pts.geometry.dispose();p.pts.material.dispose();
+  if(p.t>=p.life){scene.remove(p.pts);_particlePool.push(p); // kembali ke pool
    particles[pi]=particles[particles.length-1];particles.pop();}}
  for(let fi=fxList.length-1;fi>=0;fi--){const f=fxList[fi];f.t+=dt;const k=f.t/f.life;
   if(f.kind==='ring'){const r=f.r0+(f.r1-f.r0)*k;
@@ -6469,7 +6483,9 @@ function spawnMonster(zi,forceBoss,group){
   atk:Math.round((40+8*(lv-1)+0.9*(lv-1)*(lv-1))*(boss?(def.miniBoss?1.8:2.2):1)),
   def:Math.round(lv*1.1),exp:Math.round((14+1.7*(lv-1))*(boss?(def.miniBoss?7:14):1)),
   gold:Math.round(rnd(6,16)*(1+0.15*(lv-1))*(boss?(def.miniBoss?11:22):1)),
-  speed:boss?3.4:2.6,atkCd:0,hop:rnd(0,6),stun:0,aoeCd:6,phase2:false,dead:false};
+  speed:boss?3.4:2.6,atkCd:0,hop:rnd(0,6),stun:0,aoeCd:6,phase2:false,dead:false,
+  chargeCd:rnd(5,8),chargeWindup:0,chargeT:0,chargeDx:0,chargeDz:0,chargeHit:false,
+  summoned:false,enraged:false};
  m.hp=m.maxhp;monsters.push(m);return m;
 }
 function spawnAll(){
@@ -6513,17 +6529,19 @@ function makeItem(lv,minRarity){
  it.power=it.atk*2+it.def*1.6+it.hp*0.15+it.crit*300+it.speed*400+it.regen*4;
  return it;
 }
+const _lootGemGeo=new THREE.OctahedronGeometry(0.55);
+const _lootBeamGeo=new THREE.CylinderGeometry(0.16,0.42,4.2,10,1,true);
+const _lootMats=RARITY.map(r=>new THREE.MeshBasicMaterial({color:r[1]}));
+const _lootBeamMats=RARITY.map(r=>new THREE.MeshBasicMaterial({color:r[1],
+ transparent:true,opacity:0.4,side:THREE.DoubleSide,depthWrite:false}));
 function dropLoot(m){
  const guaranteed=m.boss;
  if(!guaranteed&&Math.random()>0.24)return;
  const it=makeItem(m.lv,guaranteed?2:null);
  const g=new THREE.Group();
- const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.55),
-  new THREE.MeshBasicMaterial({color:RARITY[it.rarity][1]}));
+ const gem=new THREE.Mesh(_lootGemGeo,_lootMats[it.rarity]);
  gem.position.y=0.9;g.add(gem);
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.42,4.2,10,1,true),
-  new THREE.MeshBasicMaterial({color:RARITY[it.rarity][1],transparent:true,opacity:0.4,
-   side:THREE.DoubleSide,depthWrite:false}));
+ const beam=new THREE.Mesh(_lootBeamGeo,_lootBeamMats[it.rarity]);
  beam.position.y=2.1;g.add(beam);g.add(blobShadow(0.6));
  g.position.set(m.x+rnd(-1.5,1.5),0,m.z+rnd(-1.5,1.5));
  g.position.y=groundHeightAt(currentMap,g.position.x,g.position.z);mapGroup.add(g);
@@ -6544,24 +6562,36 @@ let nowT=0,hitStopT=0,shakeAmp=0,shakeOn=true,soundOn=true;
 let comboIdx=0,comboT=0,dodgeT=0,dodgeCd=0,iframeT=0,jumpT=0,jumpY=0,blocking=false,castT=0,castDur=0;
 let pVel={x:0,z:0},playerSpeedNow=0,curTarget=null,hitStunCd=0;
 function addShake(a){if(shakeOn)shakeAmp=Math.min(0.28,Math.max(shakeAmp,a));}
-let AC=null;
+let AC=null,masterGain=null;
+function audioVolume(){const v=(typeof SETTINGS!=='undefined'&&SETTINGS.volume!=null)?SETTINGS.volume:0.8;
+ return clamp(v,0,1);}
 function audioInit(){if(AC){if(AC.resume)AC.resume();return;}
- try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
+ try{AC=new (window.AudioContext||window.webkitAudioContext)();
+  masterGain=AC.createGain();masterGain.gain.value=audioVolume();
+  masterGain.connect(AC.destination);}catch(e){AC=null;}}
+function audioDest(){return masterGain||AC.destination;}
+function setAudioVolume(v){if(typeof SETTINGS!=='undefined'){SETTINGS.volume=clamp(v,0,1);saveSettings();}
+ if(masterGain)masterGain.gain.value=audioVolume();
+ const sl=$('volSlider');if(sl)sl.value=Math.round(audioVolume()*100);
+ const vl=$('volLabel');if(vl)vl.textContent='🔊 Volume '+Math.round(audioVolume()*100)+'%';}
 function tone(f0,f1,dur,type,vol){if(!soundOn||!AC)return;
  const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
  const v=1+(Math.random()*0.16-0.08);
  o.type=type||'sine';o.frequency.setValueAtTime(f0*v,t);
  o.frequency.exponentialRampToValueAtTime(Math.max(30,f1*v),t+dur);
  g.gain.setValueAtTime(vol||0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
- o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.02);}
+ o.connect(g);g.connect(audioDest());o.start(t);o.stop(t+dur+0.02);}
+let _noiseBuf=null;
 function noiseHit(dur,vol,fc){if(!soundOn||!AC)return;
- const t=AC.currentTime,len=Math.floor(AC.sampleRate*dur);
- const buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
- for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const t=AC.currentTime;
+ if(!_noiseBuf){const len=Math.floor(AC.sampleRate*0.5);
+  _noiseBuf=AC.createBuffer(1,len,AC.sampleRate);const d=_noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);}
+ const buf=_noiseBuf;
  const src=AC.createBufferSource();src.buffer=buf;
  const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=(fc||900)*(1+(Math.random()*0.2-0.1));
  const g=AC.createGain();g.gain.value=vol||0.15;
- src.connect(f);f.connect(g);g.connect(AC.destination);src.start(t);}
+ src.connect(f);f.connect(g);g.connect(audioDest());src.start(t);}
 const SFX={whoosh(){noiseHit(0.14,0.10,1400);},spell(){tone(700,1800,0.28,'sine',0.08);},
  thump(){tone(140,55,0.16,'sine',0.20);noiseHit(0.08,0.12,400);},
  crit(){tone(1500,2400,0.16,'triangle',0.14);},
@@ -6591,17 +6621,25 @@ function weaponTrail(color){if(!playerMesh)return;
 let cds=[0,0,0],atkTimer=0,swingT=0,shake=0,elixirT=0;
 const SKILL_CD=[6,9,14],SKILL_MP=[14,22,34];
 const _floaterV=(typeof THREE!=='undefined')?new THREE.Vector3():null;
+const _floaterPool=[],_floatersActive=[];
 function floater(worldPos,text,color,size){
  const v=_floaterV.set(worldPos.x,groundHeightAt(currentMap,worldPos.x,worldPos.z)+3.2,worldPos.z).project(camera);
  if(v.z>1)return;
- const el=document.createElement('div');el.className='floater'+((size||0)>=26?' crit':'');el.textContent=text;
+ let el=_floaterPool.pop();
+ if(!el){el=document.createElement('div');document.body.appendChild(el);}
+ el.className='floater'+((size||0)>=26?' crit':'');el.textContent=text;
+ el.style.display='block';el.style.marginTop='0px';el.style.opacity='1';
  el.style.left=((v.x*0.5+0.5)*innerWidth)+'px';
  el.style.top=((-v.y*0.5+0.5)*innerHeight)+'px';
  el.style.color=color||'#fff';el.style.fontSize=(size||17)+'px';
- document.body.appendChild(el);
- let y=0;const iv=setInterval(()=>{y+=2.6;el.style.marginTop=(-y)+'px';
-  el.style.opacity=String(Math.max(0,1-y/78));if(y>78){clearInterval(iv);el.remove();}},28);
+ _floatersActive.push({el,y:0});
 }
+function updateFloaters(dt){ // dipanggil dari updateFx, tanpa timer per floater
+ for(let i=_floatersActive.length-1;i>=0;i--){const f=_floatersActive[i];
+  f.y+=92*dt;f.el.style.marginTop=(-f.y)+'px';
+  f.el.style.opacity=String(Math.max(0,1-f.y/78));
+  if(f.y>78){f.el.style.display='none';_floaterPool.push(f.el);
+   _floatersActive[i]=_floatersActive[_floatersActive.length-1];_floatersActive.pop();}}}
 function nearestMonster(maxD){
  let best=null,bd=maxD||1e9;
  for(const m of monsters){if(m.dead)continue;const d=dist2(P,m);
@@ -6641,7 +6679,8 @@ function killMonster(m){
  let exp=m.exp*(day===3||day===6?1.5:1)*(elixirT>0?1.5:1);
  if(P.job2==='Necromancer')exp*=1.15;
  let gold=m.gold*(day===1||day===4?2:1);
- const pdGold=petDef();if(pdGold&&pdGold.gold)gold=Math.round(gold*(1+pdGold.gold));
+ const pdGold=petBonus();if(pdGold&&pdGold.gold)gold=Math.round(gold*(1+pdGold.gold));
+ gainPetExp(Math.max(1,Math.round(m.exp*0.2)));
  P.gold+=gold;P.stats.goldTotal+=gold;
  let dust=irnd(1,3)*(day===0?3:1);P.dust+=dust;
  if(m.boss){P.gems+=irnd(3,7);addShake(0.25);hitStopT=Math.max(hitStopT,0.065);
@@ -6970,13 +7009,39 @@ function updateAuto(dt){
 function updateMonsters(dt,t){
  for(const m of monsters){if(m.dead)continue;
   m.atkCd-=dt;m.aoeCd-=dt;if(m.castT>0)m.castT-=dt;
-  if(m.boss&&!m.phase2&&m.hp<m.maxhp*0.5&&m.name.indexOf('Malakor')===0){
-   m.phase2=true;m.atk*=1.45;m.speed*=1.35;shake=0.6;
-   showMsg('🌋 Malakor Fase 2! Arena membara!');}
+  if(m.boss&&!m.summoned&&m.hp<m.maxhp*0.5){ // v30: summon minion HP 50% semua boss
+   m.summoned=true;m.phase2=true;
+   showMsg('👹 '+m.name+' memanggil bala bantuan!');
+   ringFx(m.x,m.z,6,0xa63dff);SFX.spell();
+   const pool=MAPS[currentMap].mobs.filter(x=>!x.boss);
+   for(let k=0;k<2&&pool.length;k++){
+    const sm=spawnMonster(currentMap,false,{mob:pool[k%pool.length].id,
+     x:m.x+(k?5:-5),z:m.z+3,n:1,r:1});
+    sm.dungeon=!!m.dungeon;sm.summonedBy=m.id;sm.aggro=true;
+    sm.maxhp=sm.hp=Math.round(sm.maxhp*0.7);sm.atk=Math.round(sm.atk*0.8);
+    if(m.dungeon)dungeon.alive++;}}
+  if(m.boss&&!m.enraged&&m.hp<m.maxhp*0.25){ // enrage HP 25%
+   m.enraged=true;m.atk*=1.3;m.speed*=1.3;m.aoeCd=Math.min(m.aoeCd,2.5);shake=0.5;
+   showMsg('🔥 '+m.name+' ENRAGE! Serangan & kecepatan naik — selesaikan cepat!');
+   burst(m.x,1.6,m.z,0xff3d00,50,8,9,0.9,0.45);addShake(0.2);}
   const d=dist2(P,m);let mSpeed=0;
   if(m.kx||m.kz){tryMoveEntity(m,(m.kx||0)*dt,(m.kz||0)*dt);
    m.kx*=Math.max(0,1-dt*9);m.kz*=Math.max(0,1-dt*9);}
-  if(m.windup>0){m.windup-=dt;
+  if(m.boss)m.chargeCd-=dt;
+  if(m.chargeWindup>0){m.chargeWindup-=dt;mSpeed=0;
+   if(m.chargeWindup<=0){m.chargeT=0.45;m.chargeHit=false;
+    const cd=Math.max(dist2(P,m),0.01);
+    m.chargeDx=(P.x-m.x)/cd;m.chargeDz=(P.z-m.z)/cd;SFX.whoosh();}}
+  else if(m.chargeT>0){m.chargeT-=dt;mSpeed=26;
+   tryMoveEntity(m,m.chargeDx*26*dt,m.chargeDz*26*dt);
+   burst(m.x,0.5,m.z,0xff9100,2,2,3,0.4,0.36);
+   if(!m.chargeHit&&dist2(P,m)<3.4){m.chargeHit=true;hurtPlayer(m.atk*1.4,m);}}
+  else if(m.boss&&m.chargeCd<=0&&d>8&&d<22&&m.stun<=0&&!(m.windup>0)){
+   m.chargeCd=m.enraged?6:9;m.chargeWindup=0.85;curTarget=m;
+   ringFx(m.x,m.z,3.6,0xff1744);
+   showMsg('⚠️ '+m.name+' bersiap CHARGE — menyingkir dari jalurnya!');
+   playAnim(m.mesh,['Taunt','Idle_Combat'],{tier:TIER.combat,fade:0.1});}
+  else if(m.windup>0){m.windup-=dt;
    if(m.windup<=0){curTarget=m;
     playAnim(m.mesh,m.boss?['2H_Melee_Attack_Chop','1H_Melee_Attack_Jump_Chop']
      :['1H_Melee_Attack_Chop','1H_Melee_Attack_Slice_Diagonal','1H_Melee_Attack_Stab'],
@@ -7007,7 +7072,7 @@ function updateMonsters(dt,t){
   if(m.boss&&d<30&&m.aoeCd<=0){m.aoeCd=7;m.castT=1.15;m.castMax=1.15;curTarget=m;
    const tx=P.x,tz=P.z,r=m.name.indexOf('Vespera')>=0?7:5.5;
    ringFx(tx,tz,r,0xff1744);showMsg('⚠️ '+m.name+' menyerang area — menghindar!');
-   setTimeout(()=>{if(started&&Math.hypot(P.x-tx,P.z-tz)<=r)hurtPlayer(m.atk*1.7,m);
+   setTimeout(()=>{if(started&&!m.dead&&Math.hypot(P.x-tx,P.z-tz)<=r)hurtPlayer(m.atk*1.5,m);
     ringFx(tx,tz,r,0xff9100);},1150);}
   if(P.job2==='Dark Knight'&&d<7)m.hp-=stats().atk*0.12*dt,
    (m.hp<=0&&!m.dead)&&killMonster(m);
@@ -7180,13 +7245,14 @@ function itemStats(it){return (SLOT_LABEL[it.slot]||it.slot)+' · ATK +'+it.atk+
 function renderInventory(){
  $('invCap').textContent='('+P.inventory.length+'/'+P.invCap+' slot)';
  const pet=P.pet&&typeof petDef==='function'?petDef():null;
+ const petLv=pet?petState(pet.id).lv:0;
  $('eqRow').innerHTML=SLOTS.map(s=>{const it=P.equipment[s];
   return '<div class="eqslot'+(it?' filled':'')+'" data-eq="'+s+'" style="cursor:pointer"><div style="font-size:22px">'+SLOT_ICON[s]+'</div><b>'+SLOT_LABEL[s]+'</b><br>'+
    (it?'<span style="color:'+RARITY[it.rarity][2]+'">'+it.name+plusLabel(it)+'</span>'+
     '<small>👁️ '+eqVisualDesc(it)+'</small><small>ketuk: lepas / enchant</small>'
     :'<span style="color:#889">— kosong —</span><small>ketuk: cari di tas</small>')+'</div>';}).join('')
   +'<div class="eqslot'+(pet?' filled':'')+'" data-eq="Pet" style="cursor:pointer"><div style="font-size:22px">'+(pet?pet.icon:SLOT_ICON.Pet)+'</div><b>Pet</b><br>'+
-   (pet?'<span style="color:#8aff9a">'+pet.name+'</span><small>'+pet.desc+'</small><small>ketuk: ganti di Mall</small>'
+   (pet?'<span style="color:#8aff9a">'+pet.name+' Lv'+petLv+'</span><small>'+pet.desc+' + pasif</small><small>ketuk: ganti pet di Mall</small>'
     :'<span style="color:#889">— kosong —</span><small>ketuk: beli di Item Mall</small>')+'</div>';
  document.querySelectorAll('#eqRow .eqslot').forEach(el=>{
   el.onclick=()=>{const slot=el.dataset.eq;
@@ -7283,13 +7349,17 @@ function renderMall(){
    price:'200 gold',can:P.gold>=200,buy(){P.gold-=200;closePanel('mallPanel');renderTeleport();openPanel('telePanel');}},
   ...PETS.map(pet=>{const owned=P.ownedPets.includes(pet.id),active=P.pet===pet.id;
    const priceTxt=pet.cur==='gold'?pet.price+' gold':pet.price+' 💎';
-   return{icon:pet.icon,name:'Pet: '+pet.name+(active?' ✅ aktif':owned?' (dimiliki)':''),
-    desc:'Pet kristal melayang mengikuti kamu. Bonus: '+pet.desc+'.',
+   const pst=owned?petState(pet.id):null;
+   return{icon:pet.icon,name:'Pet: '+pet.name+(pst?' Lv'+pst.lv:'')+(active?' ✅ aktif':owned?' (dimiliki)':''),
+    desc:'Bonus: '+pet.desc+' (tumbuh tiap level pet, cap 20). '+
+     (pet.id==='kristal'?'Pasif: Crit naik per level.':pet.id==='api'?'Pasif: Regen HP per detik.':'Pasif: Speed gerak.')+
+     (pst&&pst.lv<20?' EXP pet '+pst.exp+'/'+petExpNeed(pst.lv)+'.':''),
     price:owned?(active?'Aktif':'Pakai'):priceTxt,
     can:!active&&(owned||(pet.cur==='gold'?P.gold>=pet.price:P.gems>=pet.price)),
     buy(){if(!owned){if(pet.cur==='gold')P.gold-=pet.price;else P.gems-=pet.price;
       P.ownedPets.push(pet.id);}
-     P.pet=pet.id;spawnPet();showMsg(pet.icon+' Pet '+pet.name+' aktif! Bonus '+pet.desc);}};}),
+     P.pet=pet.id;petState(pet.id);spawnPet();
+     showMsg(pet.icon+' Pet '+pet.name+' Lv'+petState(pet.id).lv+' aktif! Bonus '+pet.desc);}};}),
   {icon:'💎',name:'Kantong Permata',desc:'Tukar gold menjadi 5 permata.',
    price:'1000 gold',can:P.gold>=1000,buy(){P.gold-=1000;P.gems+=5;showMsg('💎 +5 Permata');}}
  ];
@@ -7809,7 +7879,7 @@ function animate(){
 
 /* ================= v6: DAILY / ACHIEVEMENT / TUTORIAL / GRAFIS / BGM / ENCHANT / PET / DUNGEON ================= */
 const SETTINGS_KEY='arcadia-rpg-settings-v1';
-let SETTINGS={gfx:'medium',bgm:true,sfx:true};
+let SETTINGS={gfx:'medium',bgm:true,sfx:true,volume:0.8};
 try{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY));if(s)SETTINGS=Object.assign(SETTINGS,s);}catch(e){}
 soundOn=SETTINGS.sfx!==false;
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(SETTINGS));}catch(e){}
@@ -7843,6 +7913,9 @@ function ensureV6(p){
  p.achNotified=Array.isArray(p.achNotified)?p.achNotified:[];
  p.daily=Object.assign({last:'',streak:0},p.daily||{});
  p.pet=p.pet||null;p.ownedPets=Array.isArray(p.ownedPets)?p.ownedPets:[];
+ p.petLevels=(p.petLevels&&typeof p.petLevels==='object')?p.petLevels:{};
+ for(const id of p.ownedPets){const st=p.petLevels[id]||{};
+  p.petLevels[id]={lv:clamp(st.lv|0||1,1,20),exp:Math.max(0,st.exp|0||0)};}
  p.tutorialDone=!!p.tutorialDone;
  p.tutQuestIdx=clamp(p.tutQuestIdx|0,0,TUTORIAL_QUESTS.length);
  p.tutQuestProg=Math.max(0,p.tutQuestProg|0);
@@ -7963,28 +8036,38 @@ function applyPreset(){
  const b=$('gfxBtn');if(b)b.textContent='🎚️ Grafis: '+pr.label;
  saveSettings();}
 
-/* ---- BGM synth per suasana ---- */
+/* ---- BGM prosedural: progresi akor + melodi + bass per suasana (v30) ---- */
 let bgmTimer=0,bgmStep=0;
-const BGM_CALM=[261.6,293.7,329.6,392,440,523.3,440,392];
-const BGM_TENSE=[220,233.1,261.6,311.1,220,196,233.1,174.6];
+/* Akor dalam semitone dari root; melodi indeks nada pentatonik di atas akor. */
+const BGM_PROG={
+ calm:{chords:[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17]], // Cmaj7 Am7 Fmaj7 G7
+  mel:[7,11,12,11,9,7,4,7, 9,12,16,12,11,9,7,4],root:261.6,wave:'triangle',vol:0.020},
+ tense:{chords:[[0,3,7,10],[8,12,15,19],[5,8,12,15],[7,10,14,17]], // Am7 Fmaj7 Dm7 E7-ish
+  mel:[12,10,7,10,12,15,12,10, 8,10,12,10,7,3,7,10],root:220,wave:'sawtooth',vol:0.011}};
+function bgmNote(freq,dur,type,vol,when){
+ const t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(vol,t);
+ g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ o.connect(g);g.connect(audioDest());o.start(t);o.stop(t+dur+0.05);}
 function bgmTick(dt){
  if(!SETTINGS.bgm||!AC||!started)return;
  bgmTimer-=dt;if(bgmTimer>0)return;
  const music=MAPS[currentMap].music||{mode:'calm',tempo:0.46,base:1};
  const tense=dungeon.active||music.mode==='tense';
+ const P2=tense?BGM_PROG.tense:BGM_PROG.calm;
  bgmTimer=music.tempo;
- const scale=tense?BGM_TENSE:BGM_CALM;
- const f=scale[bgmStep%scale.length]*(music.base||1);
+ const bar=Math.floor(bgmStep/8)%4,beat=bgmStep%8;
+ const root=P2.root*(music.base||1),chord=P2.chords[bar];
+ const semi=n=>root*Math.pow(2,n/12);
+ if(beat===0){ // pad akor + bass root
+  for(const n of chord)bgmNote(semi(n),music.tempo*8,'sine',P2.vol*0.55);
+  bgmNote(semi(chord[0]-12),music.tempo*4,'sine',P2.vol*1.5);}
+ if(beat===4)bgmNote(semi(chord[2]-12),music.tempo*3,'sine',P2.vol*1.1); // bass kelima
+ const mel=P2.mel[bgmStep%P2.mel.length];
+ if(mel!=null&&bgmStep%2===0)bgmNote(semi(mel+12),music.tempo*1.8,P2.wave,P2.vol*1.25);
  bgmStep++;
- const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
- o.type=tense?'sawtooth':'triangle';o.frequency.value=f;
- g.gain.setValueAtTime(tense?0.016:0.028,t);
- g.gain.exponentialRampToValueAtTime(0.001,t+(tense?0.3:0.85));
- o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.9);
- if(bgmStep%4===0){const o2=AC.createOscillator(),g2=AC.createGain();
-  o2.type='sine';o2.frequency.value=f/2;
-  g2.gain.setValueAtTime(0.03,t);g2.gain.exponentialRampToValueAtTime(0.001,t+1.4);
-  o2.connect(g2);g2.connect(AC.destination);o2.start(t);o2.stop(t+1.45);}}
+}
 
 /* ---- enchant & salvage ---- */
 const ENCHANT_CHANCE=[1,0.85,0.70,0.55,0.40];
@@ -8023,6 +8106,24 @@ const PETS=[
  {id:'emas',icon:'👑',name:'Kristal Emas',color:0xffd75e,price:40,cur:'gems',
   desc:'Gold +20% · HP +10%',atk:0,hp:0.10,gold:0.20}];
 function petDef(){return PETS.find(p=>p.id===P.pet)||null;}
+/* v30 pet: level per pet (cap 20), bonus tumbuh + pasif khas tiap pet. */
+function petState(id){if(!P.petLevels)P.petLevels={};
+ if(!P.petLevels[id])P.petLevels[id]={lv:1,exp:0};return P.petLevels[id];}
+function petExpNeed(lv){return Math.round(40*Math.pow(lv,1.3));}
+function petBonus(){const d=petDef();if(!d)return null;
+ const lv=petState(d.id).lv,k=1+(lv-1)*0.12;
+ return {def:d,lv,atk:(d.atk||0)*k,hp:(d.hp||0)*k,gold:(d.gold||0)*k,
+  crit:d.id==='kristal'?0.02+lv*0.002:0,          // pasif Kristal: crit
+  regen:d.id==='api'?0.6+lv*0.25:0,               // pasif Roh Api: regen HP/dtk
+  speed:d.id==='emas'?0.02+lv*0.002:0};}          // pasif Emas: speed
+function petPassiveText(d){return d.id==='kristal'?'Pasif: Crit +':
+ d.id==='api'?'Pasif: Regen HP ':'Pasif: Speed +';}
+function gainPetExp(n){const d=petDef();if(!d||n<=0)return;
+ const st=petState(d.id);if(st.lv>=20)return;st.exp+=n;
+ while(st.lv<20&&st.exp>=petExpNeed(st.lv)){st.exp-=petExpNeed(st.lv);st.lv++;
+  showMsg(d.icon+' Pet '+d.name+' naik level '+st.lv+'! Bonus & pasif menguat');
+  burst(P.x,1.6,P.z,d.color,40,6,8,0.9,0.4);SFX.levelup();}
+ if(st.lv>=20)st.exp=0;}
 let petMesh=null,petPos={x:0,z:0};
 function spawnPet(){
  if(petMesh){scene.remove(petMesh);petMesh=null;}
@@ -8086,7 +8187,7 @@ function updateSky(zi){
  skyDome.material.uniforms.horizon.value=new THREE.Color(z.fog);}
 
 /* ---- Dungeon Wave Challenge ---- */
-const dungeon={active:false,wave:0,alive:0,returnX:0,returnZ:0};
+const dungeon={active:false,wave:0,alive:0,returnX:0,returnZ:0,choice:false,banked:null};
 const DUNGEON_CENTER={x:0,z:-96}; // arena lokal map Kastil Gelap
 let portalPos=null,portalMesh=null;
 function buildDungeonPortal(){
@@ -8111,13 +8212,16 @@ function buildDungeonPortal(){
   const pil=cyl(0.8,1.1,7,0x3c3c4c,px,py+3.5,pz);mapGroup.add(pil);
   const cap=cone(1.3,1.6,0x7e57c2,px,py+7.8,pz);mapGroup.add(cap);
   mapColliders.push({x:px,z:pz,r:1.1});}}
+function dungeonWaveReward(wave){ // hadiah bertahap tiap gelombang bersih
+ return {gold:180*wave,dust:10*wave,gems:wave>=3?5:(wave===2?2:0),
+  potions:wave===1?1:0};}
 function startDungeon(){
  if(dungeon.active)return;
- dungeon.active=true;dungeon.wave=0;
+ dungeon.active=true;dungeon.wave=0;dungeon.choice=false;dungeon.banked=null;
  dungeon.returnX=P.x;dungeon.returnZ=P.z;
  P.x=DUNGEON_CENTER.x;P.z=DUNGEON_CENTER.z;
  autoQuest=autoHunt=false;syncAutoBtns();
- showMsg('🌀 Dungeon Wave Challenge dimulai! Bertahan 3 gelombang + mini-boss!');
+ showMsg('🌀 Dungeon Wave: 3 gelombang + boss akhir. Tiap gelombang ada pilihan keluar bawa hadiah atau lanjut risiko ×2!');
  zoneToast('🌀 Dungeon Wave','Gelombang 1 dari 3');
  nextDungeonWave();saveGame(true);}
 function nextDungeonWave(){
@@ -8144,24 +8248,38 @@ function dungeonMonsterKilled(m){
  if(!dungeon.active||!m.dungeon)return;
  dungeon.alive=Math.max(0,dungeon.alive-1);
  if(dungeon.alive>0){showMsg('🌀 Gelombang '+dungeon.wave+' — musuh tersisa '+dungeon.alive);return;}
- if(dungeon.wave<3){showMsg('✅ Gelombang '+dungeon.wave+' bersih! Berikutnya…');
-  setTimeout(()=>{if(dungeon.active)nextDungeonWave();},1600);}
+ if(dungeon.wave<3){ // pilihan: keluar bawa hadiah / lanjut risiko hadiah dobel
+  const r=dungeonWaveReward(dungeon.wave);
+  dungeon.banked=r;dungeon.choice=true;
+  showMsg('✅ Gelombang '+dungeon.wave+' bersih! Hadiah tersimpan: '+rewardText(r)+
+   '. Tekan tombol Dungeon untuk KELUAR bawa hadiah, atau tunggu 8 detik untuk LANJUT (hadiah gelombang berikut ×2, mati = hadiah hangus).');
+  zoneToast('🌀 Gelombang '+dungeon.wave+' bersih!','Keluar bawa hadiah / lanjut risiko ×2');
+  setTimeout(()=>{if(dungeon.active&&dungeon.choice){dungeon.choice=false;
+    dungeon.riskMul=2;nextDungeonWave();}},8000);}
  else completeDungeon();}
 function completeDungeon(){
- dungeon.active=false;P.stats.dungeonClears++;
+ dungeon.active=false;dungeon.choice=false;P.stats.dungeonClears++;
+ const mul=dungeon.riskMul||1;dungeon.riskMul=1;
  const it=makeItem(Math.max(P.level,20),2);
  let rewardTxt;
  if(P.inventory.length<P.invCap){P.inventory.push(it);rewardTxt=it.name;}
- else{P.gold+=800;P.stats.goldTotal+=800;rewardTxt='800 gold (inventory penuh)';}
- P.gems+=5;P.dust+=40;grantReward({gold:600});
- showMsg('🏆 Dungeon selesai! Hadiah: '+rewardTxt+' + 600 gold + 5💎 + 40✨');
+ else{P.gold+=800*mul;P.stats.goldTotal+=800*mul;rewardTxt=(800*mul)+' gold (inventory penuh)';}
+ const banked=dungeon.banked||dungeonWaveReward(2);dungeon.banked=null;
+ grantReward({gold:(600+banked.gold)*mul,gems:(5+(banked.gems||0))*mul,
+  dust:(40+banked.dust)*mul,potions:banked.potions||0});
+ showMsg('🏆 Dungeon selesai'+(mul>1?' (risiko ×2 terbayar!)':'')+'! Hadiah: '+rewardTxt+
+  ' + '+((600+banked.gold)*mul)+' gold + '+((5+(banked.gems||0))*mul)+'💎 + '+
+  ((40+banked.dust)*mul)+'✨');
  SFX.levelup();playAnim(playerMesh,['Cheer'],{once:true,tier:TIER.combat});
  checkAchievements();
  P.x=dungeon.returnX;P.z=dungeon.returnZ;
  updateHUD();saveGame(true);}
 function exitDungeon(reason){
  if(!dungeon.active)return;
- dungeon.active=false;
+ const banked=dungeon.choice?dungeon.banked:null; // keluar saat pilihan = bawa hadiah
+ dungeon.active=false;dungeon.choice=false;dungeon.banked=null;dungeon.riskMul=1;
+ if(banked){grantReward(banked);
+  reason='🌀 Keluar dungeon membawa hadiah gelombang: '+rewardText(banked);}
  for(const m of [...monsters])if(m.dungeon&&!m.dead){
   m.dead=true;scene.remove(m.mesh);monsters=monsters.filter(x=>x!==m);}
  P.x=portalPos?portalPos.x:0;P.z=portalPos?portalPos.z+6:104;
@@ -8170,7 +8288,8 @@ function exitDungeon(reason){
 function updateDungeonBtn(){
  const btn=$('dungeonBtn');if(!btn||!P)return;
  if(dungeon.active){btn.style.display='inline-block';
-  btn.textContent='🌀 Keluar Dungeon (Wave '+dungeon.wave+', sisa '+dungeon.alive+')';}
+  btn.textContent=dungeon.choice?'🌀 KELUAR bawa hadiah (atau tunggu = lanjut ×2)'
+   :'🌀 Keluar Dungeon (Wave '+dungeon.wave+', sisa '+dungeon.alive+')';}
  else if(currentMap===4&&portalPos&&Math.hypot(P.x-portalPos.x,P.z-portalPos.z)<9){
   btn.style.display='inline-block';btn.textContent='🌀 Masuk Dungeon Wave Challenge';}
  else btn.style.display='none';}
@@ -8189,12 +8308,16 @@ function bindV6(){
   applyPreset();showMsg('🎚️ Preset grafis: '+GFX_PRESETS[SETTINGS.gfx].label);};
  $('bgmBtn').onclick=()=>{SETTINGS.bgm=!SETTINGS.bgm;saveSettings();syncSettingsBtns();
   showMsg(SETTINGS.bgm?'🎵 BGM nyala':'🔇 BGM mati');};
+ const vs=$('volSlider');if(vs){vs.value=Math.round(audioVolume()*100);
+  vs.oninput=()=>setAudioVolume(vs.value/100);}
  $('tutorialBtn').onclick=()=>{closePanel('settingsPanel');showTutorial(0);};
  $('dungeonBtn').onclick=()=>{if(dungeon.active)exitDungeon();else startDungeon();};
  syncSettingsBtns();}
 function syncSettingsBtns(){
  const sb=$('soundBtn');if(sb)sb.textContent=soundOn?'🔊 SFX: NYALA':'🔇 SFX: MATI';
  const bb=$('bgmBtn');if(bb)bb.textContent=SETTINGS.bgm?'🎵 BGM: NYALA':'🔇 BGM: MATI';
+ const vl=$('volLabel');if(vl)vl.textContent='🔊 Volume '+Math.round(audioVolume()*100)+'%';
+ const vs=$('volSlider');if(vs)vs.value=Math.round(audioVolume()*100);
  const gb=$('gfxBtn');if(gb)gb.textContent='🎚️ Grafis: '+(GFX_PRESETS[SETTINGS.gfx]||GFX_PRESETS.medium).label;}
 
 /* ================= ONLINE + GAME MASTER ================= */
@@ -8655,7 +8778,10 @@ function perfStats(){
   propsBefore:drawAudit.before,propsAfter:drawAudit.after,
   propsBatched:drawAudit.batched,instancedGroups:drawAudit.groups,
   pixelRatio:(typeof renderer!=='undefined'&&renderer&&renderer.getPixelRatio)
-   ?renderer.getPixelRatio():null};}
+   ?renderer.getPixelRatio():null,
+  particlePool:typeof _particlePool!=='undefined'?_particlePool.length:0,
+  particlesActive:typeof particles!=='undefined'?particles.length:0,
+  floaterPool:typeof _floaterPool!=='undefined'?_floaterPool.length:0};}
 function makeTree(g,x,z,s,leaf,trunkC,snow){
  const t=new THREE.Group();t.position.set(x,groundHeightAt(currentMap,x,z)-0.08,z);t.scale.setScalar(s||1);
  t.rotation.y=rnd(0,6.28);g.add(t);
