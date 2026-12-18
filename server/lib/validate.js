@@ -65,13 +65,22 @@ function validateSaveContent(save) {
     if (eq[slot].slot !== slot) return 'equipment slot ' + slot + ' berisi item slot lain';
     const e = validateItem(eq[slot]); if (e) return e;
   }
-  // Posisi harus dalam batas zona resmi
-  const zone = ZONES_DB.zones[P.zone | 0];
+  // Posisi harus dalam batas map resmi (koordinat lokal per map).
+  // Save lama tanpa mapId: x global lama dimigrasikan client; server
+  // menerima x global lama dengan menguranginya per indeks map.
+  const mapId = Math.max(0, Math.min(ZONES_DB.zones.length - 1,
+    (P.mapId != null ? P.mapId : P.zone) | 0));
+  const zone = ZONES_DB.zones[mapId];
   if (zone && isFinite(+P.x) && isFinite(+P.z)) {
     const b = zone.bounds;
-    if (P.x < b.xMin - 30 || P.x > b.xMax + 30 || P.z < b.zMin - 30 || P.z > b.zMax + 30)
-      return 'posisi di luar batas zona ' + zone.name;
+    let x = +P.x;
+    if (P.mapId == null && Math.abs(x) > b.xMax) x -= mapId * 220;
+    if (x < b.xMin - 6 || x > b.xMax + 6 || P.z < b.zMin - 6 || P.z > b.zMax + 6)
+      return 'posisi di luar batas map ' + zone.name;
   }
+  if (P.tutQuestIdx != null &&
+      (P.tutQuestIdx < 0 || P.tutQuestIdx > (QUESTS_DB.tutorialQuests || []).length))
+    return 'progres quest tutorial tidak sah';
   // Progres quest sah
   if (P.questIdx != null && (P.questIdx < 0 || P.questIdx > QUESTS_DB.questsPerJob))
     return 'progres quest tidak sah';
@@ -80,11 +89,13 @@ function validateSaveContent(save) {
 
 function validatePosition(body) {
   const x = +body.x, z = +body.z;
-  const zone = ZONES_DB.zones[Math.max(0, Math.min(7, body.zone | 0))];
+  const mapId = Math.max(0, Math.min(ZONES_DB.zones.length - 1,
+    (body.mapId != null ? body.mapId : body.zone) | 0));
+  const zone = ZONES_DB.zones[mapId];
   if (!isFinite(x) || !isFinite(z)) return 'posisi tidak valid';
   const b = zone.bounds;
-  if (x < b.xMin - 30 || x > b.xMax + 30 || z < b.zMin - 30 || z > b.zMax + 30)
-    return 'posisi di luar batas zona ' + zone.name;
+  if (x < b.xMin - 6 || x > b.xMax + 6 || z < b.zMin - 6 || z > b.zMax + 6)
+    return 'posisi di luar batas map ' + zone.name;
   return null;
 }
 

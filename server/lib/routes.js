@@ -94,7 +94,8 @@ async function handle(req, res) {
       const pos = positions[u.key];
       if (save && save.P && pos && pos.at > (rec.saveUpdatedAt || 0)) {
         save = JSON.parse(JSON.stringify(save));
-        save.P.x = pos.x; save.P.z = pos.z; save.P.face = pos.face; save.P.zone = pos.zone;
+        save.P.x = pos.x; save.P.z = pos.z; save.P.face = pos.face;
+        save.P.zone = pos.zone; save.P.mapId = pos.mapId != null ? pos.mapId : pos.zone;
       }
       return send(res, 200, { ok: true, save,
         savedAt: rec ? rec.saveUpdatedAt || null : null,
@@ -141,8 +142,10 @@ async function handle(req, res) {
       if (posSeq !== null && prev && typeof prev.posSeq === 'number' &&
           posSeq <= prev.posSeq)
         return send(res, 409, { error: 'Update posisi lama ditolak' });
+      const mapId = Math.max(0, Math.min(7,
+        (body.mapId != null ? body.mapId : body.zone) | 0));
       positions[u.key] = { x: +body.x, z: +body.z, face: +body.face || 0,
-        zone: Math.max(0, Math.min(7, body.zone | 0)), posSeq, at: Date.now() };
+        zone: mapId, mapId, posSeq, at: Date.now() };
       store.save('positions');
       return send(res, 200, { ok: true, at: positions[u.key].at });
     }
