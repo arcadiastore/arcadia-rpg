@@ -120,7 +120,7 @@ function validateCombatDamage(o) {
   const playerAtk = +o.playerAtk || 0, weaponBonus = +o.weaponBonus || 0;
   const skillMult = Math.min(10, Math.max(0, +o.skillMult || 1));
   const monsterDef = +o.monsterDef || 0, reported = +o.reportedDamage;
-  const rawMax = Math.max(1, (playerAtk + weaponBonus) * skillMult - monsterDef * 0.5);
+  const rawMax = Math.max(1, (playerAtk + weaponBonus) * skillMult * 100 / (100 + Math.max(0, monsterDef))); // ratio K=100, sama dengan client
   const maxAllowed = Math.ceil(rawMax * 1.35); // toleransi crit/buff
   if (!isFinite(reported) || reported < 0 || reported > maxAllowed)
     return { ok: false, reason: 'damage_out_of_bounds', maxAllowed };

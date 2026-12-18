@@ -17,10 +17,12 @@
     1,
     2
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -40,
@@ -39,10 +41,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -62,10 +68,12 @@
     1,
     3
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -62,
@@ -84,10 +92,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -107,10 +119,12 @@
     4,
     6
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -54,
@@ -129,10 +143,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -152,10 +170,12 @@
     4,
     6
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -76,
@@ -174,10 +194,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -197,10 +221,12 @@
     7,
     9
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -64,
@@ -219,10 +245,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -242,10 +272,12 @@
     7,
     9
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": 44,
@@ -264,10 +296,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -287,10 +323,12 @@
     10,
     10
    ],
-   "hpFormula": "1500*1.32^(lv-1)",
-   "atkFormula": "24*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)*7",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)*11",
+   "hpFormula": "(110+26*(lv-1))*7",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)*1.8",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))*7",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))*11",
    "spawnGroups": [
     {
      "x": -58,
@@ -303,10 +341,14 @@
     "chance": 1,
     "minRarity": 2,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -326,10 +368,12 @@
     4,
     8
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -48,
@@ -348,10 +392,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -371,10 +419,12 @@
     4,
     8
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -44,
@@ -393,10 +443,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -416,10 +470,12 @@
     8,
     13
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -50,
@@ -438,10 +494,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -461,10 +521,12 @@
     8,
     13
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -46,
@@ -483,10 +545,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -506,10 +572,12 @@
     13,
     19
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -50,
@@ -528,10 +596,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -551,10 +623,12 @@
     13,
     19
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -46,
@@ -573,10 +647,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -596,10 +674,12 @@
     19,
     25
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -52,
@@ -618,10 +698,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -641,10 +725,12 @@
     19,
     25
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -48,
@@ -663,10 +749,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -686,10 +776,12 @@
     25,
     25
    ],
-   "hpFormula": "2600*1.32^(lv-1)",
-   "atkFormula": "34*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)*14",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "hpFormula": "(110+26*(lv-1))*14",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)*2.2",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))*14",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))*22",
    "spawnGroups": [
     {
      "x": 0,
@@ -702,10 +794,14 @@
     "chance": 1,
     "minRarity": 2,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -725,10 +821,12 @@
     25,
     35
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -52,
@@ -747,10 +845,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -770,10 +872,12 @@
     25,
     35
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": 54,
@@ -786,10 +890,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -809,10 +917,12 @@
     25,
     35
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -48,
@@ -825,10 +935,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -848,10 +962,12 @@
     35,
     35
    ],
-   "hpFormula": "2600*1.32^(lv-1)",
-   "atkFormula": "34*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)*14",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "hpFormula": "(110+26*(lv-1))*14",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)*2.2",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))*14",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))*22",
    "spawnGroups": [
     {
      "x": 0,
@@ -864,10 +980,14 @@
     "chance": 1,
     "minRarity": 2,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -887,10 +1007,12 @@
     35,
     45
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -52,
@@ -909,10 +1031,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -932,10 +1058,12 @@
     35,
     45
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": 54,
@@ -954,10 +1082,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -977,10 +1109,12 @@
     45,
     45
    ],
-   "hpFormula": "2600*1.32^(lv-1)",
-   "atkFormula": "34*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)*14",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "hpFormula": "(110+26*(lv-1))*14",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)*2.2",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))*14",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))*22",
    "spawnGroups": [
     {
      "x": 0,
@@ -993,10 +1127,14 @@
     "chance": 1,
     "minRarity": 2,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -1016,10 +1154,12 @@
     45,
     60
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -52,
@@ -1038,10 +1178,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -1061,10 +1205,12 @@
     45,
     60
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": 54,
@@ -1077,10 +1223,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -1100,10 +1250,12 @@
     45,
     60
    ],
-   "hpFormula": "120*1.32^(lv-1)",
-   "atkFormula": "9*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "hpFormula": "(110+26*(lv-1))",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))",
    "spawnGroups": [
     {
      "x": -48,
@@ -1116,10 +1268,14 @@
     "chance": 0.24,
     "minRarity": null,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   },
@@ -1139,10 +1295,12 @@
     60,
     60
    ],
-   "hpFormula": "2600*1.32^(lv-1)",
-   "atkFormula": "34*1.22^(lv-1)",
-   "expFormula": "16*1.3^(lv-1)*14",
-   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "hpFormula": "(110+26*(lv-1))*14",
+   "atkFormula": "(40+8*(lv-1)+0.9*(lv-1)^2)*2.2",
+   "defFormula": "lv*1.1",
+   "damageFormula": "raw*100/(100+def)",
+   "expFormula": "(14+1.7*(lv-1))*14",
+   "goldRangeFormula": "[6,16]*(1+0.15*(lv-1))*22",
    "spawnGroups": [
     {
      "x": 0,
@@ -1155,10 +1313,14 @@
     "chance": 1,
     "minRarity": 2,
     "itemSlots": [
-     "Weapon",
-     "Armor",
-     "Ring",
-     "Relic"
+     "Hat",
+     "Tshirt",
+     "Bottom",
+     "Shoes",
+     "WeaponR",
+     "WeaponL",
+     "Acc",
+     "Wings"
     ]
    }
   }

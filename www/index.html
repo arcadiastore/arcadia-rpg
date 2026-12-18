@@ -44,7 +44,8 @@ canvas{display:block}
 button{font-family:inherit;cursor:pointer}
 .hbtn{background:rgba(20,28,55,.88);color:#fff;border:1px solid #ffffff44;border-radius:12px;padding:10px 12px;font-size:14px;min-height:48px;min-width:48px;touch-action:none}
 .hbtn.on{background:linear-gradient(180deg,#d99a16,#9a6a06);border-color:#ffd75e;box-shadow:0 0 12px #ffd75e99;font-weight:800}
-#joy{bottom:calc(22px + var(--sab));left:calc(22px + var(--sal));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid #ffffff33;touch-action:none}
+#joy{position:fixed;bottom:calc(22px + var(--sab));left:calc(22px + var(--sal));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid #ffffff33;touch-action:none;z-index:30}
+#joy.floating{background:rgba(255,255,255,.16);border-color:#ffd75e88}
 #stick{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.45)}
 #actions{bottom:calc(16px + var(--sab));right:calc(16px + var(--sar));width:252px;height:216px}
 .abtn{position:absolute;border-radius:50%;border:2px solid #ffffff55;color:#fff;font-weight:700;background:rgba(30,40,80,.8);touch-action:none}
@@ -104,6 +105,10 @@ button{font-family:inherit;cursor:pointer}
 #weatherHud{top:calc(128px + var(--sat));left:50%;transform:translateX(-50%);background:rgba(10,14,30,.62);border:1px solid #ffffff2a;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px #000}
 #gachaSummon{position:fixed;inset:0;z-index:95;background:radial-gradient(circle at 50% 42%,rgba(40,20,80,.94),rgba(3,4,12,.98) 72%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;touch-action:manipulation}
 #gachaCircle{width:190px;height:190px;border-radius:50%;border:4px dashed #ffd75e;animation:gachaspin 3.2s linear infinite;position:relative}
+#gachaBeam{position:absolute;left:50%;top:0;width:120px;height:70%;transform:translateX(-50%);background:linear-gradient(180deg,transparent,#ffd75e55,#ffd75ecc);filter:blur(6px);animation:gachabeam .9s ease-out;pointer-events:none}
+@keyframes gachabeam{from{opacity:0;transform:translateX(-50%) scaleY(.2)}to{opacity:1;transform:translateX(-50%) scaleY(1)}}
+.gachaCard{animation:gachacard .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gachacard{from{opacity:0;transform:translateY(46px) scale(.6) rotateY(90deg)}to{opacity:1;transform:none}}
 #gachaCircle::before{content:'✦';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:74px;color:#fff;text-shadow:0 0 26px #ffd75e}
 @keyframes gachaspin{to{transform:rotate(360deg)}}
 #gachaCards{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:860px;max-height:44vh;overflow:auto}
@@ -355,6 +360,7 @@ body.hud-explore #actions{transform:scale(.96);transform-origin:bottom right;opa
  <div style="text-align:center"><button class="ghostbtn" onclick="closePanel('gachaPanel')">Tutup</button></div>
 </div></div>
 <div id="gachaSummon">
+ <div id="gachaBeam"></div>
  <div id="gachaCircle"></div>
  <div id="gachaSummonTitle" style="font-size:30px;font-weight:900;text-shadow:0 2px 14px #000">✨ Summon</div>
  <div id="gachaCards"></div>
@@ -4713,7 +4719,7 @@ function newPlayer(job,gender,style){
   hp:j.hp,mp:j.mp,x:MAPS[0].spawn[0],z:MAPS[0].spawn[1],face:Math.PI,zone:0,mapId:0,settings:null,questIdx:0,questProg:0,tutQuestIdx:0,tutQuestProg:0,kills:0,
   inventory:[],invCap:50,invExpansions:0,pet:null,ownedPets:[],tutorialDone:false,
   stats:{kills:0,bossKills:0,goldTotal:0,quests:0,enchants:0,maxLevel:1,dungeonClears:0,salvages:0},
-  achClaimed:[],achNotified:[],daily:{last:'',streak:0},gacha:{pity:0,history:[],pulls:0},
+  achClaimed:[],achNotified:[],daily:{last:'',streak:0},gacha:{pity:0,history:[],pulls:0},lastSeen:Date.now(),
   equipment:{Hat:null,Tshirt:null,Bottom:null,Shoes:null,WeaponR:null,WeaponL:null,Acc:null,Wings:null}};
 }
 function eqBonus(){const b={atk:0,def:0,hp:0,crit:0,speed:0,regen:0};
@@ -4948,6 +4954,10 @@ function buildWorld(){
  camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,700);
  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ /* v28: ACES filmic + sRGB agar warna tidak washed-out (skill threejs-materials-lighting) */
+ if(THREE.ACESFilmicToneMapping!==undefined){renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;}
+ if(THREE.SRGBColorSpace!==undefined)renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  renderer.setSize(innerWidth,innerHeight);
  $('game').appendChild(renderer.domElement);
@@ -6451,14 +6461,14 @@ function spawnMonster(zi,forceBoss,group){
     transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}));
   aura.rotation.x=-Math.PI/2;aura.position.y=0.12;aura.name='bossAura';
   aura.userData.keep=true;mesh.add(aura);}
- const hpBase=boss?(def.miniBoss?1500:2600):120;
+ const hpBase=(110+26*(lv-1))*(boss?(def.miniBoss?7:14):1); // v28 balance: linear, HTK 2-4
  const m={id:uid++,mobId:def.id,name:def.name,zone:zi,mapId:zi,lv,boss,
   miniBoss:!!def.miniBoss,mesh,x,z:z2,homeX:group?group.x:x,homeZ:group?group.z:z2,
   spawnGroup:group||null,
-  maxhp:Math.round(hpBase*Math.pow(1.32,lv-1)),
-  atk:Math.round((boss?(def.miniBoss?24:34):9)*Math.pow(1.22,lv-1)),
-  def:Math.round(lv*1.1),exp:Math.round(16*Math.pow(1.3,lv-1)*(boss?(def.miniBoss?7:14):1)),
-  gold:Math.round(rnd(6,16)*Math.pow(1.24,lv-1)*(boss?(def.miniBoss?11:22):1)),
+  maxhp:Math.round(hpBase),
+  atk:Math.round((40+8*(lv-1)+0.9*(lv-1)*(lv-1))*(boss?(def.miniBoss?1.8:2.2):1)),
+  def:Math.round(lv*1.1),exp:Math.round((14+1.7*(lv-1))*(boss?(def.miniBoss?7:14):1)),
+  gold:Math.round(rnd(6,16)*(1+0.15*(lv-1))*(boss?(def.miniBoss?11:22):1)),
   speed:boss?3.4:2.6,atkCd:0,hop:rnd(0,6),stun:0,aoeCd:6,phase2:false,dead:false};
  m.hp=m.maxhp;monsters.push(m);return m;
 }
@@ -6472,8 +6482,8 @@ function spawnAll(){
  if(currentMap===0&&(day===2||day===5)){
   const b=spawnMonster(0,false,{mob:'bandit',x:66,z:6,n:1,r:2});
   b.name='Jenderal Miasma';b.boss=true;b.eventBoss=true;
-  b.lv=Math.max(5,P?P.level:5);b.maxhp=b.hp=Math.round(900*Math.pow(1.3,b.lv-1));
-  b.atk=Math.round(26*Math.pow(1.2,b.lv-1));b.exp*=8;b.gold*=10;
+  b.lv=Math.max(5,P?P.level:5);b.maxhp=b.hp=Math.round((110+26*(b.lv-1))*10);
+  b.atk=Math.round((40+8*(b.lv-1)+0.9*(b.lv-1)*(b.lv-1))*2);b.exp*=8;b.gold*=10;
   b.mesh.scale.setScalar(1.9);}
 }
 function itemIdOf(slot,name){return slot.toLowerCase()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
@@ -6598,10 +6608,12 @@ function nearestMonster(maxD){
   if(d<bd){bd=d;best=m;}}
  return best;
 }
+const DMG_K=100; // DEF sebesar K mengurangi damage jadi separuh; tidak pernah imun
+function dmgAfterDef(raw,def){return Math.max(1,raw*DMG_K/(DMG_K+Math.max(0,def||0)));}
 function damageMonster(m,mult,opts){
  opts=opts||{};const st=stats();
- let dmg=st.atk*(mult||1)*rnd(0.88,1.14);
- if(!opts.trueDmg)dmg=Math.max(1,dmg-m.def*0.7);
+ let dmg=st.atk*(mult||1)*rnd(0.9,1.1);
+ if(!opts.trueDmg)dmg=dmgAfterDef(dmg,m.def);
  let crit=Math.random()<st.crit;
  if(crit)dmg*=1.8;
  if(P.job2==='Exorcist'&&m.boss)dmg*=1.3;
@@ -6717,7 +6729,7 @@ function completeQuest(){
 function hurtPlayer(raw,src){
  if(window.__gmGod){floater(P,'👑 GOD','#ffd75e',16);return;}
  if(iframeT>0||dodgeT>0){floater(P,'💨 DODGE','#9fe8ff',18);return;}
- const st=stats();let dmg=Math.max(1,raw-st.def*0.75);
+ const st=stats();let dmg=dmgAfterDef(raw*rnd(0.9,1.1),st.def);
  if(blocking){dmg*=0.35;SFX.thump();
   playAnim(playerMesh,['Block_Hit','Block'],{once:true,tier:TIER.combat,fade:0.05});
   floater(P,'🛡️ BLOCK','#cfe8ff',16);}
@@ -7294,6 +7306,7 @@ function renderTeleport(){
 let lastSavedHash='',lastSavedAt=0,saveSeqCounter=0;
 function snapshotSave(){
  if(!P)return null;
+ P.lastSeen=Date.now();
  P.face=(typeof faceAngle==='number')?faceAngle:(P.face||0);
  P.mapId=currentMap;P.zone=currentMap;
  if(typeof SETTINGS!=='undefined'&&SETTINGS)P.settings=Object.assign({},SETTINGS);
@@ -7420,9 +7433,41 @@ function startGame(player){
  showMsg('⚔️ Selamat datang di '+MAPS[currentMap].name+', '+JOBS[P.job].name+'!');
  zoneToast(MAPS[currentMap].name,MAPS[currentMap].sub+' · Level '+MAPS[currentMap].lv[0]+'–'+MAPS[currentMap].lv[1]);
  if(!P.tutorialDone)setTimeout(()=>showTutorial(0),500);
+ else if(claimAfkReward(player))return; // panel AFK dulu, daily menyusul setelah klaim
  else if(dailyClaimable())setTimeout(()=>{renderDaily();openPanel('dailyPanel');},700);
  if(P.level>=10&&!P.job2)setTimeout(openJob2,800);
 }
+/* ---- v28 hadiah AFK offline: dihitung dari lastSeen save, cap 8 jam.
+   Rate sengaja di bawah farming aktif (~15% expNeed/jam) agar tidak menggantikan main. */
+function afkRewardFor(player,now){
+ const last=+(player&&player.lastSeen)||0;
+ if(!last)return null;
+ const hours=Math.min(8,(now-last)/3600000);
+ if(hours<1/6)return null; // di bawah 10 menit tidak ada hadiah
+ const lv=player.level||1;
+ return {hours,
+  exp:Math.round(80*Math.pow(lv,1.55)*0.15*hours),
+  gold:Math.round((60+lv*14)*hours),
+  dust:Math.round((2+lv/4)*hours)};}
+function claimAfkReward(player){
+ const r=afkRewardFor(player,Date.now());
+ if(!r)return false;
+ let el=$('afkPanel');
+ if(!el){el=document.createElement('div');el.id='afkPanel';el.className='panel';
+  el.innerHTML='<div class="card" style="text-align:center"><h2>🌙 Selamat datang kembali!</h2>'+
+   '<p id="afkText"></p><button class="bigbtn" id="afkClaimBtn">🎁 Klaim Hadiah AFK</button></div>';
+  document.body.appendChild(el);}
+ $('afkText').innerHTML='Kamu offline <b>'+r.hours.toFixed(1)+' jam</b> (maks 8 jam).<br>'+
+  'Patroli otomatis mengumpulkan:<br>⭐ +'+r.exp+' EXP · 🪙 +'+r.gold+' gold · ✨ +'+r.dust+' Aether Dust';
+ el.style.display='flex';
+ $('afkClaimBtn').onclick=()=>{
+  el.style.display='none';
+  P.gold+=r.gold;P.stats.goldTotal+=r.gold;P.dust+=r.dust;
+  showMsg('🌙 Hadiah AFK diklaim: +'+r.exp+' EXP, +'+r.gold+' gold, +'+r.dust+' dust');
+  if(typeof SFX!=='undefined')SFX.levelup();
+  gainExp(r.exp);updateHUD();saveGame(true);
+  if(dailyClaimable())setTimeout(()=>{renderDaily();openPanel('dailyPanel');},600);};
+ return true;}
 let selGender='male',selStyle=1;
 function buildJobSelect(){
  document.querySelectorAll('#genderRow .selbtn').forEach(btn=>{
@@ -7448,22 +7493,39 @@ function buildJobSelect(){
 }
 function bindInput(){
  addEventListener('pointerdown',()=>audioInit(),{once:false});
- const joy=$('joy'),stick=$('stick');let joyId=null;
- function joyMove(e){const r=joy.getBoundingClientRect();
-  let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-  const len=Math.hypot(dx,dy),max=r.width/2-8;
+ const joy=$('joy'),stick=$('stick');let joyId=null,joyCx=0,joyCy=0;
+ /* v28 floating joystick (skill input-systems): joystick muncul di titik sentuh
+    separuh kiri layar; radial deadzone 0.18 + rescale agar gerak halus dari nol. */
+ function joyPlace(cx,cy){joyCx=cx;joyCy=cy;
+  joy.style.left=(cx-66)+'px';joy.style.top=(cy-66)+'px';
+  joy.style.bottom='auto';joy.classList.add('floating');}
+ function joyHome(){joy.style.left='';joy.style.top='';joy.style.bottom='';
+  joy.classList.remove('floating');}
+ function joyMove(e){
+  let dx=e.clientX-joyCx,dy=e.clientY-joyCy;
+  const len=Math.hypot(dx,dy),max=58;
   if(len>max){dx*=max/len;dy*=max/len;}
   stick.style.left=(41+dx)+'px';stick.style.top=(41+dy)+'px';
-  joyVec={x:dx/max,y:dy/max};
-  if(Math.hypot(joyVec.x,joyVec.y)>0.25){autoQuest=autoHunt=false;syncAutoBtns();}}
- joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e);});
- joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e);});
- const joyEnd=()=>{joyId=null;joyVec={x:0,y:0};stick.style.left='41px';stick.style.top='41px';};
- joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+  const mag=Math.min(1,len/max),dead=0.18;
+  if(mag<=dead)joyVec={x:0,y:0};
+  else{const scaled=(mag-dead)/(1-dead),a=Math.atan2(dy,dx);
+   joyVec={x:Math.cos(a)*scaled,y:Math.sin(a)*scaled};}
+  if(Math.hypot(joyVec.x,joyVec.y)>0.05){autoQuest=autoHunt=false;syncAutoBtns();}}
+ function joyStart(e){joyId=e.pointerId;joyPlace(e.clientX,e.clientY);joyMove(e);}
+ joy.addEventListener('pointerdown',e=>{e.stopPropagation();joyStart(e);});
+ addEventListener('pointerdown',e=>{
+  if(joyId!==null||!started)return;
+  if(e.clientX>innerWidth*0.45)return; // separuh kiri = joystick, kanan = kamera
+  if(e.target.closest&&e.target.closest('button,.panel,#status,#minimap,#iconRow,#actions,#autoBtns,#joy'))return;
+  joyStart(e);});
+ addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e);});
+ const joyEnd=e=>{if(e&&e.pointerId!==joyId)return;
+  joyId=null;joyVec={x:0,y:0};stick.style.left='41px';stick.style.top='41px';joyHome();};
+ addEventListener('pointerup',joyEnd);addEventListener('pointercancel',joyEnd);
  // putar kamera: drag satu jari; pinch dua jari = zoom in/out
  let dragId=null,lastX=0;
  const camPointers=new Map();let pinchDist=0;
- const isCamArea=e=>!(e.target.closest&&
+ const isCamArea=e=>e.clientX>innerWidth*0.45&&!(e.target.closest&&
   e.target.closest('button,.panel,#joy,#status,#minimap,#iconRow,#actions,#autoBtns'));
  addEventListener('pointerdown',e=>{
   if(!isCamArea(e))return;
@@ -7601,6 +7663,29 @@ function updateTargetFrame(){
  else cb.style.display='none';
 }
 
+/* ---- v28 siluet x-ray: kapsul tembus pandang muncul hanya bila garis
+   kamera->pemain terhalang collider bangunan/pohon (cek segmen 2D murah) ---- */
+let xrayMesh=null,xrayTimer=0;
+function xrayTick(dt){
+ xrayTimer-=dt;if(xrayTimer>0)return;xrayTimer=0.15;
+ if(!playerMesh||!camera)return;
+ if(!xrayMesh){
+  xrayMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.62,2.1,12),
+   new THREE.MeshBasicMaterial({color:0x7df9ff,transparent:true,opacity:0.38,
+    depthTest:false}));
+  xrayMesh.renderOrder=999;xrayMesh.visible=false;scene.add(xrayMesh);}
+ const cx=camera.position.x,cz=camera.position.z;
+ let blocked=false;
+ for(const c of mapColliders){
+  const r=(c.r||1.2)*0.92;
+  // jarak titik collider ke segmen kamera->pemain
+  const vx=P.x-cx,vz=P.z-cz,L2=vx*vx+vz*vz||1;
+  let tt=((c.x-cx)*vx+(c.z-cz)*vz)/L2;tt=clamp(tt,0.08,0.92);
+  const dx=c.x-(cx+vx*tt),dz=c.z-(cz+vz*tt);
+  if(dx*dx+dz*dz<r*r){blocked=true;break;}}
+ xrayMesh.visible=blocked;
+ if(blocked)xrayMesh.position.set(P.x,groundHeightAt(currentMap,P.x,P.z)+1.15+jumpY,P.z);
+}
 /* ================= LOOP ================= */
 let saveTimer=0,miniTimer=0;
 function animate(){
@@ -7645,6 +7730,7 @@ function animate(){
   playerMesh.position.set(P.x,groundY+(playerMesh.userData.anim?0:
    Math.abs(Math.sin(t*7))*(moving?0.12:0.03))+jumpY,P.z);
   playerMesh.rotation.y=faceAngle;
+  if(typeof xrayTick==='function')xrayTick(dt);
   if(!blocking&&dodgeT<=0&&jumpT<=0)setLocomotion(playerMesh,playerSpeedNow,7.5);
   if(window._sun){window._sun.position.set(P.x+30,groundY+46,P.z+22);
    window._sun.target.position.set(P.x,groundY,P.z);}
@@ -9060,6 +9146,15 @@ function playGachaAnimation(results){
  ov.style.display='flex';
  const best=Math.max(...results.map(r=>r.rarity));
  const circle=$('gachaCircle'),cards=$('gachaCards'),title=$('gachaSummonTitle');
+ /* v28 ritual gacha 3D: pilar cahaya warna rarity terbaik di posisi pemain */
+ const beamEl=$('gachaBeam');
+ if(beamEl){beamEl.style.background='linear-gradient(180deg,transparent,'+
+  RARITY[best][2]+'55,'+RARITY[best][2]+'cc)';
+  beamEl.style.animation='none';void beamEl.offsetWidth;beamEl.style.animation='';}
+ if(started&&P&&typeof ringFx==='function'){
+  ringFx(P.x,P.z,best>=2?7:4.5,RARITY[best][1]);
+  if(typeof burst==='function')burst(P.x,2.2,P.z,RARITY[best][1],best>=3?70:36,7,9,1,0.4);
+  if(best>=2&&typeof addShake==='function')addShake(best>=3?0.35:0.18);}
  circle.style.borderColor=RARITY[best][2];
  circle.style.boxShadow='0 0 60px '+RARITY[best][2]+',inset 0 0 60px '+RARITY[best][2];
  title.textContent=best===3?'🌟 LEGENDARY!':best===2?'💜 EPIC!':
