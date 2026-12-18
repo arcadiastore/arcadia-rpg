@@ -1,6 +1,6 @@
 # Arcadia RPG: Retakan Segel Arcadia — Game Design Document
 
-**Version:** 33.0-docs · **Updated:** 2026-12-19 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log) · [Architecture](ARCHITECTURE.md)
+**Version:** 33.0-seal-visual · **Updated:** 2026-12-19 · [Features](#feature-index) · [Decisions](#decisions) · [Change log](#change-log) · [Architecture](ARCHITECTURE.md)
 
 ## Summary
 RPG open-world 3D mobile Bahasa Indonesia. Pemain adalah Penjaga Segel:
@@ -18,10 +18,10 @@ atau offline tetap bisa main.
 | Session | 5–30 menit; progresi Lv1–60 lintas sesi |
 | Engine | Three.js satu file `www/index.html` + server Node tanpa dependensi |
 | Scope | Game hidup diiterasi per versi dari uji HP Yahana (POCO F7) |
-| References | RPG mobile auto-quest; equipment slot pakaian; gacha pity transparan |
+| References | Seal Online (gaya chibi pastel, inspirasi saja); RPG mobile auto-quest; equipment slot pakaian; gacha pity transparan |
 
 ## Pillars
-1. **Terlihat seperti game 3D sungguhan.** Mesh beranimasi, equipment berbentuk dan mengikuti gerakan; bukan tempelan warna. Menolak primitif dan silinder membungkus badan.
+1. **Terlihat seperti game 3D sungguhan, imut ala Seal Online.** Chibi kepala besar badan mungil, pastel cerah jenuh, dunia ceria, monster lucu, equipment fashion oversized yang berbentuk dan mengikuti gerakan; bukan tempelan warna, bukan seram/kusam. Inspirasi gaya Seal Online, bukan menyalin aset/IP-nya (keputusan D-011, v33).
 2. **Progresi adil dan transparan.** Rate gacha terbuka, pity tidak merugikan, balance terukur audit; menolak pay-to-win dan angka ngarang.
 3. **Save tidak bisa dieksploitasi.** Simpan seketika, server menolak rollback/duplikasi; menolak auto-save interval yang bisa diakali disconnect.
 4. **Santai tapi hidup.** Auto Quest/Hunt, AFK, event dunia; menolak grind yang memaksa online terus.
@@ -104,6 +104,7 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 | D-007 | 2026-12-18 | Semua 7 fitur roadmap sekaligus v32; mutasi ekonomi sosial otoritatif di server, offline degradasi anggun | rilis satu-satu | perintah Yahana "Buat semua sekaligus" | [multiplayer](features/multiplayer-party-pvp/design.md) |
 | D-008 | 2026-12-19 | Fondasi rilis/retensi (M6) sebelum endgame baru (M7/M8) | tambah konten/endgame dulu | gap analysis v33: akun hilang, server tidur, tanpa analytics adalah risiko terbesar | [onboarding](features/onboarding-retensi/design.md) |
 | D-009 | 2026-12-19 | Monetisasi hanya kosmetik, tanpa power berbayar | jual stat/equipment/permata power | pilar progresi adil dan transparan | [monetisasi](features/monetisasi-kosmetik/design.md) |
+| D-011 | 2026-12-19 | Redesign visual v33 ala Seal Online didahulukan dari M6–M8: chibi, pastel, monster imut, equip fashion oversized, UI pastel, Toon default | kerjakan M6 fondasi rilis dulu | perintah Yahana: "Saya pentingkan dulu lebih ke design, Map, karakter, monster, tampilan equip. Saya ingin game ini seperti seal online" | [grafis](features/grafis-toon-aces/design.md) |
 | D-010 | 2026-12-19 | Play Store hanya setelah server permanen + akun Google + signing resmi | rilis store sekarang | server tidur berisiko ulasan buruk dan kehilangan pemain | [server permanen](features/server-permanen-backup/design.md) |
 
 ## Open questions
@@ -112,6 +113,7 @@ Quest → berburu (manual/Auto) → loot 8 slot → enchant/salvage/gacha → wa
 - **Gap analysis v33:** 16 fitur designed ditambah (lihat [GAP-ANALYSIS-v33](GAP-ANALYSIS-v33.md)); belum ada yang diimplementasikan. Keputusan Yahana yang dibutuhkan: biaya hosting permanen, jadwal world boss, nama awakening job ketiga, dan apakah monetisasi kosmetik diinginkan.
 
 ## Change log
+**33.0-seal (2026-12-19):** redesign visual ala Seal Online — karakter/NPC/remote chibi (kepala ×1,55) + rambut anime, palet pastel 8 map + sakura/jamur raksasa/pelangi/bunting/air mancur, monster chibi imut berhati melayang, equipment fashion oversized (senjata Legendary, sayap bentang ±3,75, partikel 44), UI/HUD pastel membulat, Toon jadi default gaya Seal (migrasi sekali, Realistis tetap pilihan). ID/stat/balance/save/server tidak berubah. Detail [CHANGELOG-v33-seal-visual](CHANGELOG-v33-seal-visual.md).
 **33.0-docs (2026-12-19):** gap analysis skill gamedev — 16 fitur designed baru (M6 fondasi rilis/retensi, M7 endgame/sosial, M8 kompetisi/ekspresi), keputusan D-008 s.d. D-010, [GAP-ANALYSIS-v33](GAP-ANALYSIS-v33.md). Belum implementasi gameplay.
 **32.0 (2026-12-18):** semua fitur roadmap sekaligus — mount, crafting, season pass, guild, marketplace pemain, housing, multiplayer presence/party/PvP; panel 🌐 Sosial; server endpoint social + database social.json; GDD 7 fitur idea → implemented. Detail [CHANGELOG-v32](CHANGELOG-v32.md).
 **31.0 (2026-12-18):** dialog bercabang, mode Toon, event dunia, ekonomi seimbang, GDD ringkas.

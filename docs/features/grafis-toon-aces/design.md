@@ -1,6 +1,6 @@
 # Grafis: ACES & Toon
 
-**Status:** implemented · **Updated:** 2026-12-18 · [GDD](../../GDD.md) · [Implementation](implementation.md) · [Testing](testing.md)
+**Status:** implemented · **Updated:** 2026-12-19 · [GDD](../../GDD.md) · [Implementation](implementation.md) · [Testing](testing.md)
 
 Dua gaya visual, pencahayaan siang-malam, dan performa adaptif.
 
@@ -8,7 +8,8 @@ Dua gaya visual, pencahayaan siang-malam, dan performa adaptif.
 1. Gaya Realistis: tone mapping ACES + sRGB exposure 1,12, hemisphere light mengikuti siang-malam dan warna map, vignette + peringatan HP rendah.
 2. Gaya Toon: MeshToonMaterial gradient 4 langkah + outline BackSide ringan (cap 220), kembali Realistis bersih.
 3. ShaderMaterial animasi untuk portal warp dan sungai di kedua gaya.
-4. Resolusi adaptif: frame >24 ms pixel ratio turun bertahap (min 0,7); props InstancedMesh; pooling partikel/damage number/loot.
+4. v33 gaya Seal (default): chibi kepala ×1,55 badan mungil + rambut anime, palet pastel 8 map, monster imut berhati, equipment fashion oversized, UI pastel membulat; Toon default dengan migrasi sekali (`sealStyleV33`), Realistis tetap pilihan dan bertahan.
+5. Resolusi adaptif: frame >24 ms pixel ratio turun bertahap (min 0,7); props InstancedMesh; pooling partikel/damage number/loot.
 
 ## Numbers
 | Name | Value | Unit | What to watch in playtests |
