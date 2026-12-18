@@ -5382,7 +5382,7 @@ const EQ_STYLE=[
  {main:0x8a5a33,trim:0x5d3a1a,glow:0x000000,cape:0x6b4423,label:'kulit cokelat sederhana'},
  {main:0x9fb6c9,trim:0x2f6fd0,glow:0x2f7fe0,cape:0x2456a8,label:'baja biru + shoulder pads + helm'},
  {main:0x5e35b1,trim:0xc05cff,glow:0xa63dff,cape:0x4a148c,label:'zirah ungu + helm bertanduk + cape ungu'},
- {main:0xd9a441,trim:0xffe082,glow:0xffa500,cape:0xb71c1c,label:'zirah emas + mahkota + cape merah bercahaya'}];
+ {main:0xa8742a,trim:0xf2c14e,glow:0xffa500,cape:0x8e1414,label:'zirah emas + mahkota + cape merah bercahaya'}];
 function eqVisualDesc(it){
  if(!it)return'';
  const r=it.rarity,plus=it.plus||0;
@@ -5571,42 +5571,42 @@ function addArmorTheme(g,it,matMain,matTrim,glowI){
   O=rad=>new THREE.OctahedronGeometry(rad),T=(rad,tub)=>new THREE.TorusGeometry(rad,tub,8,20);
  const col={dragon:0x3e9d5c,holy:0xf5ead0,shadow:0x241631,frost:0x9fe3ff,robe:0x5e35b1,
   plate:0x9fb6c9,leather:0x8a5a33}[theme];
- const tM=col?eqMat(col,col,0.3+glowI,theme==='frost'?{transparent:true,opacity:0.94}:null):matMain;
+ const tM=col?eqMat(col,col,0.16+glowI*0.7,theme==='frost'?{transparent:true,opacity:0.94}:null):matMain;
  if(theme==='leather'){ // tali silang + kantong
-  [-1,1].forEach(sd=>eqPart(g,B(0.13,0.85,0.06),eqMat(0x4e2f16),0,1.13,0.5,'leatherStrap',0,0,sd*0.65));
-  eqPart(g,B(0.24,0.2,0.12),eqMat(0x6b4423),0.36,0.72,0.44,'leatherPouch');
+  [-1,1].forEach(sd=>eqPart(g,B(0.11,0.68,0.05),eqMat(0x4e2f16),0,1.1,0.4,'leatherStrap',0,0,sd*0.6));
+  eqPart(g,B(0.2,0.17,0.1),eqMat(0x6b4423),0.3,0.74,0.37,'leatherPouch');
  }else if(theme==='plate'){ // kotak tebal + pauldron raksasa berlapis
-  eqPart(g,B(1.02,0.84,0.82),tM,0,1.13,0,'plateBox');
+  eqPart(g,CY(0.44,0.41,0.56),tM,0,1.08,0,'plateBox',0,0,0,1,1,0.9);
   [-1,1].forEach(sd=>{for(let i=0;i<3;i++)
-   eqPart(g,S(0.3-i*0.045),i%2?matTrim:tM,sd*(0.52+i*0.03),1.42-i*0.13,0,'platePauldron',0,0,0,1,0.62,1);});
-  eqPart(g,B(0.12,0.5,0.08),matTrim,0,1.72,0,'plateCrest');
+   eqPart(g,S(0.185-i*0.028),i%2?matTrim:tM,sd*(0.43+i*0.02),1.37-i*0.1,0,'platePauldron',0,0,0,1.05,0.62,1);});
+  eqPart(g,B(0.1,0.34,0.07),matTrim,0,2.06,0,'plateCrest');
  }else if(theme==='dragon'){ // sisik berlapis + tanduk lengkung + sirip punggung + ekor
   for(let row=0;row<3;row++)for(let i=-2;i<=2;i++)
-   eqPart(g,S(0.13),tM,i*0.17,1.36-row*0.2,0.48-Math.abs(i)*0.05,'dragonScale',0.5,0,0,1,0.75,0.45);
-  [-1,1].forEach(sd=>{eqPart(g,C(0.08,0.62,7),eqMat(0xe8dcc0),sd*0.42,1.95,-0.05,'dragonHornArmor',0,0,-sd*1.05);
-   eqPart(g,C(0.16,0.55,5),tM,sd*0.55,1.35,-0.15,'dragonWingFin',0.4,0,-sd*0.9,1,1,0.3);});
-  for(let i=0;i<4;i++)eqPart(g,C(0.09,0.3-i*0.04,5),tM,0,1.5-i*0.28,-0.42-i*0.05,'dragonBackFin',-0.5,0,0,1,1,0.35);
-  eqPart(g,C(0.09,0.85,7),tM,0,0.32,-0.55,'dragonTailArmor',2.25);
+   eqPart(g,S(0.105),row%2?matTrim:tM,i*0.145,1.3-row*0.18,0.39-Math.abs(i)*0.035,'dragonScale',0.5,0,0,1,0.72,0.42);
+  [-1,1].forEach(sd=>{eqPart(g,C(0.07,0.52,7),eqMat(0xe8dcc0),sd*0.4,1.98,-0.05,'dragonHornArmor',0,0,-sd*1.05);
+   eqPart(g,C(0.13,0.44,5),tM,sd*0.46,1.32,-0.14,'dragonWingFin',0.4,0,-sd*0.9,1,1,0.3);});
+  for(let i=0;i<4;i++)eqPart(g,C(0.075,0.24-i*0.03,5),tM,0,1.42-i*0.24,-0.38-i*0.04,'dragonBackFin',-0.5,0,0,1,1,0.35);
+  eqPart(g,C(0.08,0.72,7),tM,0,0.36,-0.48,'dragonTailArmor',2.25);
  }else if(theme==='robe'){ // tudung + rok lebar + sabuk tali + lengan lebar
-  eqPart(g,C(0.42,0.62,12),tM,0,1.86,-0.04,'robeHood');
-  eqPart(g,T(0.34,0.05),eqMat(0xd9a441),0,1.68,0.02,'robeHoodTrim',Math.PI/2.3);
-  eqPart(g,CY(0.52,0.78,0.95),tM,0,0.44,0,'robeSkirt',0,0,0,1,1,0.88);
-  eqPart(g,T(0.4,0.045),eqMat(0xd9a441),0,0.84,0,'robeRope',Math.PI/2,0,0,1,1,0.85);
-  [-1,1].forEach(sd=>eqPart(g,CY(0.13,0.24,0.5),tM,sd*0.68,1.1,0,'robeSleeve',0,0,sd*0.5));
+  eqPart(g,C(0.46,0.6,12),tM,0,1.9,-0.04,'robeHood');
+  eqPart(g,T(0.36,0.045),eqMat(0xd9a441),0,1.7,0.02,'robeHoodTrim',Math.PI/2.3);
+  eqPart(g,CY(0.43,0.56,0.7),tM,0,0.48,0,'robeSkirt',0,0,0,1,1,0.9);
+  eqPart(g,T(0.41,0.04),eqMat(0xd9a441),0,0.82,0,'robeRope',Math.PI/2,0,0,1,1,0.88);
+  [-1,1].forEach(sd=>eqPart(g,CY(0.14,0.2,0.46),tM,sd*0.5,1.1,0,'robeSleeve'+(sd<0?'L':'R'),0,0,sd*0.5));
  }else if(theme==='holy'){ // putih-emas + sayap bahu + lingkaran cahaya
-  eqPart(g,B(1.0,0.82,0.8),tM,0,1.13,0,'holyChest');
+  eqPart(g,CY(0.43,0.4,0.56),tM,0,1.08,0,'holyChest',0,0,0,1,1,0.9);
   [-1,1].forEach(sd=>{for(let i=0;i<3;i++)
-   eqPart(g,C(0.09,0.55-i*0.1,6),eqMat(0xffffff,0xffe082,0.55),sd*(0.58+i*0.12),1.55-i*0.1,-0.18,'holyWingArmor',0.3,0,-sd*(0.95-i*0.2),1,1,0.35);});
+   eqPart(g,C(0.075,0.44-i*0.08,6),eqMat(0xffffff,0xffe082,0.4),sd*(0.48+i*0.07),1.48-i*0.09,-0.16,'holyWingArmor',0.3,0,-sd*(0.95-i*0.2),1,1,0.35);});
   eqPart(g,T(0.3,0.035),new THREE.MeshBasicMaterial({color:0xffe082}),0,2.22,0,'holyHalo',Math.PI/2.4);
-  eqPart(g,O(0.12),new THREE.MeshBasicMaterial({color:0xffd75e}),0,1.22,0.4,'holyArmorGem');
+  eqPart(g,O(0.1),new THREE.MeshBasicMaterial({color:0xffd75e}),0,1.18,0.4,'holyArmorGem');
  }else if(theme==='shadow'){ // runcing gelap + cape robek tak beraturan
-  for(let i=-2;i<=2;i++)eqPart(g,C(0.07,0.42-Math.abs(i)*0.06,6),tM,i*0.18,1.52,-0.1,'shadowSpike',-0.25,0,-i*0.14);
-  [-1,1].forEach(sd=>eqPart(g,C(0.09,0.55,6),tM,sd*0.58,1.5,0,'shadowPauldronSpike',0,0,-sd*0.55));
-  for(let i=0;i<4;i++)eqPart(g,B(0.2,0.95-(i%2)*0.38,0.04),tM,-0.3+i*0.2,0.85,-0.4,'shadowTornCape',0.12,0,(i-1.5)*0.06);
-  eqPart(g,O(0.1),new THREE.MeshBasicMaterial({color:0xa63dff}),0,1.24,0.54,'shadowArmorGem');
+  for(let i=-2;i<=2;i++)eqPart(g,C(0.06,0.34-Math.abs(i)*0.05,6),tM,i*0.15,1.44,-0.1,'shadowSpike',-0.25,0,-i*0.14);
+  [-1,1].forEach(sd=>eqPart(g,C(0.075,0.44,6),tM,sd*0.48,1.46,0,'shadowPauldronSpike',0,0,-sd*0.55));
+  for(let i=0;i<4;i++)eqPart(g,B(0.16,0.72-(i%2)*0.28,0.04),tM,-0.24+i*0.16,0.92,-0.38,'shadowTornCape',0.12,0,(i-1.5)*0.06);
+  eqPart(g,O(0.09),new THREE.MeshBasicMaterial({color:0xa63dff}),0,1.18,0.43,'shadowArmorGem');
  }else if(theme==='frost'){ // plat kristal runcing transparan
-  for(let i=-2;i<=2;i++)eqPart(g,O(0.18),tM,i*0.2,1.34,0.46,'frostPlate',0,0,-i*0.15,0.75,1.5,0.4);
-  [-1,1].forEach(sd=>eqPart(g,C(0.11,0.6,6),tM,sd*0.52,1.62,0,'frostShoulderSpike',0,0,-sd*0.35));
+  for(let i=-2;i<=2;i++)eqPart(g,O(0.14),tM,i*0.15,1.26,0.37,'frostPlate',0,0,-i*0.15,0.75,1.4,0.4);
+  [-1,1].forEach(sd=>eqPart(g,C(0.09,0.48,6),tM,sd*0.46,1.56,0,'frostShoulderSpike',0,0,-sd*0.35));
   eqPart(g,C(0.13,0.55,6),tM,0,1.98,0,'frostCrownSpike');
  }
  if(r>=3&&theme!=='holy')eqPart(g,T(0.5,0.03),new THREE.MeshBasicMaterial({color:0xffb300}),0,0.06,0,'armorLegendRing',Math.PI/2);
@@ -5662,67 +5662,69 @@ function addRelicTheme(orb,it,col){
 function buildArmorVisual(it){
  const g=new THREE.Group();g.name='eqArmor';
  const r=it.rarity,plus=it.plus||0,st=EQ_STYLE[r];
- const glowI=(r===0?0:[0,0.28,0.5,0.8][r])+plus*0.14;
+ const glowI=(r===0?0:[0,0.18,0.3,0.42][r])+plus*0.07;
  let main=st.main;
- if(/Kulit Naga/.test(it.name)&&r<3)main=0x3e7d4e;
+ if(/Kulit Naga/.test(it.name))main=0x2f6b3e; // sisik hijau tetap di Legendary, trim emas
  const matMain=eqMat(main,st.glow,glowI);
- const matTrim=eqMat(st.trim,st.glow,glowI*1.3);
- const bulk=/Plat/.test(it.name)?1.14:1;
- // chestplate melingkari torso + plat depan bersegmen
- const chest=eqMesh(new THREE.CylinderGeometry(0.5*bulk,0.43*bulk,0.8,16),
-  matMain,0,1.12,0,'armorChest');
- chest.scale.set(1,1,0.82);g.add(chest);
- const chestTop=eqMesh(new THREE.SphereGeometry(0.5*bulk,16,12),matMain,0,1.48,0,'armorChestTop');
- chestTop.scale.set(1,0.52,0.82);g.add(chestTop);
- const gorget=eqMesh(new THREE.CylinderGeometry(0.34,0.46,0.22,16),matTrim,0,1.58,0,'armorGorget');
- gorget.scale.set(1,1,0.86);g.add(gorget);
- for(let i=0;i<3;i++){const seg=eqMesh(new THREE.BoxGeometry(0.62-i*0.05,0.22,0.14),
-   i===1?matTrim:matMain,0,1.34-i*0.22,0.4-i*0.02,'armorPlate'+i);
-  seg.rotation.x=0.12-i*0.1;g.add(seg);
-  const back=eqMesh(new THREE.BoxGeometry(0.6-i*0.05,0.22,0.14),
-   matMain,0,1.34-i*0.22,-0.4+i*0.02,'armorBackPlate'+i);
-  back.rotation.x=-0.1+i*0.08;g.add(back);
-  [-1,1].forEach(sd=>{const side=eqMesh(new THREE.BoxGeometry(0.13,0.22,0.5),
-    matMain,sd*0.5*bulk,1.34-i*0.22,0,'armorSidePlate'+i+(sd<0?'L':'R'));g.add(side);});}
+ const matTrim=eqMat(st.trim,st.glow,Math.min(0.55,glowI*1.15));
+ const bulk=/Plat/.test(it.name)?1.05:1;
+ // chestplate tapered mengikuti anatomi chibi KayKit (bbox torso GLB:
+ // dada lebar dunia ~0,79, pinggang ~0,97, leher mulai ~y1,4).
+ // Lebar maks 0,88*bulk, tinggi y0,79-1,37 (pinggang ke leher saja).
+ const chest=eqMesh(new THREE.CylinderGeometry(0.435*bulk,0.405*bulk,0.58,18),
+  matMain,0,1.08,0,'armorChest');
+ chest.scale.set(1,1,0.9);g.add(chest);
+ const chestTop=eqMesh(new THREE.SphereGeometry(0.425*bulk,18,10),matMain,0,1.35,0,'armorChestTop');
+ chestTop.scale.set(1,0.34,0.9);g.add(chestTop);
+ const gorget=eqMesh(new THREE.CylinderGeometry(0.27,0.35,0.11,16),matTrim,0,1.42,0,'armorGorget');
+ gorget.scale.set(1,1,0.9);g.add(gorget);
+ for(let i=0;i<3;i++){const seg=eqMesh(new THREE.BoxGeometry(0.54-i*0.04,0.17,0.08),
+   i===1?matTrim:matMain,0,1.27-i*0.18,0.36-i*0.015,'armorPlate'+i);
+  seg.rotation.x=0.14-i*0.11;g.add(seg);
+  const back=eqMesh(new THREE.BoxGeometry(0.52-i*0.04,0.17,0.08),
+   matMain,0,1.27-i*0.18,-0.36+i*0.015,'armorBackPlate'+i);
+  back.rotation.x=-0.12+i*0.09;g.add(back);
+  [-1,1].forEach(sd=>{const side=eqMesh(new THREE.BoxGeometry(0.09,0.17,0.44),
+    matMain,sd*0.415*bulk,1.27-i*0.18,0,'armorSidePlate'+i+(sd<0?'L':'R'));g.add(side);});}
  // lengan atas tertutup sleeve + bracer
  [-1,1].forEach(sd=>{
-  const sleeve=eqMesh(new THREE.CylinderGeometry(0.19,0.23,0.52,12),matMain,
-   sd*0.62,1.16,0,'armorSleeve'+(sd<0?'L':'R'));
+  const sleeve=eqMesh(new THREE.CylinderGeometry(0.145,0.165,0.46,12),matMain,
+   sd*0.5,1.14,0,'armorSleeve'+(sd<0?'L':'R'));
   sleeve.rotation.z=sd*0.38;g.add(sleeve);
-  const cuff=eqMesh(new THREE.CylinderGeometry(0.24,0.2,0.16,12),matTrim,
-   sd*0.72,0.94,0,'armorCuff'+(sd<0?'L':'R'));
+  const cuff=eqMesh(new THREE.CylinderGeometry(0.165,0.145,0.14,12),matTrim,
+   sd*0.58,0.96,0,'armorCuff'+(sd<0?'L':'R'));
   cuff.rotation.z=sd*0.38;g.add(cuff);});
  // fauld: rok plat berlapis menutupi pinggang-paha atas (semua tema)
- for(let i=0;i<3;i++){const fauld=eqMesh(
-   new THREE.CylinderGeometry(0.47+i*0.05,0.53+i*0.06,0.2,16),
-   i%2?matTrim:matMain,0,0.72-i*0.16,0,'armorFauld'+i);
-  fauld.scale.set(1,1,0.86);g.add(fauld);}
+ for(let i=0;i<2;i++){const fauld=eqMesh(
+   new THREE.CylinderGeometry(0.425+i*0.025,0.455+i*0.03,0.15,16),
+   i%2?matTrim:matMain,0,0.72-i*0.13,0,'armorFauld'+i);
+  fauld.scale.set(1,1,0.88);g.add(fauld);}
  const gem=eqMesh(new THREE.OctahedronGeometry(0.09+plus*0.012),
-  new THREE.MeshBasicMaterial({color:RARITY[r][1]}),0,1.24,0.52,'armorGem');
+  new THREE.MeshBasicMaterial({color:RARITY[r][1]}),0,1.18,0.42,'armorGem');
  if(r>0)g.add(gem);
  // ikat pinggang + gesper
- const belt=eqMesh(new THREE.CylinderGeometry(0.49*bulk,0.5*bulk,0.18,16),matTrim,0,0.82,0,'armorBelt');
- belt.scale.set(1,1,0.86);g.add(belt);
- g.add(eqMesh(new THREE.BoxGeometry(0.18,0.15,0.09),matTrim,0,0.82,0.45,'armorBuckle'));
+ const belt=eqMesh(new THREE.CylinderGeometry(0.435*bulk,0.445*bulk,0.13,16),matTrim,0,0.8,0,'armorBelt');
+ belt.scale.set(1,1,0.9);g.add(belt);
+ g.add(eqMesh(new THREE.BoxGeometry(0.16,0.13,0.07),matTrim,0,0.8,0.4,'armorBuckle'));
  if(/Jubah/.test(it.name)){ // rok jubah menjuntai
-  const skirt=eqMesh(new THREE.CylinderGeometry(0.5,0.74,0.95,16),matMain,0,0.44,0,'armorSkirt');
-  skirt.scale.set(1,1,0.88);g.add(skirt);}
+  const skirt=eqMesh(new THREE.CylinderGeometry(0.42,0.55,0.68,16),matMain,0,0.48,0,'armorSkirt');
+  skirt.scale.set(1,1,0.9);g.add(skirt);}
  { // shoulder pads kiri-kanan (semua rarity)
   [-1,1].forEach(side=>{
-   const pad=eqMesh(new THREE.SphereGeometry(0.34,16,12),matMain,
-    side*0.55,1.42,0,'armorShoulder'+(side<0?'L':'R'));
-   pad.scale.set(1,0.78,1.05);g.add(pad);
-   const rim=eqMesh(new THREE.TorusGeometry(0.3,0.055,8,20),matTrim,
-    side*0.55,1.32,0,'armorShoulderRim'+(side<0?'L':'R'));
+   const pad=eqMesh(new THREE.SphereGeometry(0.19,16,12),matMain,
+    side*0.42,1.35,0,'armorShoulder'+(side<0?'L':'R'));
+   pad.scale.set(1.05,0.68,1.02);g.add(pad);
+   const rim=eqMesh(new THREE.TorusGeometry(0.165,0.032,8,20),matTrim,
+    side*0.42,1.29,0,'armorShoulderRim'+(side<0?'L':'R'));
    rim.rotation.x=Math.PI/2;g.add(rim);
-   if(r>=2){const spike=eqMesh(new THREE.ConeGeometry(0.09,0.34,8),matTrim,
-     side*0.66,1.68,0,'armorSpike'+(side<0?'L':'R'));
+   if(r>=2){const spike=eqMesh(new THREE.ConeGeometry(0.065,0.26,8),matTrim,
+     side*0.52,1.52,0,'armorSpike'+(side<0?'L':'R'));
     spike.rotation.z=-side*0.45;g.add(spike);}});
   // helm / mahkota
   if(r<3){
-   const helm=eqMesh(new THREE.SphereGeometry(0.62,18,12,0,Math.PI*2,0,Math.PI*0.62),
+   const helm=eqMesh(new THREE.SphereGeometry(0.6,18,12,0,Math.PI*2,0,Math.PI*0.62),
     matMain,0,2.02,0,'armorHelm');helm.scale.set(1,1,0.94);g.add(helm);
-   const brim=eqMesh(new THREE.CylinderGeometry(0.63,0.65,0.13,18),matTrim,0,1.94,0,'armorHelmBrim');
+   const brim=eqMesh(new THREE.CylinderGeometry(0.6,0.62,0.11,18),matTrim,0,1.94,0,'armorHelmBrim');
    brim.scale.set(1,1,0.94);g.add(brim);
    [-1,1].forEach(sd=>{const cheek=eqMesh(new THREE.BoxGeometry(0.1,0.34,0.42),matMain,
      sd*0.56,1.76,0.02,'armorCheek'+(sd<0?'L':'R'));g.add(cheek);});
@@ -5745,10 +5747,10 @@ function buildArmorVisual(it){
   }
  }
  if(r>=2){ // cape di punggung (belakang = -Z), bersegmen agar bisa bergoyang
-  const cape=new THREE.Group();cape.name='eqCape';cape.position.set(0,1.46,-0.46);
+  const cape=new THREE.Group();cape.name='eqCape';cape.position.set(0,1.38,-0.4);
   const matCape=eqMat(st.cape,st.glow,glowI*0.7);
-  for(let i=0;i<3;i++){const seg=eqMesh(new THREE.BoxGeometry(0.84+i*0.12,0.44,0.07),
-    matCape,0,-0.2-i*0.4,-0.03-i*0.07,'capeSeg'+i);
+  for(let i=0;i<3;i++){const seg=eqMesh(new THREE.BoxGeometry(0.6+i*0.07,0.34,0.05),
+    matCape,0,-0.16-i*0.3,-0.02-i*0.05,'capeSeg'+i);
    seg.rotation.x=0.1+i*0.09;cape.add(seg);}
   const clasp=eqMesh(new THREE.OctahedronGeometry(0.1),
    new THREE.MeshBasicMaterial({color:RARITY[r][1]}),0,0.02,0.05,'capeClasp');
@@ -5756,7 +5758,7 @@ function buildArmorVisual(it){
  }
  addArmorTheme(g,it,matMain,matTrim,glowI);
  g.userData.variant='armor:'+eqTheme(it.name);
- const s=1+r*0.03+plus*0.008;g.scale.setScalar(s);
+ const s=1+plus*0.004;g.scale.setScalar(s); // rarity tidak mengubah proporsi
  return g;
 }
 function buildRingVisual(it){
@@ -5815,8 +5817,8 @@ function buildRelicVisual(it){
    dikonversi: lokal bone = lama/1,18 - posisi bind bone. */
 const EQ_MODEL_SCALE=1.18;
 const EQ_BONE_POS={hips:[0,0.406,0],spine:[0,0.598,0],chest:[0,0.973,0],head:[0,1.241,0]};
-const EQ_FIT={warrior:{w:1.03,head:1},knight:{w:1.01,head:1.02},
- mage:{w:0.97,head:0.98},cleric:{w:0.94,head:1.1}};
+const EQ_FIT={warrior:{w:1,head:1},knight:{w:0.99,head:1.02},
+ mage:{w:0.98,head:0.98},cleric:{w:0.96,head:1.08}};
 function eqBoneNameFor(child){
  const n=child.name||'';
  if(/SleeveL$/.test(n))return'upperarm.l';
@@ -5841,10 +5843,10 @@ function splitArmorToBones(armor){
   if(bone==='upperarm.l'||bone==='upperarm.r'){
    /* sumbu Y lokal upperarm = sepanjang lengan ke siku */
    child.position.set(0,0.1,0);child.rotation.set(0,0,0);
-   child.scale.set(0.85,0.62,0.85);
+   child.scale.set(0.92,0.66,0.92);
   }else if(bone==='lowerarm.l'||bone==='lowerarm.r'){
    child.position.set(0,0.17,0);child.rotation.set(0,0,0);
-   child.scale.set(0.8,0.55,0.8);
+   child.scale.set(0.9,0.6,0.9);
   }else{
    const bp=EQ_BONE_POS[bone],k=1/EQ_MODEL_SCALE;
    const w=bone==='head'?fit.head:fit.w;
