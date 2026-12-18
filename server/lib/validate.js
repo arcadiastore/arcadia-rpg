@@ -1,0 +1,92 @@
+'use strict';
+/* Validasi save terhadap DATABASE RESMI server (data/*.json).
+ * Item ngarang (nama/stat/rarity di luar database) ditolak 422 —
+ * termasuk untuk GM: GM bebas lonjakan & job, tapi item harus sah. */
+const ITEMS_DB = require('../data/items.json');
+const ZONES_DB = require('../data/zones.json');
+const QUESTS_DB = require('../data/quests.json');
+const config = require('../config');
+
+const byId = {}; const bySlotName = {};
+for (const it of ITEMS_DB.items) {
+  byId[it.id] = it;
+  bySlotName[it.slot + '|' + it.name] = it;
+}
+const RARITY_NAMES = ITEMS_DB.rarityNames;
+const MULT = ITEMS_DB.rarityMult;
+
+function parseItemName(name) {
+  // "Legendary Pedang Naga Lv25" -> {rarity:3, base:'Pedang Naga', lv:25}
+  if (typeof name !== 'string') return null;
+  const m = name.match(/^(Common|Rare|Epic|Legendary) (.+) Lv(\d+)$/);
+  if (!m) return null;
+  return { rarity: RARITY_NAMES.indexOf(m[1]), base: m[2], lv: +m[3] };
+}
+
+function validateItem(it) {
+  if (!it || typeof it !== 'object') return 'item bukan objek';
+  const parsed = parseItemName(it.name);
+  if (!parsed) return 'nama item tidak sah: ' + it.name;
+  const def = it.itemId ? byId[it.itemId] : bySlotName[it.slot + '|' + parsed.base];
+  if (!def) return 'item tidak ada di database: ' + it.name;
+  if (def.slot !== it.slot) return 'slot item salah: ' + it.name;
+  if (def.name !== parsed.base) return 'itemId tidak cocok nama: ' + it.name;
+  if (it.rarity !== parsed.rarity || !def.rarities.includes(it.rarity))
+    return 'rarity item tidak sah: ' + it.name;
+  if (it.lv !== parsed.lv || it.lv < 1 || it.lv > 99)
+    return 'level item tidak sah: ' + it.name;
+  const plus = it.plus || 0;
+  if (plus < 0 || plus > config.LIMITS.plusMax) return 'enchant item tidak sah: ' + it.name;
+  // Stat tidak boleh melebihi formula database (+12% per enchant, toleransi 2)
+  const base = 2 + it.lv * 0.9, mult = MULT[it.rarity] * (1 + 0.12 * plus);
+  const cap = {
+    atk: Math.round(base * (it.slot === 'Weapon' ? 2.2 : 0.4) * mult) + 2,
+    def: Math.round(base * (it.slot === 'Armor' ? 1.4 : 0.3) * mult) + 2,
+    hp: Math.round(base * 6 * mult) + 2,
+  };
+  for (const k of ['atk', 'def', 'hp']) {
+    if (!isFinite(+it[k]) || +it[k] < 0 || +it[k] > cap[k])
+      return 'stat ' + k + ' melebihi database: ' + it.name + ' (' + it[k] + '>' + cap[k] + ')';
+  }
+  if (!isFinite(+it.crit || 0) || (+it.crit || 0) > 0.06)
+    return 'crit melebihi database: ' + it.name;
+  return null;
+}
+
+function validateSaveContent(save) {
+  const P = (save && save.P) || null;
+  if (!P || typeof P !== 'object') return 'save tanpa data pemain (P)';
+  const inv = Array.isArray(P.inventory) ? P.inventory : [];
+  if (inv.length > config.LIMITS.invMax) return 'inventory melebihi batas';
+  for (const it of inv) { const e = validateItem(it); if (e) return e; }
+  const eq = P.equipment || {};
+  for (const slot of Object.keys(eq)) {
+    if (!eq[slot]) continue;
+    if (eq[slot].slot !== slot) return 'equipment slot ' + slot + ' berisi item slot lain';
+    const e = validateItem(eq[slot]); if (e) return e;
+  }
+  // Posisi harus dalam batas zona resmi
+  const zone = ZONES_DB.zones[P.zone | 0];
+  if (zone && isFinite(+P.x) && isFinite(+P.z)) {
+    const b = zone.bounds;
+    if (P.x < b.xMin - 30 || P.x > b.xMax + 30 || P.z < b.zMin - 30 || P.z > b.zMax + 30)
+      return 'posisi di luar batas zona ' + zone.name;
+  }
+  // Progres quest sah
+  if (P.questIdx != null && (P.questIdx < 0 || P.questIdx > QUESTS_DB.questsPerJob))
+    return 'progres quest tidak sah';
+  return null;
+}
+
+function validatePosition(body) {
+  const x = +body.x, z = +body.z;
+  const zone = ZONES_DB.zones[Math.max(0, Math.min(7, body.zone | 0))];
+  if (!isFinite(x) || !isFinite(z)) return 'posisi tidak valid';
+  const b = zone.bounds;
+  if (x < b.xMin - 30 || x > b.xMax + 30 || z < b.zMin - 30 || z > b.zMax + 30)
+    return 'posisi di luar batas zona ' + zone.name;
+  return null;
+}
+
+module.exports = { validateItem, validateSaveContent, validatePosition,
+  ITEMS_DB, byId };
