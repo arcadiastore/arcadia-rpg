@@ -14,6 +14,10 @@ for (const it of ITEMS_DB.items) {
 }
 const RARITY_NAMES = ITEMS_DB.rarityNames;
 const MULT = ITEMS_DB.rarityMult;
+const SLOT_FACTORS = (ITEMS_DB.statFormula && ITEMS_DB.statFormula.slotFactors) || {};
+const LEGACY_SLOT = ITEMS_DB.legacySlots ||
+  { Weapon: 'WeaponR', Armor: 'Tshirt', Ring: 'Acc', Relic: 'Acc' };
+const normSlot = slot => LEGACY_SLOT[slot] || slot;
 
 function parseItemName(name) {
   // "Legendary Pedang Naga Lv25" -> {rarity:3, base:'Pedang Naga', lv:25}
@@ -27,9 +31,13 @@ function validateItem(it) {
   if (!it || typeof it !== 'object') return 'item bukan objek';
   const parsed = parseItemName(it.name);
   if (!parsed) return 'nama item tidak sah: ' + it.name;
-  const def = it.itemId ? byId[it.itemId] : bySlotName[it.slot + '|' + parsed.base];
+  const slot = normSlot(it.slot); // slot lama (Weapon/Armor/Ring/Relic) tetap sah
+  let def = it.itemId ? byId[it.itemId] : null;
+  if (!def && it.itemId) // itemId lama: weapon-…/armor-…/ring-…/relic-…
+    def = byId[slot.toLowerCase() + it.itemId.slice(it.itemId.indexOf('-'))];
+  if (!def) def = bySlotName[slot + '|' + parsed.base];
   if (!def) return 'item tidak ada di database: ' + it.name;
-  if (def.slot !== it.slot) return 'slot item salah: ' + it.name;
+  if (def.slot !== slot) return 'slot item salah: ' + it.name;
   if (def.name !== parsed.base) return 'itemId tidak cocok nama: ' + it.name;
   if (it.rarity !== parsed.rarity || !def.rarities.includes(it.rarity))
     return 'rarity item tidak sah: ' + it.name;
@@ -39,13 +47,17 @@ function validateItem(it) {
   if (plus < 0 || plus > config.LIMITS.plusMax) return 'enchant item tidak sah: ' + it.name;
   // Stat tidak boleh melebihi formula database (+12% per enchant, toleransi 2)
   const base = 2 + it.lv * 0.9, mult = MULT[it.rarity] * (1 + 0.12 * plus);
+  const f = SLOT_FACTORS[slot] || [0.55, 0.3, 3, 0, 0];
   const cap = {
-    atk: Math.round(base * (it.slot === 'Weapon' ? 2.2 : 0.4) * mult) + 2,
-    def: Math.round(base * (it.slot === 'Armor' ? 1.4 : 0.3) * mult) + 2,
-    hp: Math.round(base * 6 * mult) + 2,
+    atk: Math.round(base * f[0] * mult) + 2,
+    def: Math.round(base * f[1] * mult) + 2,
+    hp: Math.round(base * f[2] * mult) + 2,
+    speed: f[3] * mult + 0.005,
+    regen: base * f[4] * mult + 0.5,
   };
-  for (const k of ['atk', 'def', 'hp']) {
-    if (!isFinite(+it[k]) || +it[k] < 0 || +it[k] > cap[k])
+  for (const k of ['atk', 'def', 'hp', 'speed', 'regen']) {
+    const v = +it[k] || 0;
+    if (!isFinite(v) || v < 0 || v > cap[k])
       return 'stat ' + k + ' melebihi database: ' + it.name + ' (' + it[k] + '>' + cap[k] + ')';
   }
   if (!isFinite(+it.crit || 0) || (+it.crit || 0) > 0.06)
@@ -62,7 +74,8 @@ function validateSaveContent(save) {
   const eq = P.equipment || {};
   for (const slot of Object.keys(eq)) {
     if (!eq[slot]) continue;
-    if (eq[slot].slot !== slot) return 'equipment slot ' + slot + ' berisi item slot lain';
+    if (normSlot(eq[slot].slot) !== normSlot(slot))
+      return 'equipment slot ' + slot + ' berisi item slot lain';
     const e = validateItem(eq[slot]); if (e) return e;
   }
   // Posisi harus dalam batas map resmi (koordinat lokal per map).
