@@ -74,21 +74,43 @@ setelah idle lama; kalau putus, ulangi Run All dari awal.
 - **CUDA out of memory saat tekstur** — notebook otomatis jatuh ke GLB
   bentuk saja (`hero-*-bentuk.glb` tetap terunduh sebagai
   `hero-cowok.glb`/`hero-cewek.glb`). Kirim saja ke Adi, atau turunkan
-  `OCTREE = 192` di sel Konfigurasi lalu Run All lagi.
+  `OCTREE = 160` di sel Konfigurasi lalu Run All lagi.
 - **Install ekstensi rasterizer GAGAL** — tekstur mungkin tidak jalan,
   tetapi bentuk tetap dihasilkan. Catat pesan errornya dan kirim ke Adi.
 - **Hasil kurang bagus** (wajah/pakaian belakang berantakan — wajar untuk
-  satu foto): ganti `SEED`, naikkan `OCTREE = 384`, atau pakai foto
+  satu foto): ganti `SEED`, naikkan `OCTREE = 256`, atau pakai foto
   referensi yang lebih bersih, lalu Run All lagi.
 - **Upload tidak muncul / file tidak dikenal** — nama file harus persis
   `idle-cowok.png` dan `idle-cewek.png`.
 - **Runtime disconnect di tengah** — file di Colab hilang. Run All ulang;
   unduh GLB segera setelah selesai.
 
+## Versi terpin (jangan diubah)
+
+Run nyata di Colab T4 (19 Des 2026) menemukan tiga kegagalan berurutan,
+semuanya soal versi: (1) transformers/diffusers terbaru (5.x) gagal memuat
+checkpoint — `Unexpected key main_image_encoder...` karena penamaan CLIP
+berubah; (2) pin sebagian membuat `huggingface_hub` turun, lalu paket
+`kernels` bawaan Colab gagal `ImportError: IncompleteSnapshotError`
+(nama itu baru ada di huggingface_hub 1.x); (3) sesi crash RAM.
+
+Perbaikannya di sel install: **semua paket dipin sekaligus** ke era rilis
+Hunyuan3D-2 yang saling menerima dan punya wheel Python 3.13 —
+`transformers==4.46.3`, `diffusers==0.31.0`, `accelerate==1.2.1`,
+`huggingface_hub==0.26.2`, `tokenizers==0.20.3`, `safetensors==0.4.5`,
+`numpy==2.1.3`, `pillow==11.0.0`, `rembg==2.0.65`,
+`onnxruntime==1.20.1` (CPU; versi GPU lama butuh CUDA 12, Colab kini
+CUDA 13), `xatlas==0.0.11`, `pymeshlab==2025.7.post1`, dll — plus
+`kernels` dihapus dan shim `IncompleteSnapshotError` dipasang.
+RAM diringankan: gambar di-resize maks 512px, karakter diproses
+satu-satu dengan pembebasan memori, `OCTREE` default 192,
+`num_chunks=100000`, build rasterizer `MAX_JOBS=2`.
+
 ## Catatan jujur
 
-Notebook ini **belum dijalankan Adi di Colab** (Adi tidak punya sesi Colab
-Yahana) — sintaks dan alurnya sudah divalidasi lokal dan mengikuti API
-resmi Hunyuan3D-2, tetapi hasil pertama di T4 adalah uji sebenarnya.
-Kalau ada sel yang error, kirim tangkapan layar/pesan errornya ke Adi
-untuk diperbaiki.
+Notebook sudah dijalankan di Colab T4 dan error versi di atas nyata;
+pin final ini hasil perbaikan dari error tersebut, tetapi run penuh
+sampai GLB jadi belum terverifikasi. Kalau ada sel yang error, kirim
+tangkapan layar/pesan errornya ke Adi untuk diperbaiki. Bila setelah
+install muncul peringatan versi lama masih termuat: **Runtime →
+Restart session**, lalu Run All lagi.
