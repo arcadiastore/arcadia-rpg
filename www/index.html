@@ -5339,7 +5339,7 @@ function refreshWeapon(){
  const rarity=wit?wit.rarity:0, wplus=wit?(wit.plus||0):0;
  const glow=[0,0x2f7fe0,0xa63dff,0xffa500][rarity];
  const glowI=[0,0.65,0.95,1.35][rarity]+wplus*0.22;
- const wScale=[1,1.1,1.22,1.38][rarity]+wplus*0.035;
+ const wScale=([1,1.1,1.22,1.38][rarity]+wplus*0.035)*0.84;
  const attach=(model,slotName,holderName,isMain)=>{
   loadModel(model).then(gltf=>{
    if(token!==weaponToken||root!==playerModelRoot)return;
@@ -5388,7 +5388,7 @@ function eqVisualDesc(it){
  const r=it.rarity,plus=it.plus||0;
  const glowTxt=['tanpa glow','glow biru','glow ungu + aura partikel','glow emas + aura partikel'][r]
   +(plus?' (enchant +'+plus+' makin terang)':'');
- return it.name+' — bentuk: '+eqShapeLabel(it)+' ('+RARITY[r][0]+'), '+glowTxt;
+ return it.name+' — bentuk: '+eqShapeLabel(it)+(it.slot==='Armor'&&r===3?' + mahkota emas':'')+' ('+RARITY[r][0]+'), '+glowTxt;
 }
 function eqMat(color,emissive,intensity,opts){
  const m=new THREE.MeshLambertMaterial(Object.assign({color,flatShading:true,transparent:false,opacity:1},opts||{}));
@@ -5669,11 +5669,11 @@ function buildArmorVisual(it){
  const matTrim=eqMat(st.trim,st.glow,glowI*1.3);
  const bulk=/Plat/.test(it.name)?1.14:1;
  // chestplate melingkari torso + plat depan bersegmen
- const chest=eqMesh(new THREE.CylinderGeometry(0.53*bulk,0.45*bulk,0.8,16),
+ const chest=eqMesh(new THREE.CylinderGeometry(0.5*bulk,0.43*bulk,0.8,16),
   matMain,0,1.12,0,'armorChest');
- chest.scale.set(1,1,0.86);g.add(chest);
- const chestTop=eqMesh(new THREE.SphereGeometry(0.53*bulk,16,12),matMain,0,1.48,0,'armorChestTop');
- chestTop.scale.set(1,0.52,0.86);g.add(chestTop);
+ chest.scale.set(1,1,0.82);g.add(chest);
+ const chestTop=eqMesh(new THREE.SphereGeometry(0.5*bulk,16,12),matMain,0,1.48,0,'armorChestTop');
+ chestTop.scale.set(1,0.52,0.82);g.add(chestTop);
  const gorget=eqMesh(new THREE.CylinderGeometry(0.34,0.46,0.22,16),matTrim,0,1.58,0,'armorGorget');
  gorget.scale.set(1,1,0.86);g.add(gorget);
  for(let i=0;i<3;i++){const seg=eqMesh(new THREE.BoxGeometry(0.62-i*0.05,0.22,0.14),
@@ -5720,28 +5720,28 @@ function buildArmorVisual(it){
     spike.rotation.z=-side*0.45;g.add(spike);}});
   // helm / mahkota
   if(r<3){
-   const helm=eqMesh(new THREE.SphereGeometry(0.44,18,12,0,Math.PI*2,0,Math.PI*0.62),
-    matMain,0,1.68,0,'armorHelm');helm.scale.set(1,1,0.94);g.add(helm);
-   const brim=eqMesh(new THREE.CylinderGeometry(0.45,0.47,0.12,18),matTrim,0,1.64,0,'armorHelmBrim');
+   const helm=eqMesh(new THREE.SphereGeometry(0.62,18,12,0,Math.PI*2,0,Math.PI*0.62),
+    matMain,0,2.02,0,'armorHelm');helm.scale.set(1,1,0.94);g.add(helm);
+   const brim=eqMesh(new THREE.CylinderGeometry(0.63,0.65,0.13,18),matTrim,0,1.94,0,'armorHelmBrim');
    brim.scale.set(1,1,0.94);g.add(brim);
    [-1,1].forEach(sd=>{const cheek=eqMesh(new THREE.BoxGeometry(0.1,0.34,0.42),matMain,
-     sd*0.4,1.46,0.02,'armorCheek'+(sd<0?'L':'R'));g.add(cheek);});
-   const neck=eqMesh(new THREE.BoxGeometry(0.62,0.36,0.12),matMain,0,1.46,-0.36,'armorNeckGuard');
+     sd*0.56,1.76,0.02,'armorCheek'+(sd<0?'L':'R'));g.add(cheek);});
+   const neck=eqMesh(new THREE.BoxGeometry(0.62,0.36,0.12),matMain,0,1.76,-0.5,'armorNeckGuard');
    neck.rotation.x=0.15;g.add(neck);
-   g.add(eqMesh(new THREE.BoxGeometry(0.1,0.36,0.07),matTrim,0,1.5,0.42,'armorNoseGuard'));
+   g.add(eqMesh(new THREE.BoxGeometry(0.1,0.36,0.07),matTrim,0,1.84,0.58,'armorNoseGuard'));
    if(r===2)[-1,1].forEach(side=>{
     const horn=eqMesh(new THREE.ConeGeometry(0.1,0.52,8),matTrim,
-     side*0.46,1.9,0,'armorHorn'+(side<0?'L':'R'));
+     side*0.62,2.2,0,'armorHorn'+(side<0?'L':'R'));
     horn.rotation.z=-side*0.85;g.add(horn);});
   }else{ // mahkota emas Legendary
-   const band=eqMesh(new THREE.CylinderGeometry(0.42,0.44,0.2,16),
-    eqMat(0xffc107,0xffa500,0.7+plus*0.15),0,1.84,0,'armorCrown');
+   const band=eqMesh(new THREE.CylinderGeometry(0.58,0.6,0.2,16),
+    eqMat(0xffc107,0xffa500,0.7+plus*0.15),0,2.2,0,'armorCrown');
    g.add(band);
    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;
     g.add(eqMesh(new THREE.ConeGeometry(0.075,0.3,6),
-     eqMat(0xffd75e,0xffa500,0.8),Math.cos(a)*0.41,2.06,Math.sin(a)*0.41,'armorCrownSpike'+i));}
+     eqMat(0xffd75e,0xffa500,0.8),Math.cos(a)*0.57,2.44,Math.sin(a)*0.57,'armorCrownSpike'+i));}
    g.add(eqMesh(new THREE.OctahedronGeometry(0.11),
-    new THREE.MeshBasicMaterial({color:0xff5252}),0,1.86,0.45,'armorCrownGem'));
+    new THREE.MeshBasicMaterial({color:0xff5252}),0,2.22,0.62,'armorCrownGem'));
   }
  }
  if(r>=2){ // cape di punggung (belakang = -Z), bersegmen agar bisa bergoyang
@@ -5764,7 +5764,7 @@ function buildRingVisual(it){
  const holder=new THREE.Group();holder.name='eqRingOrbit';
  const col=r===0?0xdfe6ee:RARITY[r][1];
  const ring=new THREE.Group();ring.name='eqRing';
- ring.position.set(0.88,1.08,0);
+ ring.position.set(0,0.02,0);ring.scale.setScalar(0.5);
  const band=eqMesh(new THREE.TorusGeometry(0.21+plus*0.012,0.05,10,26),
   new THREE.MeshBasicMaterial({color:col}),0,0,0,'ringBand');
  ring.add(band);
@@ -5783,7 +5783,8 @@ function buildRelicVisual(it){
  const r=it.rarity,plus=it.plus||0;
  const g=new THREE.Group();g.name='eqRelic';
  const col=r===0?0xcfd8dc:RARITY[r][1];
- const orb=new THREE.Group();orb.name='relicOrb';orb.position.set(-0.78,2.02,0.1);
+ const orb=new THREE.Group();orb.name='relicOrb';
+ orb.position.set(-0.58,0.78,0.12);orb.scale.setScalar(0.82);
  const core=eqMesh(new THREE.OctahedronGeometry(0.2+plus*0.016),
   new THREE.MeshBasicMaterial({color:col}),0,0,0,'relicCore');
  core.scale.set(1,1.55,1);orb.add(core);
@@ -5795,32 +5796,134 @@ function buildRelicVisual(it){
   new THREE.MeshBasicMaterial({color:col}),0,0,0,'relicOrbitRing');
  orbit.rotation.x=Math.PI/2.6;orb.add(orbit);
  addRelicTheme(orb,it,col);orb.userData.variant='relic:'+eqTheme(it.name);
- g.add(orb);eqFx.relicOrb=orb;eqFx.relicRing=orbit;
- // aura lantai di kaki
+ g.add(orb);eqFx.relicOrb=orb;eqFx.relicRing=orbit;eqFx.relicBaseY=0.78;
+ // aura lantai tetap di kaki (grup pemain), bukan ikut miring dada
+ const auraG=new THREE.Group();auraG.name='eqRelicAura';
  const aura=eqMesh(new THREE.RingGeometry(0.72,0.98+plus*0.05,36),
   new THREE.MeshBasicMaterial({color:col,transparent:true,
    opacity:0.3+r*0.1+plus*0.05,side:THREE.DoubleSide,depthWrite:false}),
   0,0.05,0,'relicAura');
- aura.rotation.x=-Math.PI/2;g.add(aura);eqFx.relicAura=aura;
- return g;
+ aura.rotation.x=-Math.PI/2;auraG.add(aura);eqFx.relicAura=aura;
+ return {orb:g,aura:auraG};
+}
+/* ---- pasang equip ke bone skeleton KayKit ----
+   Nama bone asli dari GLB warrior/knight/mage/cleric (sama semua job):
+   hips, spine, chest, head, upperarm.l/r, lowerarm.l/r, wrist.l/r,
+   hand.l/r, handslot.l/r. Posisi bind: hips y0,406 spine y0,598
+   chest y0,973 head y1,241 (satuan model, root diskala 1,18).
+   Koordinat builder armor lama = ruang pemain (model x1,18), jadi
+   dikonversi: lokal bone = lama/1,18 - posisi bind bone. */
+const EQ_MODEL_SCALE=1.18;
+const EQ_BONE_POS={hips:[0,0.406,0],spine:[0,0.598,0],chest:[0,0.973,0],head:[0,1.241,0]};
+const EQ_FIT={warrior:{w:1.03,head:1},knight:{w:1.01,head:1.02},
+ mage:{w:0.97,head:0.98},cleric:{w:0.94,head:0.97}};
+function eqBoneNameFor(child){
+ const n=child.name||'';
+ if(/SleeveL$/.test(n))return'upperarm.l';
+ if(/SleeveR$/.test(n))return'upperarm.r';
+ if(/CuffL$/.test(n))return'lowerarm.l';
+ if(/CuffR$/.test(n))return'lowerarm.r';
+ if(/Helm|Crown|Cheek|NeckGuard|NoseGuard|armorHorn|robeHood|holyHalo|frostCrown|dragonHornArmor|plateCrest/.test(n))return'head';
+ if(/Fauld|armorBelt|armorBuckle|armorSkirt|robeSkirt|robeRope|dragonTailArmor|armorLegendRing/.test(n))return'hips';
+ return'chest';
+}
+function splitArmorToBones(armor){
+ const fit=EQ_FIT[P.job]||EQ_FIT.warrior;
+ const as=(armor.scale&&armor.scale.x)||1;
+ const parts={};
+ const holderFor=bone=>{
+  if(!parts[bone]){const h=new THREE.Group();
+   h.name='eqArmor_'+bone;h.userData.eqBone=bone;parts[bone]=h;}
+  return parts[bone];};
+ [...armor.children].forEach(child=>{
+  const bone=eqBoneNameFor(child),holder=holderFor(bone);
+  armor.remove(child);
+  if(bone==='upperarm.l'||bone==='upperarm.r'){
+   /* sumbu Y lokal upperarm = sepanjang lengan ke siku */
+   child.position.set(0,0.1,0);child.rotation.set(0,0,0);
+   child.scale.set(0.85,0.62,0.85);
+  }else if(bone==='lowerarm.l'||bone==='lowerarm.r'){
+   child.position.set(0,0.17,0);child.rotation.set(0,0,0);
+   child.scale.set(0.8,0.55,0.8);
+  }else{
+   const bp=EQ_BONE_POS[bone],k=1/EQ_MODEL_SCALE;
+   const w=bone==='head'?fit.head:fit.w;
+   child.position.set(child.position.x*k*w*as,
+    child.position.y*k*as-bp[1],child.position.z*k*w*as);
+   const cs=child.scale;
+   child.scale.set((cs.x||1)*k*w*as,(cs.y||1)*k*as,(cs.z||1)*k*w*as);
+  }
+  holder.add(child);
+ });
+ return parts;
+}
+function eqFindBone(root,name){
+ let found=null;
+ const walk=o=>{
+  if(found||!o)return;
+  if(o!==root&&/^weaponHolder[RL]$/.test(o.name||''))return;
+  if(o.name===name){found=o;return;}
+  (o.children||[]).forEach(walk);};
+ walk(root);return found;
+}
+function clearEqVisual(){
+ if(!playerMesh)return;
+ const kill=[];
+ playerMesh.traverse(o=>{
+  if(o!==playerMesh&&/^(eqVisual|eqArmor_.+|eqRingOrbit|eqRelic|eqRelicAura)$/.test(o.name||''))
+   kill.push(o);});
+ kill.forEach(o=>{
+  if(o.parent)o.parent.remove(o);
+  o.traverse(m=>{if(m.isMesh){
+   if(m.geometry&&m.geometry.dispose)m.geometry.dispose();
+   if(m.material&&m.material.dispose)m.material.dispose();}});});
+ eqVisualGroup=null;
+}
+function hideBuiltinArmor(root,hide){
+ if(!root)return;
+ root.traverse(o=>{
+  if(/(_Hat|_Helmet|_Cape)$/.test(o.name||''))o.visible=!hide;});
 }
 function refreshEquipmentVisual(){
  if(!playerMesh||!P)return;
- if(eqVisualGroup&&eqVisualGroup.parent)eqVisualGroup.parent.remove(eqVisualGroup);
+ clearEqVisual();
  eqFx={};
  eqVisualGroup=new THREE.Group();eqVisualGroup.name='eqVisual';
- eqVisualGroup.userData.keep=true;
- if(P.equipment.Armor)eqVisualGroup.add(buildArmorVisual(P.equipment.Armor));
- if(P.equipment.Ring)eqVisualGroup.add(buildRingVisual(P.equipment.Ring));
- if(P.equipment.Relic)eqVisualGroup.add(buildRelicVisual(P.equipment.Relic));
- playerMesh.add(eqVisualGroup);
+ eqVisualGroup.userData.keep=true;playerMesh.add(eqVisualGroup);
+ const root=playerModelRoot;
+ hideBuiltinArmor(root,!!P.equipment.Armor);
+ if(P.equipment.Armor){
+  const armor=buildArmorVisual(P.equipment.Armor);
+  if(root){
+   const parts=splitArmorToBones(armor);
+   for(const bone of Object.keys(parts)){
+    const b=eqFindBone(root,bone);
+    (b||root).add(parts[bone]);}
+   if(parts.chest)parts.chest.userData.variant=armor.userData.variant;
+   eqFx.cape=parts.chest?parts.chest.getObjectByName('eqCape'):null;
+  }else eqVisualGroup.add(armor);
+ }
+ if(P.equipment.Ring){
+  const ring=buildRingVisual(P.equipment.Ring);
+  const hand=root&&eqFindBone(root,'hand.r');
+  if(hand)hand.add(ring);
+  else if(root)(eqFindBone(root,'chest')||root).add(ring);
+  else{ring.position.set(0.88,1.08,0);eqVisualGroup.add(ring);}
+ }
+ if(P.equipment.Relic){
+  const relic=buildRelicVisual(P.equipment.Relic);
+  const chest=root&&eqFindBone(root,'chest');
+  if(chest)chest.add(relic.orb);
+  else{relic.orb.position.set(0,1.15,0);eqVisualGroup.add(relic.orb);}
+  eqVisualGroup.add(relic.aura);
+ }
  refreshWeapon();
 }
 function updateEqVisual(dt,t){
  if(eqFx.ringHolder)eqFx.ringHolder.rotation.y=t*2.1;
- if(eqFx.ring){eqFx.ring.position.y=1.08+Math.sin(t*3.1)*0.14;
+ if(eqFx.ring){eqFx.ring.position.y=0.02+Math.sin(t*3.1)*0.03;
   eqFx.ring.rotation.y=-t*2.1;eqFx.ring.rotation.x=Math.sin(t*2.3)*0.35;}
- if(eqFx.relicOrb){eqFx.relicOrb.position.y=2.02+Math.sin(t*2.4)*0.13;
+ if(eqFx.relicOrb){eqFx.relicOrb.position.y=(eqFx.relicBaseY||0.78)+Math.sin(t*2.4)*0.09;
   eqFx.relicOrb.rotation.y=t*2.6;}
  if(eqFx.relicRing)eqFx.relicRing.rotation.z=t*3.2;
  if(eqFx.relicAura){const p=1+Math.sin(t*3)*0.07;
