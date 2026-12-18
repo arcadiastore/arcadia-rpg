@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "currency": "gems",
  "cost1": 10,
  "cost10": 90,
@@ -10,6 +10,22 @@
   "Legendary": 0.03
  },
  "pityLegendary": 50,
+ "softPity": {
+  "start": 35,
+  "legendaryRateIncreasePerPull": 0.04,
+  "note": "Mulai pull ke-35 tanpa Legendary, rate Legendary naik +4% per pull sampai hard pity pull ke-50."
+ },
  "guarantee10xMinRarity": 2,
- "note": "Permata hanya dari gameplay; rate transparan."
+ "duplicateConversion": {
+  "Epic": {
+   "dust": 40,
+   "gold": 1000
+  },
+  "Legendary": {
+   "dust": 100,
+   "gold": 3000
+  },
+  "note": "Item Epic/Legendary yang sudah dimiliki (itemId+rarity sama) berubah jadi Aether Dust + gold."
+ },
+ "note": "Permata hanya dari gameplay; rate transparan. Biaya & hard pity TIDAK diubah dari janji awal (patch asli 100 permata/pity 70 ditolak karena lebih buruk untuk pemain)."
 }
