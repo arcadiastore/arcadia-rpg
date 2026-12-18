@@ -5343,7 +5343,7 @@ function refreshWeapon(){
  const attach=(model,slotName,holderName,isMain)=>{
   loadModel(model).then(gltf=>{
    if(token!==weaponToken||root!==playerModelRoot)return;
-   const slot=root.getObjectByName(slotName);if(!slot)return;
+   const slot=eqFindBone(root,slotName);if(!slot)return;
    const w=gltf.scene.clone(true);w.name=holderName;
    if(isMain)w.scale.setScalar(wScale);
    tintModel(w,null,glow,isMain?glowI:glowI*0.55);
@@ -5359,7 +5359,7 @@ function refreshWeapon(){
    slot.add(w);
   }).catch(()=>{});
  };
- {const slot=root.getObjectByName('handslot.r');
+ {const slot=eqFindBone(root,'handslot.r');
   if(slot){const w=buildWeaponVisual(wit);w.name='weaponHolderR';
    w.scale.setScalar(wScale);
    if(rarity>=2){const n=rarity===3?26:14,pos=new Float32Array(n*3);
@@ -5816,7 +5816,7 @@ function buildRelicVisual(it){
 const EQ_MODEL_SCALE=1.18;
 const EQ_BONE_POS={hips:[0,0.406,0],spine:[0,0.598,0],chest:[0,0.973,0],head:[0,1.241,0]};
 const EQ_FIT={warrior:{w:1.03,head:1},knight:{w:1.01,head:1.02},
- mage:{w:0.97,head:0.98},cleric:{w:0.94,head:0.97}};
+ mage:{w:0.97,head:0.98},cleric:{w:0.94,head:1.1}};
 function eqBoneNameFor(child){
  const n=child.name||'';
  if(/SleeveL$/.test(n))return'upperarm.l';
@@ -5858,11 +5858,15 @@ function splitArmorToBones(armor){
  return parts;
 }
 function eqFindBone(root,name){
+ /* GLTFLoader menyanitasi nama node: titik dihapus, jadi bone GLB
+    'upperarm.r'/'handslot.r'/'hand.r' menjadi 'upperarmr' dst.
+    Tanpa ini lookup gagal dan equip jatuh ke root statis. */
+ const alt=name.replace(/\./g,'');
  let found=null;
  const walk=o=>{
   if(found||!o)return;
   if(o!==root&&/^weaponHolder[RL]$/.test(o.name||''))return;
-  if(o.name===name){found=o;return;}
+  if(o.name===name||o.name===alt){found=o;return;}
   (o.children||[]).forEach(walk);};
  walk(root);return found;
 }
@@ -5879,6 +5883,8 @@ function clearEqVisual(){
    if(m.material&&m.material.dispose)m.material.dispose();}});});
  eqVisualGroup=null;
 }
+/* hood Cleric (Rogue_Head_Hooded) adalah mesh kepala itu sendiri:
+   jangan disembunyikan; helm equip diskala duduk di atas hood. */
 function hideBuiltinArmor(root,hide){
  if(!root)return;
  root.traverse(o=>{
