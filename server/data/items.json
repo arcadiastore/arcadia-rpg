@@ -1,0 +1,521 @@
+{
+ "version": 1,
+ "rarityNames": [
+  "Common",
+  "Rare",
+  "Epic",
+  "Legendary"
+ ],
+ "rarityMult": [
+  1,
+  1.7,
+  2.6,
+  4
+ ],
+ "statFormula": {
+  "base": "2 + lv*0.9",
+  "atkWeapon": "base*2.2*mult",
+  "atkOther": "base*0.4*mult",
+  "defArmor": "base*1.4*mult",
+  "defOther": "base*0.3*mult",
+  "hp": "base*6*mult",
+  "critMax": 0.06,
+  "note": "Server menolak stat di atas formula (+toleransi pembulatan/enchant)."
+ },
+ "items": [
+  {
+   "id": "weapon-pedang-besi",
+   "name": "Pedang Besi",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-pedang-naga",
+   "name": "Pedang Naga",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-pedang-api",
+   "name": "Pedang Api",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-pedang-es",
+   "name": "Pedang Es",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-pedang-petir",
+   "name": "Pedang Petir",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-pedang-bayangan",
+   "name": "Pedang Bayangan",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-pedang-suci",
+   "name": "Pedang Suci",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-kapak-perang",
+   "name": "Kapak Perang",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-kapak-naga",
+   "name": "Kapak Naga",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-kapak-es",
+   "name": "Kapak Es",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-tongkat-kayu",
+   "name": "Tongkat Kayu",
+   "slot": "Weapon",
+   "jobReq": "mage",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-tongkat-kristal",
+   "name": "Tongkat Kristal",
+   "slot": "Weapon",
+   "jobReq": "mage",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-tongkat-tengkorak",
+   "name": "Tongkat Tengkorak",
+   "slot": "Weapon",
+   "jobReq": "mage",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-tongkat-bintang",
+   "name": "Tongkat Bintang",
+   "slot": "Weapon",
+   "jobReq": "mage",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-busur-kayu",
+   "name": "Busur Kayu",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-busur-naga",
+   "name": "Busur Naga",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-busur-kristal",
+   "name": "Busur Kristal",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-tombak-besi",
+   "name": "Tombak Besi",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-trisula",
+   "name": "Trisula",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "weapon-tombak-naga",
+   "name": "Tombak Naga",
+   "slot": "Weapon",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-zirah-kulit",
+   "name": "Zirah Kulit",
+   "slot": "Armor",
+   "jobReq": "cleric",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-plat-baja",
+   "name": "Plat Baja",
+   "slot": "Armor",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-kulit-naga",
+   "name": "Kulit Naga",
+   "slot": "Armor",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-jubah-penyihir",
+   "name": "Jubah Penyihir",
+   "slot": "Armor",
+   "jobReq": "mage",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-zirah-suci",
+   "name": "Zirah Suci",
+   "slot": "Armor",
+   "jobReq": "knight",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-zirah-bayangan",
+   "name": "Zirah Bayangan",
+   "slot": "Armor",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "armor-zirah-es",
+   "name": "Zirah Es",
+   "slot": "Armor",
+   "jobReq": "warrior",
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "ring-cincin-polos",
+   "name": "Cincin Polos",
+   "slot": "Ring",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "ring-cincin-naga",
+   "name": "Cincin Naga",
+   "slot": "Ring",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "ring-cincin-kristal",
+   "name": "Cincin Kristal",
+   "slot": "Ring",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "ring-segel-api",
+   "name": "Segel Api",
+   "slot": "Ring",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "ring-lingkar-bayangan",
+   "name": "Lingkar Bayangan",
+   "slot": "Ring",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "relic-relik-orb",
+   "name": "Relik Orb",
+   "slot": "Relic",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "relic-jimat-tengkorak",
+   "name": "Jimat Tengkorak",
+   "slot": "Relic",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "relic-kristal-aether",
+   "name": "Kristal Aether",
+   "slot": "Relic",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "relic-pilar-kecil",
+   "name": "Pilar Kecil",
+   "slot": "Relic",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "relic-buku-mantra",
+   "name": "Buku Mantra",
+   "slot": "Relic",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  },
+  {
+   "id": "relic-relik-naga",
+   "name": "Relik Naga",
+   "slot": "Relic",
+   "jobReq": null,
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "maxPlus": 5
+  }
+ ]
+}

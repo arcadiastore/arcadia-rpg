@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "currency": "gems",
+ "cost1": 10,
+ "cost10": 90,
+ "rates": {
+  "Common": 0.55,
+  "Rare": 0.3,
+  "Epic": 0.12,
+  "Legendary": 0.03
+ },
+ "pityLegendary": 50,
+ "guarantee10xMinRarity": 2,
+ "note": "Permata hanya dari gameplay; rate transparan."
+}

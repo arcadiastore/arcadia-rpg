@@ -1,0 +1,330 @@
+{
+ "version": 1,
+ "questsPerJob": 9,
+ "quests": [
+  {
+   "id": "warrior-0",
+   "job": "warrior",
+   "index": 0,
+   "title": "Awal",
+   "type": "kill",
+   "zone": 0,
+   "target": 5
+  },
+  {
+   "id": "warrior-1",
+   "job": "warrior",
+   "index": 1,
+   "title": "Ujian Hutan",
+   "type": "kill",
+   "zone": 1,
+   "target": 8
+  },
+  {
+   "id": "warrior-2",
+   "job": "warrior",
+   "index": 2,
+   "title": "Pasir Membara",
+   "type": "kill",
+   "zone": 2,
+   "target": 8
+  },
+  {
+   "id": "warrior-3",
+   "job": "warrior",
+   "index": 3,
+   "title": "Beku Abadi",
+   "type": "visit",
+   "zone": 3,
+   "target": 1
+  },
+  {
+   "id": "warrior-4",
+   "job": "warrior",
+   "index": 4,
+   "title": "Jalan Job",
+   "type": "level",
+   "zone": null,
+   "target": 10
+  },
+  {
+   "id": "warrior-5",
+   "job": "warrior",
+   "index": 5,
+   "title": "Serbu Kastil",
+   "type": "kill",
+   "zone": 4,
+   "target": 10
+  },
+  {
+   "id": "warrior-6",
+   "job": "warrior",
+   "index": 6,
+   "title": "Retakan Segel I",
+   "type": "kill",
+   "zone": 5,
+   "target": 10
+  },
+  {
+   "id": "warrior-7",
+   "job": "warrior",
+   "index": 7,
+   "title": "Retakan Segel II",
+   "type": "kill",
+   "zone": 6,
+   "target": 10
+  },
+  {
+   "id": "warrior-8",
+   "job": "warrior",
+   "index": 8,
+   "title": "Retakan Segel III",
+   "type": "boss",
+   "zone": 7,
+   "target": 1
+  },
+  {
+   "id": "knight-0",
+   "job": "knight",
+   "index": 0,
+   "title": "Awal",
+   "type": "kill",
+   "zone": 0,
+   "target": 5
+  },
+  {
+   "id": "knight-1",
+   "job": "knight",
+   "index": 1,
+   "title": "Ujian Hutan",
+   "type": "kill",
+   "zone": 1,
+   "target": 8
+  },
+  {
+   "id": "knight-2",
+   "job": "knight",
+   "index": 2,
+   "title": "Pasir Membara",
+   "type": "kill",
+   "zone": 2,
+   "target": 8
+  },
+  {
+   "id": "knight-3",
+   "job": "knight",
+   "index": 3,
+   "title": "Beku Abadi",
+   "type": "visit",
+   "zone": 3,
+   "target": 1
+  },
+  {
+   "id": "knight-4",
+   "job": "knight",
+   "index": 4,
+   "title": "Jalan Job",
+   "type": "level",
+   "zone": null,
+   "target": 10
+  },
+  {
+   "id": "knight-5",
+   "job": "knight",
+   "index": 5,
+   "title": "Serbu Kastil",
+   "type": "kill",
+   "zone": 4,
+   "target": 10
+  },
+  {
+   "id": "knight-6",
+   "job": "knight",
+   "index": 6,
+   "title": "Retakan Segel I",
+   "type": "kill",
+   "zone": 5,
+   "target": 10
+  },
+  {
+   "id": "knight-7",
+   "job": "knight",
+   "index": 7,
+   "title": "Retakan Segel II",
+   "type": "kill",
+   "zone": 6,
+   "target": 10
+  },
+  {
+   "id": "knight-8",
+   "job": "knight",
+   "index": 8,
+   "title": "Retakan Segel III",
+   "type": "boss",
+   "zone": 7,
+   "target": 1
+  },
+  {
+   "id": "mage-0",
+   "job": "mage",
+   "index": 0,
+   "title": "Awal",
+   "type": "kill",
+   "zone": 0,
+   "target": 5
+  },
+  {
+   "id": "mage-1",
+   "job": "mage",
+   "index": 1,
+   "title": "Ujian Hutan",
+   "type": "kill",
+   "zone": 1,
+   "target": 8
+  },
+  {
+   "id": "mage-2",
+   "job": "mage",
+   "index": 2,
+   "title": "Pasir Membara",
+   "type": "kill",
+   "zone": 2,
+   "target": 8
+  },
+  {
+   "id": "mage-3",
+   "job": "mage",
+   "index": 3,
+   "title": "Beku Abadi",
+   "type": "visit",
+   "zone": 3,
+   "target": 1
+  },
+  {
+   "id": "mage-4",
+   "job": "mage",
+   "index": 4,
+   "title": "Jalan Job",
+   "type": "level",
+   "zone": null,
+   "target": 10
+  },
+  {
+   "id": "mage-5",
+   "job": "mage",
+   "index": 5,
+   "title": "Serbu Kastil",
+   "type": "kill",
+   "zone": 4,
+   "target": 10
+  },
+  {
+   "id": "mage-6",
+   "job": "mage",
+   "index": 6,
+   "title": "Retakan Segel I",
+   "type": "kill",
+   "zone": 5,
+   "target": 10
+  },
+  {
+   "id": "mage-7",
+   "job": "mage",
+   "index": 7,
+   "title": "Retakan Segel II",
+   "type": "kill",
+   "zone": 6,
+   "target": 10
+  },
+  {
+   "id": "mage-8",
+   "job": "mage",
+   "index": 8,
+   "title": "Retakan Segel III",
+   "type": "boss",
+   "zone": 7,
+   "target": 1
+  },
+  {
+   "id": "cleric-0",
+   "job": "cleric",
+   "index": 0,
+   "title": "Awal",
+   "type": "kill",
+   "zone": 0,
+   "target": 5
+  },
+  {
+   "id": "cleric-1",
+   "job": "cleric",
+   "index": 1,
+   "title": "Ujian Hutan",
+   "type": "kill",
+   "zone": 1,
+   "target": 8
+  },
+  {
+   "id": "cleric-2",
+   "job": "cleric",
+   "index": 2,
+   "title": "Pasir Membara",
+   "type": "kill",
+   "zone": 2,
+   "target": 8
+  },
+  {
+   "id": "cleric-3",
+   "job": "cleric",
+   "index": 3,
+   "title": "Beku Abadi",
+   "type": "visit",
+   "zone": 3,
+   "target": 1
+  },
+  {
+   "id": "cleric-4",
+   "job": "cleric",
+   "index": 4,
+   "title": "Jalan Job",
+   "type": "level",
+   "zone": null,
+   "target": 10
+  },
+  {
+   "id": "cleric-5",
+   "job": "cleric",
+   "index": 5,
+   "title": "Serbu Kastil",
+   "type": "kill",
+   "zone": 4,
+   "target": 10
+  },
+  {
+   "id": "cleric-6",
+   "job": "cleric",
+   "index": 6,
+   "title": "Retakan Segel I",
+   "type": "kill",
+   "zone": 5,
+   "target": 10
+  },
+  {
+   "id": "cleric-7",
+   "job": "cleric",
+   "index": 7,
+   "title": "Retakan Segel II",
+   "type": "kill",
+   "zone": 6,
+   "target": 10
+  },
+  {
+   "id": "cleric-8",
+   "job": "cleric",
+   "index": 8,
+   "title": "Retakan Segel III",
+   "type": "boss",
+   "zone": 7,
+   "target": 1
+  }
+ ]
+}

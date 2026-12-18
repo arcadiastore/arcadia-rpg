@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "zones": [
+  {
+   "id": 0,
+   "name": "Desa Awal",
+   "levelRange": [
+    1,
+    4
+   ],
+   "centerX": 0,
+   "bounds": {
+    "xMin": -110,
+    "xMax": 110,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 1,
+   "name": "Hutan Rimbun",
+   "levelRange": [
+    4,
+    8
+   ],
+   "centerX": 220,
+   "bounds": {
+    "xMin": 110,
+    "xMax": 330,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 2,
+   "name": "Gurun Pasir",
+   "levelRange": [
+    8,
+    13
+   ],
+   "centerX": 440,
+   "bounds": {
+    "xMin": 330,
+    "xMax": 550,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 3,
+   "name": "Gunung Es",
+   "levelRange": [
+    13,
+    19
+   ],
+   "centerX": 660,
+   "bounds": {
+    "xMin": 550,
+    "xMax": 770,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 4,
+   "name": "Kastil Gelap",
+   "levelRange": [
+    19,
+    25
+   ],
+   "centerX": 880,
+   "bounds": {
+    "xMin": 770,
+    "xMax": 990,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 5,
+   "name": "Rawa Terkutuk",
+   "levelRange": [
+    25,
+    35
+   ],
+   "centerX": 1100,
+   "bounds": {
+    "xMin": 990,
+    "xMax": 1210,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 6,
+   "name": "Reruntuhan Langit",
+   "levelRange": [
+    35,
+    45
+   ],
+   "centerX": 1320,
+   "bounds": {
+    "xMin": 1210,
+    "xMax": 1430,
+    "zMin": -130,
+    "zMax": 130
+   }
+  },
+  {
+   "id": 7,
+   "name": "Kawah Abadi",
+   "levelRange": [
+    45,
+    60
+   ],
+   "centerX": 1540,
+   "bounds": {
+    "xMin": 1430,
+    "xMax": 1650,
+    "zMin": -130,
+    "zMax": 130
+   }
+  }
+ ]
+}

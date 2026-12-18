@@ -1,0 +1,555 @@
+{
+ "version": 1,
+ "monsters": [
+  {
+   "id": "slime",
+   "name": "Slime",
+   "zone": 0,
+   "type": "blob",
+   "boss": false,
+   "levelRange": [
+    1,
+    4
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "kelinci-liar",
+   "name": "Kelinci Liar",
+   "zone": 0,
+   "type": "blob",
+   "boss": false,
+   "levelRange": [
+    1,
+    4
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "serigala",
+   "name": "Serigala",
+   "zone": 1,
+   "type": "beast",
+   "boss": false,
+   "levelRange": [
+    4,
+    8
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "goblin",
+   "name": "Goblin",
+   "zone": 1,
+   "type": "humanoid",
+   "boss": false,
+   "levelRange": [
+    4,
+    8
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "kalajengking",
+   "name": "Kalajengking",
+   "zone": 2,
+   "type": "beast",
+   "boss": false,
+   "levelRange": [
+    8,
+    13
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "mumi",
+   "name": "Mumi",
+   "zone": 2,
+   "type": "humanoid",
+   "boss": false,
+   "levelRange": [
+    8,
+    13
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "serigala-es",
+   "name": "Serigala Es",
+   "zone": 3,
+   "type": "beast",
+   "boss": false,
+   "levelRange": [
+    13,
+    19
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "golem-es",
+   "name": "Golem Es",
+   "zone": 3,
+   "type": "golem",
+   "boss": false,
+   "levelRange": [
+    13,
+    19
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "skeleton",
+   "name": "Skeleton",
+   "zone": 4,
+   "type": "humanoid",
+   "boss": false,
+   "levelRange": [
+    19,
+    25
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "ksatria-gelap",
+   "name": "Ksatria Gelap",
+   "zone": 4,
+   "type": "humanoid",
+   "boss": false,
+   "levelRange": [
+    19,
+    25
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "raja-iblis",
+   "name": "Raja Iblis",
+   "zone": 4,
+   "type": "humanoid",
+   "boss": true,
+   "levelRange": [
+    25,
+    25
+   ],
+   "hpFormula": "2600*1.32^(lv-1)",
+   "atkFormula": "34*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)*14",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "drop": {
+    "chance": 1,
+    "minRarity": 2,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "bog-slime",
+   "name": "Bog Slime",
+   "zone": 5,
+   "type": "blob",
+   "boss": false,
+   "levelRange": [
+    25,
+    35
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "swamp-witch",
+   "name": "Swamp Witch",
+   "zone": 5,
+   "type": "humanoid",
+   "boss": false,
+   "levelRange": [
+    25,
+    35
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "plague-toad",
+   "name": "Plague Toad",
+   "zone": 5,
+   "type": "beast",
+   "boss": false,
+   "levelRange": [
+    25,
+    35
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "ratu-lintah-vespera",
+   "name": "Ratu Lintah Vespera",
+   "zone": 5,
+   "type": "humanoid",
+   "boss": true,
+   "levelRange": [
+    35,
+    35
+   ],
+   "hpFormula": "2600*1.32^(lv-1)",
+   "atkFormula": "34*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)*14",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "drop": {
+    "chance": 1,
+    "minRarity": 2,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "wind-wisp",
+   "name": "Wind Wisp",
+   "zone": 6,
+   "type": "blob",
+   "boss": false,
+   "levelRange": [
+    35,
+    45
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "stone-gargoyle",
+   "name": "Stone Gargoyle",
+   "zone": 6,
+   "type": "golem",
+   "boss": false,
+   "levelRange": [
+    35,
+    45
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "archon-vaelor",
+   "name": "Archon Vaelor",
+   "zone": 6,
+   "type": "humanoid",
+   "boss": true,
+   "levelRange": [
+    45,
+    45
+   ],
+   "hpFormula": "2600*1.32^(lv-1)",
+   "atkFormula": "34*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)*14",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "drop": {
+    "chance": 1,
+    "minRarity": 2,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "magma-imp",
+   "name": "Magma Imp",
+   "zone": 7,
+   "type": "humanoid",
+   "boss": false,
+   "levelRange": [
+    45,
+    60
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "obsidian-golem",
+   "name": "Obsidian Golem",
+   "zone": 7,
+   "type": "golem",
+   "boss": false,
+   "levelRange": [
+    45,
+    60
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "void-stalker",
+   "name": "Void Stalker",
+   "zone": 7,
+   "type": "beast",
+   "boss": false,
+   "levelRange": [
+    45,
+    60
+   ],
+   "hpFormula": "120*1.32^(lv-1)",
+   "atkFormula": "9*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)",
+   "drop": {
+    "chance": 0.24,
+    "minRarity": null,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  },
+  {
+   "id": "malakor-sang-arsitek-miasma",
+   "name": "Malakor, Sang Arsitek Miasma",
+   "zone": 7,
+   "type": "humanoid",
+   "boss": true,
+   "levelRange": [
+    60,
+    60
+   ],
+   "hpFormula": "2600*1.32^(lv-1)",
+   "atkFormula": "34*1.22^(lv-1)",
+   "expFormula": "16*1.3^(lv-1)*14",
+   "goldRangeFormula": "[6,16]*1.24^(lv-1)*22",
+   "drop": {
+    "chance": 1,
+    "minRarity": 2,
+    "itemSlots": [
+     "Weapon",
+     "Armor",
+     "Ring",
+     "Relic"
+    ]
+   }
+  }
+ ]
+}
