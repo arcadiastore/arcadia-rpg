@@ -19,7 +19,7 @@ server/
     positions.json (runtime) posisi terakhir per user
     cheatlog.json  (runtime) log pelanggaran + log command GM
   data/            DATABASE RESMI server (sumber kebenaran, ikut repo)
-    items.json     38 item bertema: id, nama, slot, jobReq, rarity, formula stat
+    items.json     94 item bertema 8 slot (Hat/Tshirt/Bottom/Shoes/WeaponR/WeaponL/Acc/Wings): id, nama, slot, jobReq, rarity, formula stat
     monsters.json  monster/boss per map: level, area, kelompok spawn tetap, formula HP/ATK/EXP/gold, drop
     quests.json    9 quest × 4 job: target & zona
     gacha.json     rate transparan, pity, biaya

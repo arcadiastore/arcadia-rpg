@@ -54,7 +54,7 @@ async function check(name, fn) {
   try {
     await waitReady(proc);
     let token, gmToken;
-    const weapon = ITEMS.items.find(i => i.slot === 'Weapon');
+    const weapon = ITEMS.items.find(i => i.slot === 'WeaponR');
 
     await check('health OK', async () => {
       const r = await api('GET', '/api/health'); assert.strictEqual(r.body.ok, true);
@@ -86,9 +86,14 @@ async function check(name, fn) {
     await check('/api/me tanpa token ditolak', async () => {
       assert.strictEqual((await api('GET', '/api/me')).status, 401);
     });
-    await check('save sah diterima', async () => {
+    await check('save sah diterima (8 slot baru + item legacy)', async () => {
+      const equipment = {};
+      for (const slot of ITEMS.slots)
+        equipment[slot] = makeItem(ITEMS.items.find(i => i.slot === slot), 1);
+      const legacy = { itemId: 'weapon-pedang-besi', name: 'Common Pedang Besi Lv1',
+        slot: 'Weapon', rarity: 0, lv: 1, plus: 0, atk: 1, def: 0, hp: 0, crit: 0 };
       const save = { saveSeq: 1, savedAt: Date.now(),
-        P: { level: 1, gold: 10, gems: 0, inventory: [makeItem(weapon, 1)], equipment: {} } };
+        P: { level: 1, gold: 10, gems: 0, inventory: [legacy], equipment } };
       const r = await api('POST', '/api/save', { save }, token);
       assert.strictEqual(r.status, 200, JSON.stringify(r.body));
     });
@@ -104,6 +109,12 @@ async function check(name, fn) {
     await check('stat melebihi formula ditolak 422', async () => {
       const it = makeItem(weapon, 1); it.atk = 99999;
       const save = { saveSeq: 3, savedAt: Date.now(), P: { level: 1, gold: 10, gems: 0, inventory: [it], equipment: {} } };
+      assert.strictEqual((await api('POST', '/api/save', { save }, token)).status, 422);
+    });
+    await check('speed melebihi formula Shoes ditolak 422', async () => {
+      const shoes = makeItem(ITEMS.items.find(i => i.slot === 'Shoes'), 1);
+      shoes.speed = 9;
+      const save = { saveSeq: 35, savedAt: Date.now(), P: { level: 1, gold: 10, gems: 0, inventory: [shoes], equipment: {} } };
       assert.strictEqual((await api('POST', '/api/save', { save }, token)).status, 422);
     });
     await check('lonjakan gold ditolak 422', async () => {
@@ -123,6 +134,27 @@ async function check(name, fn) {
       gmToken = l.body.token;
       assert.strictEqual((await api('POST', '/api/gm/command', { command: '/gold 100' }, gmToken)).status, 200);
       assert.strictEqual((await api('POST', '/api/gm/command', { command: '/hapusdunia' }, gmToken)).status, 400);
+    });
+
+    await check('nonce anti-replay: save pertama lolos, replay ditolak 409', async () => {
+      const save = { saveSeq: 50, savedAt: Date.now(), P: { level: 1, gold: 10, gems: 0, inventory: [], equipment: {} } };
+      const body = { save, _nonce: 'nonce-uji-1', _ts: Date.now() };
+      assert.strictEqual((await api('POST', '/api/save', body, token)).status, 200);
+      const save2 = { saveSeq: 51, savedAt: Date.now(), P: { level: 1, gold: 10, gems: 0, inventory: [], equipment: {} } };
+      const replay = await api('POST', '/api/save',
+        { save: save2, _nonce: 'nonce-uji-1', _ts: Date.now() }, token);
+      assert.strictEqual(replay.status, 409);
+      const stale = await api('POST', '/api/position',
+        { x: 0, z: 40, mapId: 0, _nonce: 'nonce-uji-2', _ts: Date.now() - 3600000 }, token);
+      assert.strictEqual(stale.status, 409);
+    });
+    await check('validasi damage combat: wajar lolos, ngarang ditolak 422', async () => {
+      const ok = await api('POST', '/api/combat/validate',
+        { playerAtk: 100, weaponBonus: 20, skillMult: 1.5, monsterDef: 10, reportedDamage: 150 }, token);
+      assert.strictEqual(ok.status, 200, JSON.stringify(ok.body));
+      const bad = await api('POST', '/api/combat/validate',
+        { playerAtk: 100, weaponBonus: 20, skillMult: 1.5, monsterDef: 10, reportedDamage: 99999 }, token);
+      assert.strictEqual(bad.status, 422);
     });
   } finally {
     proc.kill();

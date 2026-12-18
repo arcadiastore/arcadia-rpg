@@ -22,3 +22,10 @@ server/data.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Lokal Adi (build, uji, aset mentah)
+*.idsig
+/build/
+/work/
+/assets-src/
+/lib/
