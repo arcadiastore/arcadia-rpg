@@ -1,0 +1,9 @@
+# Celana Kulit [Bottom] — Sculta parametrik Arcadia RPG v35
+
+pinggang = cyl(0.44,0.2,segs=20,axis=y) | scale(1,1,0.9) | mat("celana", color=(0.5, 0.38, 0.3), metallic=0.1, roughness=0.8) | move(0,0.62,0)
+sabuk = cyl(0.46,0.1,segs=20,axis=y) | scale(1,1,0.9) | mat("gelap", color=(0.25, 0.18, 0.14), metallic=0.1, roughness=0.85) | move(0,0.74,0)
+_kaki = cyl(0.19,0.62,segs=16,axis=y) | mat("celana", color=(0.5, 0.38, 0.3), metallic=0.1, roughness=0.8) | move(0.22,0.22,0)
+kaki_kiri = _kaki | mirror(x)
+_manset = cyl(0.175,0.12,segs=16,axis=y) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0.22,-0.06,0)
+manset_kiri = _manset | mirror(x)
+gesper = box(0.17,0.13,0.07) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.74,0.42)

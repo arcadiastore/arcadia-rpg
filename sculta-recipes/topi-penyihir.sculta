@@ -1,0 +1,7 @@
+# Topi Penyihir [Hat] — Sculta parametrik Arcadia RPG v35
+
+brim = cyl(0.68,0.06,segs=28,axis=y) | scale(1,1,0.94) | mat("topi", color=(0.5, 0.35, 0.85), metallic=0.1, roughness=0.75)
+kerucut = cone(0.4,0.03,0.95,segs=20) | rot(0.16,0,0.14) | mat("topi", color=(0.5, 0.35, 0.85), metallic=0.1, roughness=0.75) | move(0.06,0.48,-0.04)
+band = torus(0.4,0.05,segs=24,rings=10) | rot(90,0,0) | scale(1,0.94,1) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.06,0)
+permata = icosphere(0.08,subdiv=1) | mat("permata", color=(1.0, 0.82, 0.25), metallic=0.1, roughness=0.15, emissive=(0.55, 0.451, 0.1375)) | move(0,0.08,0.42)
+pom = sphere(0.09,segs=12) | mat("pom", color=(1.0, 0.85, 0.4), metallic=0.1, roughness=0.8) | move(0.2,0.92,-0.12)

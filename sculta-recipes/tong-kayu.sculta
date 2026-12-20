@@ -1,0 +1,7 @@
+# Tong Kayu [Props] — Sculta parametrik Arcadia RPG v35
+
+badan = cyl(0.42,0.95,segs=20,axis=y) | scale(1.12,1,1.12) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.48,0)
+band0 = torus(0.48,0.035,segs=24,rings=8) | rot(90,0,0) | mat("gelap", color=(0.25, 0.18, 0.14), metallic=0.1, roughness=0.85) | move(0,0.78,0)
+band1 = torus(0.5,0.035,segs=24,rings=8) | rot(90,0,0) | mat("gelap", color=(0.25, 0.18, 0.14), metallic=0.1, roughness=0.85) | move(0,0.48,0)
+band2 = torus(0.48,0.035,segs=24,rings=8) | rot(90,0,0) | mat("gelap", color=(0.25, 0.18, 0.14), metallic=0.1, roughness=0.85) | move(0,0.18,0)
+tutup = cyl(0.4,0.06,segs=20,axis=y) | mat("kayu2", color=(0.62, 0.42, 0.24), metallic=0, roughness=0.85) | move(0,0.98,0)

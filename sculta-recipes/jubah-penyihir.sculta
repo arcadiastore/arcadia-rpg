@@ -1,0 +1,8 @@
+# Jubah Penyihir (Tshirt) [Tshirt] — Sculta parametrik Arcadia RPG v35
+
+badan = box(0.78,0.85,0.46) | bevel(all,0.09,segs=3) | mat("baju", color=(0.6, 0.45, 0.9), metallic=0.3, roughness=0.65) | move(0,0.45,0)
+kerah = torus(0.3,0.055,segs=24,rings=10) | rot(90,0,0) | scale(1,0.9,1) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.9,0)
+_lengan = cyl(0.18,0.34,segs=14,axis=y) | mat("baju", color=(0.6, 0.45, 0.9), metallic=0.3, roughness=0.65) | rot(0,0,0.5) | move(0.5,0.72,0)
+lengan_kiri = _lengan | mirror(x)
+hem = cyl(0.45,0.1,segs=20,axis=y) | scale(1,1,0.72) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.04,0)
+permata = icosphere(0.07,subdiv=1) | mat("permata", color=(0.85, 0.1, 0.15), metallic=0.1, roughness=0.15, emissive=(0.4675, 0.05500000000000001, 0.0825)) | move(0,0.68,0.26)

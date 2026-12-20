@@ -1,0 +1,546 @@
+{
+ "version": "35.0",
+ "count": 60,
+ "items": [
+  {
+   "slug": "pedang-besi",
+   "label": "Pedang Besi",
+   "category": "WeaponR",
+   "glb": "models/sculta/pedang-besi.glb",
+   "recipe": "sculta-recipes/pedang-besi.sculta",
+   "bytes": 29184,
+   "watertight_strict": true
+  },
+  {
+   "slug": "pedang-naga",
+   "label": "Pedang Naga (sayap melengkung)",
+   "category": "WeaponR",
+   "glb": "models/sculta/pedang-naga.glb",
+   "recipe": "sculta-recipes/pedang-naga.sculta",
+   "bytes": 64676,
+   "watertight_strict": true
+  },
+  {
+   "slug": "pedang-api",
+   "label": "Pedang Api",
+   "category": "WeaponR",
+   "glb": "models/sculta/pedang-api.glb",
+   "recipe": "sculta-recipes/pedang-api.sculta",
+   "bytes": 33872,
+   "watertight_strict": true
+  },
+  {
+   "slug": "pedang-es",
+   "label": "Pedang Es",
+   "category": "WeaponR",
+   "glb": "models/sculta/pedang-es.glb",
+   "recipe": "sculta-recipes/pedang-es.sculta",
+   "bytes": 29172,
+   "watertight_strict": true
+  },
+  {
+   "slug": "kapak-perang",
+   "label": "Kapak Perang",
+   "category": "WeaponR",
+   "glb": "models/sculta/kapak-perang.glb",
+   "recipe": "sculta-recipes/kapak-perang.sculta",
+   "bytes": 27612,
+   "watertight_strict": true
+  },
+  {
+   "slug": "kapak-naga",
+   "label": "Kapak Naga",
+   "category": "WeaponR",
+   "glb": "models/sculta/kapak-naga.glb",
+   "recipe": "sculta-recipes/kapak-naga.sculta",
+   "bytes": 27612,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tongkat-kristal",
+   "label": "Tongkat Kristal",
+   "category": "WeaponR",
+   "glb": "models/sculta/tongkat-kristal.glb",
+   "recipe": "sculta-recipes/tongkat-kristal.sculta",
+   "bytes": 89452,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tongkat-tengkorak",
+   "label": "Tongkat Tengkorak",
+   "category": "WeaponR",
+   "glb": "models/sculta/tongkat-tengkorak.glb",
+   "recipe": "sculta-recipes/tongkat-tengkorak.sculta",
+   "bytes": 103724,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tongkat-bintang",
+   "label": "Tongkat Bintang",
+   "category": "WeaponR",
+   "glb": "models/sculta/tongkat-bintang.glb",
+   "recipe": "sculta-recipes/tongkat-bintang.sculta",
+   "bytes": 89788,
+   "watertight_strict": true
+  },
+  {
+   "slug": "busur-kayu",
+   "label": "Busur Kayu",
+   "category": "WeaponR",
+   "glb": "models/sculta/busur-kayu.glb",
+   "recipe": "sculta-recipes/busur-kayu.sculta",
+   "bytes": 40548,
+   "watertight_strict": true
+  },
+  {
+   "slug": "busur-naga",
+   "label": "Busur Naga",
+   "category": "WeaponR",
+   "glb": "models/sculta/busur-naga.glb",
+   "recipe": "sculta-recipes/busur-naga.sculta",
+   "bytes": 40544,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tombak-besi",
+   "label": "Tombak Besi",
+   "category": "WeaponR",
+   "glb": "models/sculta/tombak-besi.glb",
+   "recipe": "sculta-recipes/tombak-besi.sculta",
+   "bytes": 13612,
+   "watertight_strict": true
+  },
+  {
+   "slug": "trisula",
+   "label": "Trisula",
+   "category": "WeaponR",
+   "glb": "models/sculta/trisula.glb",
+   "recipe": "sculta-recipes/trisula.sculta",
+   "bytes": 37600,
+   "watertight_strict": true
+  },
+  {
+   "slug": "belati-bayangan",
+   "label": "Belati Bayangan",
+   "category": "WeaponL",
+   "glb": "models/sculta/belati-bayangan.glb",
+   "recipe": "sculta-recipes/belati-bayangan.sculta",
+   "bytes": 19500,
+   "watertight_strict": true
+  },
+  {
+   "slug": "perisai-besi",
+   "label": "Perisai Besi",
+   "category": "WeaponL",
+   "glb": "models/sculta/perisai-besi.glb",
+   "recipe": "sculta-recipes/perisai-besi.sculta",
+   "bytes": 39316,
+   "watertight_strict": true
+  },
+  {
+   "slug": "perisai-naga",
+   "label": "Perisai Naga",
+   "category": "WeaponL",
+   "glb": "models/sculta/perisai-naga.glb",
+   "recipe": "sculta-recipes/perisai-naga.sculta",
+   "bytes": 43644,
+   "watertight_strict": true
+  },
+  {
+   "slug": "perisai-suci",
+   "label": "Perisai Suci",
+   "category": "WeaponL",
+   "glb": "models/sculta/perisai-suci.glb",
+   "recipe": "sculta-recipes/perisai-suci.sculta",
+   "bytes": 39296,
+   "watertight_strict": true
+  },
+  {
+   "slug": "buku-sihir",
+   "label": "Buku Sihir Kristal",
+   "category": "WeaponL",
+   "glb": "models/sculta/buku-sihir.glb",
+   "recipe": "sculta-recipes/buku-sihir.sculta",
+   "bytes": 32204,
+   "watertight_strict": true
+  },
+  {
+   "slug": "orb-aether",
+   "label": "Orb Kiri Aether",
+   "category": "WeaponL",
+   "glb": "models/sculta/orb-aether.glb",
+   "recipe": "sculta-recipes/orb-aether.sculta",
+   "bytes": 32324,
+   "watertight_strict": true
+  },
+  {
+   "slug": "helm-besi",
+   "label": "Helm Besi",
+   "category": "Hat",
+   "glb": "models/sculta/helm-besi.glb",
+   "recipe": "sculta-recipes/helm-besi.sculta",
+   "bytes": 36136,
+   "watertight_strict": true
+  },
+  {
+   "slug": "helm-naga",
+   "label": "Helm Naga",
+   "category": "Hat",
+   "glb": "models/sculta/helm-naga.glb",
+   "recipe": "sculta-recipes/helm-naga.sculta",
+   "bytes": 56404,
+   "watertight_strict": true
+  },
+  {
+   "slug": "helm-api",
+   "label": "Helm Api",
+   "category": "Hat",
+   "glb": "models/sculta/helm-api.glb",
+   "recipe": "sculta-recipes/helm-api.sculta",
+   "bytes": 56408,
+   "watertight_strict": true
+  },
+  {
+   "slug": "topi-penyihir",
+   "label": "Topi Penyihir",
+   "category": "Hat",
+   "glb": "models/sculta/topi-penyihir.glb",
+   "recipe": "sculta-recipes/topi-penyihir.sculta",
+   "bytes": 34008,
+   "watertight_strict": true
+  },
+  {
+   "slug": "mahkota-suci",
+   "label": "Mahkota Suci",
+   "category": "Hat",
+   "glb": "models/sculta/mahkota-suci.glb",
+   "recipe": "sculta-recipes/mahkota-suci.sculta",
+   "bytes": 13272,
+   "watertight_strict": true
+  },
+  {
+   "slug": "mahkota-naga",
+   "label": "Mahkota Naga",
+   "category": "Hat",
+   "glb": "models/sculta/mahkota-naga.glb",
+   "recipe": "sculta-recipes/mahkota-naga.sculta",
+   "bytes": 13268,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tudung-bayangan",
+   "label": "Tudung Bayangan",
+   "category": "Hat",
+   "glb": "models/sculta/tudung-bayangan.glb",
+   "recipe": "sculta-recipes/tudung-bayangan.sculta",
+   "bytes": 34504,
+   "watertight_strict": true
+  },
+  {
+   "slug": "diadem-kristal",
+   "label": "Diadem Kristal",
+   "category": "Hat",
+   "glb": "models/sculta/diadem-kristal.glb",
+   "recipe": "sculta-recipes/diadem-kristal.sculta",
+   "bytes": 13264,
+   "watertight_strict": true
+  },
+  {
+   "slug": "sayap-naga",
+   "label": "Sayap Naga melengkung",
+   "category": "Wings",
+   "glb": "models/sculta/sayap-naga.glb",
+   "recipe": "sculta-recipes/sayap-naga.sculta",
+   "bytes": 78892,
+   "watertight_strict": true
+  },
+  {
+   "slug": "sayap-suci",
+   "label": "Sayap Suci malaikat",
+   "category": "Wings",
+   "glb": "models/sculta/sayap-suci.glb",
+   "recipe": "sculta-recipes/sayap-suci.sculta",
+   "bytes": 30132,
+   "watertight_strict": true
+  },
+  {
+   "slug": "sayap-kristal",
+   "label": "Sayap Kristal",
+   "category": "Wings",
+   "glb": "models/sculta/sayap-kristal.glb",
+   "recipe": "sculta-recipes/sayap-kristal.sculta",
+   "bytes": 78888,
+   "watertight_strict": true
+  },
+  {
+   "slug": "cape-penyihir",
+   "label": "Cape Penyihir",
+   "category": "Wings",
+   "glb": "models/sculta/cape-penyihir.glb",
+   "recipe": "sculta-recipes/cape-penyihir.sculta",
+   "bytes": 22012,
+   "watertight_strict": true
+  },
+  {
+   "slug": "liontin-giok",
+   "label": "Liontin Giok",
+   "category": "Acc",
+   "glb": "models/sculta/liontin-giok.glb",
+   "recipe": "sculta-recipes/liontin-giok.sculta",
+   "bytes": 32196,
+   "watertight_strict": true
+  },
+  {
+   "slug": "amulet-petir",
+   "label": "Amulet Petir",
+   "category": "Acc",
+   "glb": "models/sculta/amulet-petir.glb",
+   "recipe": "sculta-recipes/amulet-petir.sculta",
+   "bytes": 32180,
+   "watertight_strict": true
+  },
+  {
+   "slug": "cincin-naga",
+   "label": "Cincin Naga",
+   "category": "Acc",
+   "glb": "models/sculta/cincin-naga.glb",
+   "recipe": "sculta-recipes/cincin-naga.sculta",
+   "bytes": 23004,
+   "watertight_strict": true
+  },
+  {
+   "slug": "cincin-kristal",
+   "label": "Cincin Kristal",
+   "category": "Acc",
+   "glb": "models/sculta/cincin-kristal.glb",
+   "recipe": "sculta-recipes/cincin-kristal.sculta",
+   "bytes": 23000,
+   "watertight_strict": true
+  },
+  {
+   "slug": "sepatu-bot-kulit",
+   "label": "Sepatu Bot Kulit",
+   "category": "Shoes",
+   "glb": "models/sculta/sepatu-bot-kulit.glb",
+   "recipe": "sculta-recipes/sepatu-bot-kulit.sculta",
+   "bytes": 44088,
+   "watertight_strict": true
+  },
+  {
+   "slug": "sepatu-plat-baja",
+   "label": "Sepatu Plat Baja",
+   "category": "Shoes",
+   "glb": "models/sculta/sepatu-plat-baja.glb",
+   "recipe": "sculta-recipes/sepatu-plat-baja.sculta",
+   "bytes": 44088,
+   "watertight_strict": true
+  },
+  {
+   "slug": "celana-kulit",
+   "label": "Celana Kulit",
+   "category": "Bottom",
+   "glb": "models/sculta/celana-kulit.glb",
+   "recipe": "sculta-recipes/celana-kulit.sculta",
+   "bytes": 17944,
+   "watertight_strict": true
+  },
+  {
+   "slug": "rok-penyihir",
+   "label": "Rok Penyihir",
+   "category": "Bottom",
+   "glb": "models/sculta/rok-penyihir.glb",
+   "recipe": "sculta-recipes/rok-penyihir.sculta",
+   "bytes": 19152,
+   "watertight_strict": true
+  },
+  {
+   "slug": "zirah-plat-baja",
+   "label": "Zirah Plat Baja (Tshirt)",
+   "category": "Tshirt",
+   "glb": "models/sculta/zirah-plat-baja.glb",
+   "recipe": "sculta-recipes/zirah-plat-baja.sculta",
+   "bytes": 33408,
+   "watertight_strict": true
+  },
+  {
+   "slug": "jubah-penyihir",
+   "label": "Jubah Penyihir (Tshirt)",
+   "category": "Tshirt",
+   "glb": "models/sculta/jubah-penyihir.glb",
+   "recipe": "sculta-recipes/jubah-penyihir.sculta",
+   "bytes": 33408,
+   "watertight_strict": true
+  },
+  {
+   "slug": "gerbang-warp",
+   "label": "Gerbang Warp",
+   "category": "Props",
+   "glb": "models/sculta/gerbang-warp.glb",
+   "recipe": "sculta-recipes/gerbang-warp.sculta",
+   "bytes": 43672,
+   "watertight_strict": true
+  },
+  {
+   "slug": "air-mancur",
+   "label": "Air Mancur Plaza",
+   "category": "Props",
+   "glb": "models/sculta/air-mancur.glb",
+   "recipe": "sculta-recipes/air-mancur.sculta",
+   "bytes": 21252,
+   "watertight_strict": true
+  },
+  {
+   "slug": "peti-harta",
+   "label": "Peti Harta",
+   "category": "Props",
+   "glb": "models/sculta/peti-harta.glb",
+   "recipe": "sculta-recipes/peti-harta.sculta",
+   "bytes": 21632,
+   "watertight_strict": true
+  },
+  {
+   "slug": "potion-merah",
+   "label": "Potion Merah",
+   "category": "Props",
+   "glb": "models/sculta/potion-merah.glb",
+   "recipe": "sculta-recipes/potion-merah.sculta",
+   "bytes": 16280,
+   "watertight_strict": true
+  },
+  {
+   "slug": "potion-biru",
+   "label": "Potion Biru",
+   "category": "Props",
+   "glb": "models/sculta/potion-biru.glb",
+   "recipe": "sculta-recipes/potion-biru.sculta",
+   "bytes": 16276,
+   "watertight_strict": true
+  },
+  {
+   "slug": "permata-gacha",
+   "label": "Permata Gacha",
+   "category": "Props",
+   "glb": "models/sculta/permata-gacha.glb",
+   "recipe": "sculta-recipes/permata-gacha.sculta",
+   "bytes": 27076,
+   "watertight_strict": true
+  },
+  {
+   "slug": "kursi-housing",
+   "label": "Kursi Housing",
+   "category": "Props",
+   "glb": "models/sculta/kursi-housing.glb",
+   "recipe": "sculta-recipes/kursi-housing.sculta",
+   "bytes": 17256,
+   "watertight_strict": true
+  },
+  {
+   "slug": "meja-housing",
+   "label": "Meja Housing",
+   "category": "Props",
+   "glb": "models/sculta/meja-housing.glb",
+   "recipe": "sculta-recipes/meja-housing.sculta",
+   "bytes": 23216,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tempat-tidur",
+   "label": "Tempat Tidur Housing",
+   "category": "Props",
+   "glb": "models/sculta/tempat-tidur.glb",
+   "recipe": "sculta-recipes/tempat-tidur.sculta",
+   "bytes": 23892,
+   "watertight_strict": true
+  },
+  {
+   "slug": "rak-buku",
+   "label": "Rak Buku Housing",
+   "category": "Props",
+   "glb": "models/sculta/rak-buku.glb",
+   "recipe": "sculta-recipes/rak-buku.sculta",
+   "bytes": 30952,
+   "watertight_strict": true
+  },
+  {
+   "slug": "sadel-mount",
+   "label": "Sadel Mount",
+   "category": "Props",
+   "glb": "models/sculta/sadel-mount.glb",
+   "recipe": "sculta-recipes/sadel-mount.sculta",
+   "bytes": 31576,
+   "watertight_strict": true
+  },
+  {
+   "slug": "pohon-sakura",
+   "label": "Pohon Sakura",
+   "category": "Props",
+   "glb": "models/sculta/pohon-sakura.glb",
+   "recipe": "sculta-recipes/pohon-sakura.sculta",
+   "bytes": 37068,
+   "watertight_strict": true
+  },
+  {
+   "slug": "jamur-raksasa",
+   "label": "Jamur Raksasa",
+   "category": "Props",
+   "glb": "models/sculta/jamur-raksasa.glb",
+   "recipe": "sculta-recipes/jamur-raksasa.sculta",
+   "bytes": 37116,
+   "watertight_strict": true
+  },
+  {
+   "slug": "lentera-desa",
+   "label": "Lentera Desa",
+   "category": "Props",
+   "glb": "models/sculta/lentera-desa.glb",
+   "recipe": "sculta-recipes/lentera-desa.sculta",
+   "bytes": 18472,
+   "watertight_strict": true
+  },
+  {
+   "slug": "papan-quest",
+   "label": "Papan Quest",
+   "category": "Props",
+   "glb": "models/sculta/papan-quest.glb",
+   "recipe": "sculta-recipes/papan-quest.sculta",
+   "bytes": 13760,
+   "watertight_strict": true
+  },
+  {
+   "slug": "tong-kayu",
+   "label": "Tong Kayu",
+   "category": "Props",
+   "glb": "models/sculta/tong-kayu.glb",
+   "recipe": "sculta-recipes/tong-kayu.sculta",
+   "bytes": 32084,
+   "watertight_strict": true
+  },
+  {
+   "slug": "peti-kayu",
+   "label": "Peti Kayu",
+   "category": "Props",
+   "glb": "models/sculta/peti-kayu.glb",
+   "recipe": "sculta-recipes/peti-kayu.sculta",
+   "bytes": 6172,
+   "watertight_strict": true
+  },
+  {
+   "slug": "kluster-kristal",
+   "label": "Kluster Kristal Aether",
+   "category": "Props",
+   "glb": "models/sculta/kluster-kristal.glb",
+   "recipe": "sculta-recipes/kluster-kristal.sculta",
+   "bytes": 18872,
+   "watertight_strict": true
+  },
+  {
+   "slug": "bendera-guild",
+   "label": "Bendera Guild",
+   "category": "Props",
+   "glb": "models/sculta/bendera-guild.glb",
+   "recipe": "sculta-recipes/bendera-guild.sculta",
+   "bytes": 24048,
+   "watertight_strict": true
+  }
+ ]
+}

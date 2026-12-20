@@ -1,0 +1,11 @@
+# Pedang Api [WeaponR] — Sculta parametrik Arcadia RPG v35
+
+bilah = extrude2d([(-0.04,0),(0.04,0),(0.038,0.45),(0.03,0.78),(0.012,0.95),(0,1.0),(-0.012,0.95),(-0.03,0.78),(-0.038,0.45)],-0.008,0.008)
+ | bevel(all,0.004,segs=2) | mat("bilah", color=(0.98, 0.55, 0.2), metallic=0.9, roughness=0.25) | move(0,0.16,0)
+gagang = cyl(0.024,0.24,segs=16,axis=y) | mat("kulit", color=(0.45, 0.27, 0.15), metallic=0, roughness=0.9) | move(0,-0.02,0)
+pommel = sphere(0.04,segs=16) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,-0.16,0)
+permata = icosphere(0.028,subdiv=1) | mat("permata", color=(0.85, 0.1, 0.15), metallic=0.1, roughness=0.15, emissive=(0.4675, 0.05500000000000001, 0.0825)) | move(0,-0.21,0)
+
+pelindung = box(0.30,0.06,0.07) | bevel(all,0.02,segs=2) | mat("api", color=(0.95, 0.42, 0.08), metallic=0.3, roughness=0.4, emissive=(0.6, 0.2, 0.02)) | move(0,0.14,0)
+_jilat = cone(0.035,0.004,0.22,segs=10) | mat("api", color=(0.98, 0.55, 0.1), metallic=0.2, roughness=0.4, emissive=(0.7, 0.25, 0.02)) | rot(0,0,-0.7) | move(0.17,0.22,0)
+jilat_kiri = _jilat | mirror(x)

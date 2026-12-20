@@ -1,0 +1,12 @@
+# Trisula [WeaponR] — Sculta parametrik Arcadia RPG v35
+
+gagang = cyl(0.026,1.6,segs=14,axis=y) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.1,0)
+mata = cone(0.055,0.004,0.42,segs=12) | scale(1,1,0.4) | mat("mata", color=(0.55, 0.85, 0.98), metallic=0.9, roughness=0.25) | move(0,1.08,0)
+pengikat = cyl(0.042,0.14,segs=14,axis=y) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.84,0)
+
+_samping = tube(bezier([(0,0.78,0),(0.16,0.92,0),(0.17,1.18,0)],segs=20),r=0.018) | mat("mata", color=(0.55, 0.85, 0.98), metallic=0.9, roughness=0.25)
+samping_kiri = _samping | mirror(x)
+_ujung_s = cone(0.035,0.004,0.20,segs=10) | mat("mata", color=(0.55, 0.85, 0.98), metallic=0.9, roughness=0.25) | move(0.17,1.27,0)
+ujung_kiri = _ujung_s | mirror(x)
+
+pommel = sphere(0.04,segs=12) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,-0.72,0)

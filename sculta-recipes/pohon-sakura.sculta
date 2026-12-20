@@ -1,0 +1,9 @@
+# Pohon Sakura [Props] — Sculta parametrik Arcadia RPG v35
+
+batang = cyl(0.26,2.6,segs=14,axis=y) | mat("batang", color=(0.5, 0.36, 0.3), metallic=0, roughness=0.9) | move(0,1.3,0)
+_cabang = cyl(0.1,1.7,segs=10,axis=y) | mat("batang", color=(0.5, 0.36, 0.3), metallic=0, roughness=0.9) | rot(0,0,-0.7) | move(0.65,2.9,0)
+cabang_kiri = _cabang | mirror(x)
+kanopi = sphere(1.8,segs=20) | scale(1,0.85,1) | mat("sakura", color=(1.0, 0.7, 0.82), metallic=0, roughness=0.9) | move(0,4.2,0)
+_kanopi2 = sphere(1.25,segs=16) | mat("sakura2", color=(1.0, 0.8, 0.88), metallic=0, roughness=0.9) | move(1.3,3.6,0.4)
+kanopi_kiri = _kanopi2 | mirror(x)
+puncak = sphere(1.0,segs=16) | mat("sakura3", color=(1.0, 0.86, 0.92), metallic=0, roughness=0.9) | move(0.2,5.4,0)

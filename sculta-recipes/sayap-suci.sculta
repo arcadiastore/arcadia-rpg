@@ -1,0 +1,14 @@
+# Sayap Suci malaikat [Wings] — Sculta parametrik Arcadia RPG v35
+_bulu0 = cone(0.20,0.02,1.30,segs=8) | scale(1,1,0.3) | mat("bulu", color=(0.98, 0.97, 0.94), metallic=0.05, roughness=0.7) | rot(0,0,-1.15) | move(0.42,0.55,-0.06)
+bulu_kiri0 = _bulu0 | mirror(x)
+_bulu1 = cone(0.18,0.02,1.16,segs=8) | scale(1,1,0.3) | mat("bulu", color=(0.98, 0.97, 0.94), metallic=0.05, roughness=0.7) | rot(0,0,-0.95) | move(0.72,0.29,-0.06)
+bulu_kiri1 = _bulu1 | mirror(x)
+_bulu2 = cone(0.16,0.02,1.02,segs=8) | scale(1,1,0.3) | mat("bulu", color=(0.98, 0.97, 0.94), metallic=0.05, roughness=0.7) | rot(0,0,-0.75) | move(1.02,0.03,-0.06)
+bulu_kiri2 = _bulu2 | mirror(x)
+_bulu3 = cone(0.14,0.02,0.88,segs=8) | scale(1,1,0.3) | mat("bulu", color=(0.98, 0.97, 0.94), metallic=0.05, roughness=0.7) | rot(0,0,-0.55) | move(1.32,-0.23,-0.06)
+bulu_kiri3 = _bulu3 | mirror(x)
+_bulu4 = cone(0.12,0.02,0.74,segs=8) | scale(1,1,0.3) | mat("bulu", color=(0.98, 0.97, 0.94), metallic=0.05, roughness=0.7) | rot(0,0,-0.35) | move(1.62,-0.49,-0.06)
+bulu_kiri4 = _bulu4 | mirror(x)
+
+mount = box(0.34,0.3,0.12) | bevel(all,0.04,segs=2) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.1,0)
+permata = icosphere(0.09,subdiv=1) | mat("permata", color=(1.0, 0.82, 0.25), metallic=0.1, roughness=0.15, emissive=(0.55, 0.451, 0.1375)) | move(0,0.35,0.08)

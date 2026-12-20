@@ -1,0 +1,6 @@
+# Potion Merah [Props] — Sculta parametrik Arcadia RPG v35
+
+botol = sphere(0.3,segs=20) | scale(1,1.1,1) | mat("kaca", color=(0.95, 0.3, 0.4), metallic=0.1, roughness=0.15, emissive=(0.38, 0.12, 0.16000000000000003)) | move(0,0.32,0)
+leher = cyl(0.1,0.3,segs=14,axis=y) | mat("kaca", color=(0.95, 0.3, 0.4), metallic=0.1, roughness=0.15) | move(0,0.72,0)
+gabus = cyl(0.11,0.14,segs=14,axis=y) | mat("gabus", color=(0.8, 0.65, 0.42), metallic=0, roughness=0.9) | move(0,0.92,0)
+label = box(0.3,0.24,0.03) | mat("label", color=(0.97, 0.93, 0.82), metallic=0, roughness=0.9) | move(0,0.32,0.29)

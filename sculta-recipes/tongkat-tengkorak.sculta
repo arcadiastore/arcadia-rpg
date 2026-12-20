@@ -1,0 +1,9 @@
+# Tongkat Tengkorak [WeaponR] — Sculta parametrik Arcadia RPG v35
+
+gagang = cyl(0.026,1.5,segs=14,axis=y) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.25,0)
+lilitan = thread(0.027,0.034,0.05,6) | rot(90,0,0) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.82,0)
+cincin = torus(0.16,0.022,segs=24,rings=10) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,1.05,0)
+tengkorak = sphere(0.13,segs=16) | scale(0.9,1.05,0.95) | mat("tulang", color=(0.92, 0.88, 0.78), metallic=0, roughness=0.7) | move(0,1.02,0)
+_mata = sphere(0.028,segs=10) | mat("permata", color=(0.9, 0.15, 0.1), metallic=0.1, roughness=0.15, emissive=(0.49500000000000005, 0.0825, 0.05500000000000001)) | move(0.05,1.04,0.11)
+mata_kiri = _mata | mirror(x)
+pommel = sphere(0.04,segs=14) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,-0.52,0)

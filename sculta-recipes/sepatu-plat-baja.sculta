@@ -1,0 +1,13 @@
+# Sepatu Plat Baja [Shoes] — Sculta parametrik Arcadia RPG v35
+
+_shaft = cyl(0.16,0.36,segs=16,axis=y) | mat("sepatu", color=(0.7, 0.75, 0.85), metallic=0.2, roughness=0.7) | move(0.24,0.3,0)
+cuff_kanan = cyl(0.185,0.1,segs=16,axis=y) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0.24,0.48,0)
+kaki_kanan = box(0.26,0.16,0.52) | bevel(all,0.05,segs=2) | mat("sepatu", color=(0.7, 0.75, 0.85), metallic=0.2, roughness=0.7) | move(0.24,0.1,0.1)
+sol_kanan = box(0.28,0.07,0.56) | bevel(all,0.03,segs=2) | mat("gelap", color=(0.25, 0.18, 0.14), metallic=0.1, roughness=0.85) | move(0.24,0.035,0.1)
+ujung_kanan = cone(0.11,0.02,0.26,segs=10) | rot(1.57,0,0) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0.24,0.1,0.44)
+
+shaft_kiri = _shaft | mirror(x)
+cuff_kiri = cuff_kanan | mirror(x)
+kaki_kiri = kaki_kanan | mirror(x)
+sol_kiri = sol_kanan | mirror(x)
+ujung_kiri = ujung_kanan | mirror(x)

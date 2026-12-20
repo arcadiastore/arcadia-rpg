@@ -6376,7 +6376,7 @@ function clearEqVisual(){
  if(!playerMesh)return;
  const kill=[];
  playerMesh.traverse(o=>{
-  if(o!==playerMesh&&/^(eqVisual|eq(Hat|Tshirt|Bottom|Shoes|Wings|Armor)_.+|eqAcc|eqRingOrbit|eqRelic|eqRelicAura)$/.test(o.name||''))
+  if(o!==playerMesh&&/^(eqVisual|eq(Hat|Tshirt|Bottom|Shoes|Wings|Armor)_.+|eqSculta_.+|eqAcc|eqRingOrbit|eqRelic|eqRelicAura)$/.test(o.name||''))
    kill.push(o);});
  kill.forEach(o=>{
   if(o.parent)o.parent.remove(o);
@@ -6392,6 +6392,85 @@ function hideBuiltinArmor(root,hide){
  root.traverse(o=>{
   if(/(_Hat|_Helmet|_Cape)$/.test(o.name||''))o.visible=!hide;});
 }
+
+/* ---- v35 item 3D Sculta (60 GLB parametrik, resep sculta-recipes/) ----
+   Equip rigid (WeaponR/L, Hat, Wings, Acc) memakai GLB Sculta mengikuti
+   bone; mesh prosedural lama jadi fallback sampai GLB termuat / bila gagal.
+   Tshirt/Bottom/Shoes tetap prosedural bone-split (mengikuti kaki/lengan),
+   GLB-nya tersedia sebagai props. Hero tidak diubah. */
+const SCULTA_MAP=[
+ [/Pedang Naga/,'pedang-naga'],[/Pedang Api/,'pedang-api'],[/Pedang Es/,'pedang-es'],
+ [/Pedang/,'pedang-besi'],[/Kapak Naga/,'kapak-naga'],[/Kapak/,'kapak-perang'],
+ [/Tongkat Tengkorak/,'tongkat-tengkorak'],[/Tongkat Bintang/,'tongkat-bintang'],
+ [/Tongkat/,'tongkat-kristal'],[/Busur Naga|Busur Kristal/,'busur-naga'],[/Busur/,'busur-kayu'],
+ [/Trisula/,'trisula'],[/Tombak/,'tombak-besi'],[/Belati/,'belati-bayangan'],
+ [/Perisai Naga/,'perisai-naga'],[/Perisai Suci/,'perisai-suci'],[/Perisai/,'perisai-besi'],
+ [/Buku/,'buku-sihir'],[/Orb/,'orb-aether'],
+ [/Helm Naga/,'helm-naga'],[/Helm Api/,'helm-api'],[/Helm/,'helm-besi'],
+ [/Topi Penyihir/,'topi-penyihir'],[/Mahkota Naga/,'mahkota-naga'],[/Mahkota/,'mahkota-suci'],
+ [/Tudung/,'tudung-bayangan'],[/Diadem/,'diadem-kristal'],
+ [/Sayap Naga/,'sayap-naga'],[/Sayap Suci/,'sayap-suci'],[/Sayap/,'sayap-kristal'],
+ [/Cape/,'cape-penyihir'],
+ [/Cincin Naga/,'cincin-naga'],[/Cincin/,'cincin-kristal'],
+ [/Amulet Petir/,'amulet-petir'],[/Amulet|Relik|Kristal|Jimat|Segel|Lingkar|Pilar/,'liontin-giok']];
+function scultaSlugFor(it){if(!it)return null;
+ for(const [re,slug] of SCULTA_MAP)if(re.test(it.name))return slug;return null;}
+let scultaToken=0;
+function scultaWrap(gltf,target,centerY){
+ const inner=gltf.scene.clone(true);
+ inner.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
+ const rot=new THREE.Group();rot.rotation.x=Math.PI/2;rot.add(inner);
+ const wrap=new THREE.Group();wrap.add(rot);
+ const box=new THREE.Box3().setFromObject(wrap);
+ const size=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
+ const maxDim=Math.max(size.x,size.y,size.z)||1;
+ const sc=target/maxDim;wrap.scale.setScalar(sc);
+ inner.position.set(-ctr.x/sc,centerY?-ctr.y/sc:0,-ctr.z/sc);
+ return wrap;}
+function attachScultaEquip(){
+ const root=playerModelRoot;if(!root||!P)return;
+ const token=++scultaToken;
+ const cfg={WeaponR:{bone:'handslot.r',target:1.55,off:[0,0,0],centerY:false,hide:'weaponHolderR'},
+  WeaponL:{bone:'handslot.l',target:1.15,off:[0,0.05,0],centerY:true,hide:'weaponHolderL'},
+  Hat:{bone:'head',target:1.15,off:[0,0.42,0],centerY:true,hide:null},
+  Wings:{bone:'chest',target:3.1,off:[0,0.15,-0.42],centerY:true,hide:null},
+  Acc:{bone:'hand.r',target:0.5,off:[0,0.05,0],centerY:true,hide:null}};
+ for(const slot of Object.keys(cfg)){
+  const it=P.equipment[slot],slug=scultaSlugFor(it);if(!slug)continue;
+  const c=cfg[slot],rarityScale=[1,1.08,1.18,1.3][it.rarity||0];
+  loadModel('sculta/'+slug).then(gltf=>{
+   if(token!==scultaToken||root!==playerModelRoot)return;
+   const bone=eqFindBone(root,c.bone);if(!bone)return;
+   const holder=new THREE.Group();holder.name='eqSculta_'+slot;
+   holder.userData.scultaSlug=slug;
+   applyBoneHolder(holder,root,c.bone);
+   const w=scultaWrap(gltf,c.target*rarityScale,c.centerY);
+   w.position.set(c.off[0],c.off[1],c.off[2]);
+   holder.add(w);bone.add(holder);
+   if(c.hide){const old=root.getObjectByName(c.hide);if(old)old.visible=false;}
+   if(slot==='Hat'||slot==='Wings'){
+    playerMesh.traverse(o=>{if(o.name==='eq'+slot+'_head'||o.name==='eq'+slot+'_chest')o.visible=false;});}
+   if(slot==='Acc'){const old=root.getObjectByName('eqAcc');if(old)old.visible=false;}
+  }).catch(()=>{}); /* fallback prosedural tetap tampil */
+ }}
+const SCULTA_PROPS=[['gerbang-warp',-16,88,7,0.6],['air-mancur',0,66,4.6,0],
+ ['papan-quest',10,92,3.2,-0.4],['peti-harta',14,60,1.5,0.7],['pohon-sakura',-24,58,7,0],
+ ['pohon-sakura',26,84,6,1.2],['jamur-raksasa',-30,78,4.4,0],['lentera-desa',-8,74,4,0],
+ ['lentera-desa',8,74,4,0],['bendera-guild',-12,98,5,0],['bendera-guild',12,98,5,0],
+ ['kluster-kristal',20,44,2.2,0],['tong-kayu',-18,48,1.4,0],['peti-kayu',-16,46,1.3,0.5],
+ ['permata-gacha',6,58,1.6,0],['potion-merah',-6,60,0.9,0],['sadel-mount',18,96,1.4,0.4]];
+function addScultaProps(g){
+ for(const [slug,x,z,target,ry] of SCULTA_PROPS){
+  loadModel('sculta/'+slug).then(gltf=>{
+   if(!g.parent&&g!==mapGroup)return;
+   const w=scultaWrap(gltf,target,true);
+   const box=new THREE.Box3().setFromObject(w);
+   w.position.set(x,groundHeightAt(0,x,z)-box.min.y,z);
+   w.rotation.y=ry||0;w.name='scultaProp_'+slug;g.add(w);
+   mapColliders.push({x,z,r:Math.min(2.2,target*0.32)});
+  }).catch(()=>{});}}
+window.__v35={version:'v35-sculta',scultaSlugFor,SCULTA_PROPS};
+
 function refreshEquipmentVisual(){
  if(!playerMesh||!P)return;
  clearEqVisual();
@@ -6428,6 +6507,7 @@ function refreshEquipmentVisual(){
   if(acc.aura)eqVisualGroup.add(acc.aura);
  }
  refreshWeapon();
+ attachScultaEquip(); /* v35 GLB Sculta menggantikan prosedural slot rigid */
 }
 function updateEqVisual(dt,t){
  if(eqFx.ringHolder)eqFx.ringHolder.rotation.y=t*2.1;
@@ -9716,6 +9796,7 @@ function buildMapProps(mapId,g){
    const tomb=eBox(g,0.9,1.6,0.24,0x8a8a9a,x,y+0.8,z,R()*0.5-0.25);
    tomb.rotation.z=R()*0.24-0.12;}
   makeLantern(g,-44,-96);makeLantern(g,-72,-96);
+  addScultaProps(g); /* v35 props Sculta Desa Awal */
   return;
  }
  const decor=MAPS[mapId].decor;

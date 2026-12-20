@@ -1,0 +1,7 @@
+# Tongkat Kristal [WeaponR] — Sculta parametrik Arcadia RPG v35
+
+gagang = cyl(0.026,1.5,segs=14,axis=y) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.25,0)
+lilitan = thread(0.027,0.034,0.05,6) | rot(90,0,0) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.82,0)
+cincin = torus(0.16,0.022,segs=24,rings=10) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,1.05,0)
+permata = icosphere(0.13,subdiv=1) | scale(1,1.6,1) | mat("permata", color=(0.65, 0.4, 0.95), metallic=0.1, roughness=0.15, emissive=(0.35750000000000004, 0.22000000000000003, 0.5225)) | move(0,1.05,0)
+pommel = sphere(0.04,segs=14) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,-0.52,0)

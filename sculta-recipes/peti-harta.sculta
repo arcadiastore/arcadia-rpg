@@ -1,0 +1,8 @@
+# Peti Harta [Props] — Sculta parametrik Arcadia RPG v35
+
+kotak = box(1.1,0.62,0.72) | bevel(all,0.05,segs=2) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.31,0)
+tutup = cyl(0.37,1.1,segs=18,axis=x) | scale(1,0.75,1) | mat("kayu2", color=(0.62, 0.42, 0.24), metallic=0, roughness=0.85) | move(0,0.62,0)
+_band = box(0.1,0.72,0.76) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0.38,0.36,0)
+band_kiri = _band | mirror(x)
+kunci = box(0.2,0.26,0.08) | bevel(all,0.03,segs=2) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.52,0.39)
+permata = icosphere(0.07,subdiv=1) | mat("permata", color=(0.85, 0.1, 0.15), metallic=0.1, roughness=0.15, emissive=(0.4675, 0.05500000000000001, 0.0825)) | move(0,0.52,0.45)

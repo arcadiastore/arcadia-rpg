@@ -1,0 +1,8 @@
+# Gerbang Warp [Props] — Sculta parametrik Arcadia RPG v35
+
+_pilar = box(0.5,3.4,0.5) | bevel(all,0.08,segs=2) | mat("batu", color=(0.85, 0.8, 0.9), metallic=0.1, roughness=0.7) | move(1.5,1.7,0)
+pilar_kiri = _pilar | mirror(x)
+cincin = torus(1.55,0.16,segs=40,rings=12) | mat("portal", color=(0.65, 0.45, 0.95), metallic=0.4, roughness=0.3, emissive=(0.3, 0.15, 0.5)) | move(0,2.1,0)
+inti = cyl(1.38,0.06,segs=36,axis=z) | mat("inti", color=(0.75, 0.9, 1.0), metallic=0.1, roughness=0.2, emissive=(0.35, 0.5, 0.7)) | move(0,2.1,-0.05)
+permata = icosphere(0.24,subdiv=1) | mat("permata", color=(1.0, 0.55, 0.75), metallic=0.1, roughness=0.15, emissive=(0.55, 0.30250000000000005, 0.41250000000000003)) | move(0,3.95,0)
+alas = box(3.8,0.3,1.2) | bevel(all,0.08,segs=2) | mat("batu", color=(0.8, 0.75, 0.85), metallic=0.1, roughness=0.7) | move(0,0.15,0)

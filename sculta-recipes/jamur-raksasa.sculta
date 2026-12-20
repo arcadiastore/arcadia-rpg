@@ -1,0 +1,8 @@
+# Jamur Raksasa [Props] — Sculta parametrik Arcadia RPG v35
+
+batang = cyl(0.42,1.7,segs=16,axis=y) | mat("batang", color=(0.98, 0.93, 0.85), metallic=0, roughness=0.9) | move(0,0.85,0)
+tudung = sphere(1.35,segs=22) | scale(1,0.55,1) | mat("tudung", color=(0.95, 0.35, 0.5), metallic=0.05, roughness=0.75) | move(0,1.95,0)
+_bintik = sphere(0.2,segs=10) | scale(1,0.45,1) | mat("bintik", color=(1, 1, 1), metallic=0, roughness=0.9) | move(0.85,2.42,0)
+bintik_kiri = _bintik | mirror(x)
+bintik_atas = sphere(0.26,segs=10) | scale(1,0.45,1) | mat("bintik", color=(1, 1, 1), metallic=0, roughness=0.9) | move(0,2.72,0)
+pintu = box(0.42,0.7,0.08) | bevel(all,0.04,segs=2) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.42,0.42)

@@ -1,0 +1,7 @@
+# Tombak Besi [WeaponR] — Sculta parametrik Arcadia RPG v35
+
+gagang = cyl(0.026,1.6,segs=14,axis=y) | mat("kayu", color=(0.55, 0.36, 0.2), metallic=0, roughness=0.85) | move(0,0.1,0)
+mata = cone(0.055,0.004,0.42,segs=12) | scale(1,1,0.4) | mat("mata", color=(0.78, 0.83, 0.9), metallic=0.9, roughness=0.25) | move(0,1.08,0)
+pengikat = cyl(0.042,0.14,segs=14,axis=y) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.84,0)
+
+pommel = sphere(0.04,segs=12) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,-0.72,0)

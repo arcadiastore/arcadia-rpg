@@ -1,0 +1,5 @@
+# Permata Gacha [Props] — Sculta parametrik Arcadia RPG v35
+
+permata = icosphere(0.42,subdiv=1) | scale(1,1.55,1) | mat("permata", color=(0.55, 0.85, 0.98), metallic=0.1, roughness=0.15, emissive=(0.30250000000000005, 0.4675, 0.539)) | move(0,0.62,0)
+cincin = torus(0.5,0.045,segs=28,rings=10) | rot(1.1,0,0.3) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.62,0)
+alas = cyl(0.4,0.14,segs=20,axis=y) | mat("batu", color=(0.85, 0.8, 0.9), metallic=0.1, roughness=0.7) | move(0,0.07,0)

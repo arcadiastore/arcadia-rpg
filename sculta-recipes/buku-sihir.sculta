@@ -1,0 +1,8 @@
+# Buku Sihir Kristal [WeaponL] — Sculta parametrik Arcadia RPG v35
+
+_sampul = box(0.34,0.48,0.05) | bevel(all,0.015,segs=2) | mat("sampul", color=(0.45, 0.3, 0.75), metallic=0.2, roughness=0.6) | rot(0,-0.42,0) | move(0.17,0.3,0)
+sampul_kiri = _sampul | mirror(x)
+_halaman = box(0.30,0.44,0.04) | mat("halaman", color=(0.96, 0.91, 0.8), metallic=0, roughness=0.9) | rot(0,-0.42,0) | move(0.165,0.3,0.04)
+halaman_kiri = _halaman | mirror(x)
+permata = icosphere(0.08,subdiv=1) | mat("permata", color=(0.65, 0.4, 0.95), metallic=0.1, roughness=0.15, emissive=(0.35750000000000004, 0.22000000000000003, 0.5225)) | move(0,0.38,0.14)
+orbit = torus(0.34,0.02,segs=28,rings=8) | rot(1.2,0,0) | mat("emas", color=(0.92, 0.7, 0.25), metallic=0.95, roughness=0.3) | move(0,0.3,0)
