@@ -5399,8 +5399,11 @@ const JOB_MODEL={warrior:'warrior',knight:'knight',mage:'mage',cleric:'cleric'};
    Cowok Penyihir=Mage, Cewek Penyihir=Rogue_Hooded.
    Prop senjata/helm/cape bawaan disembunyikan: karakter baru tanpa
    equipment, equipment slot yang terpasang yang terlihat. */
+/* v36 hero Petualang = karakter Sculta dari foto Yahana 20 Des 2026
+   (cowok rambut merah spiky, cewek bob cokelat mata merah), rig+animasi
+   scripts/rig_sculta_heroes.py, QC intake lolos. Gaya Penyihir tetap KayKit. */
 const HERO_MODELS={
- male1:{model:'knight',scale:0.82},female1:{model:'rogue',scale:0.82},
+ male1:{model:'hero_cowok',scale:0.95},female1:{model:'hero_cewek',scale:0.95},
  male2:{model:'mage',scale:0.82},female2:{model:'cleric',scale:0.82}};
 function heroModelFor(p){
  const key=((p&&p.gender)==='female'?'female':'male')+((p&&p.style)===2?'2':'1');
