@@ -5399,9 +5399,11 @@ const JOB_MODEL={warrior:'warrior',knight:'knight',mage:'mage',cleric:'cleric'};
    Cowok Penyihir=Mage, Cewek Penyihir=Rogue_Hooded.
    Prop senjata/helm/cape bawaan disembunyikan: karakter baru tanpa
    equipment, equipment slot yang terpasang yang terlihat. */
-/* v36 hero Petualang = karakter Sculta dari foto Yahana 20 Des 2026
-   (cowok rambut merah spiky, cewek bob cokelat mata merah), rig+animasi
-   scripts/rig_sculta_heroes.py, QC intake lolos. Gaya Penyihir tetap KayKit. */
+/* v39 hero cowok Petualang = model dari foto Yahana (Colab shape +
+   tekstur bake 4 arah v4 + rig 19 joint, animasi Idle/Walk/Run/
+   Attack/Jump/Hit/Death/Cheer dipetakan SYN playAnim), disetujui
+   Yahana 20 Des 2026. Cewek masih model v38, gaya Penyihir KayKit.
+   Tinggi model 1,97 ~ hero lama 1,99, skala 0,95 dipertahankan. */
 const HERO_MODELS={
  male1:{model:'hero_cowok',scale:0.95},female1:{model:'hero_cewek',scale:0.95},
  male2:{model:'mage',scale:0.82},female2:{model:'cleric',scale:0.82}};
@@ -5523,7 +5525,7 @@ function playAnim(wrapper,names,opts){
   Walking_A:['Walk','Man_Walk','Female_Walk','Spider_Walk','Snake_Walk','Flying',
    'Frog_Jump','Jump','Flying_Idle'],
   Running_A:['Run','Man_Run','Female_Run','Gallop','Fast_Flying','Flying','Walk','Jump'],
-  Hit_A:['HitReact','HitRecieve','Idle_HitReact_Left','Idle_HitReact1','Frog_Idle'],
+  Hit_A:['Hit','HitReact','HitRecieve','Idle_HitReact_Left','Idle_HitReact1','Frog_Idle'],
   Death_A:['Death','Man_Death','Female_Death','Frog_Death','Spider_Death','Bat_Death','Dragon_Death','Snake_Jump','Jump'],
   '1H_Melee_Attack_Chop':['Sword_Slash','SwordSlash','Man_SwordSlash','Female_SwordSlash',
    'Punch_Right','Punch','Man_Punch','Female_Punch','Attack_Headbutt','Headbutt',
@@ -6314,9 +6316,9 @@ const BONE_ALIAS={
  'head':['head','Head'],'chest':['chest','Chest','Torso'],
  'hips':['hips','Hips'],'spine':['spine','Abdomen','Torso'],
  'upperarm.l':['upperarml','UpperArmL'],'upperarm.r':['upperarmr','UpperArmR'],
- 'lowerarm.l':['lowerarml','LowerArmL'],'lowerarm.r':['lowerarmr','LowerArmR'],
- 'upperleg.l':['upperlegl','UpperLegL'],'upperleg.r':['upperlegr','UpperLegR'],
- 'lowerleg.l':['lowerlegl','LowerLegL'],'lowerleg.r':['lowerlegr','LowerLegR'],
+ 'lowerarm.l':['lowerarml','LowerArmL','forearml'],'lowerarm.r':['lowerarmr','LowerArmR','forearmr'],
+ 'upperleg.l':['upperlegl','UpperLegL','thighl'],'upperleg.r':['upperlegr','UpperLegR','thighr'],
+ 'lowerleg.l':['lowerlegl','LowerLegL','shinl'],'lowerleg.r':['lowerlegr','LowerLegR','shinr'],
  'foot.l':['footl','FootL'],'foot.r':['footr','FootR'],
  'hand.l':['handl','PalmL','WristL'],'hand.r':['handr','PalmR','WristR'],
  'handslot.l':['handslotl','PalmL','WristL','handl'],
